@@ -95,6 +95,27 @@ import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
 const extension = defineCodeBlockShiki({ themes: ['github-light'] })
 ```
 
+To switch between a light and a dark theme, pass a map of themes. As with Shiki's [dual themes], the code gets the colors of the `light` theme (the `defaultColor` option), and the colors of the `dark` theme in CSS variables, that your CSS can switch to:
+
+```ts twoslash
+import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
+
+const extension = defineCodeBlockShiki({
+  themes: { light: 'github-light', dark: 'github-dark' },
+})
+```
+
+```css
+.dark .ProseMirror pre {
+  background-color: var(--shiki-dark-bg);
+  color: var(--shiki-dark);
+}
+
+.dark .ProseMirror pre .shiki {
+  color: var(--shiki-dark) !important;
+}
+```
+
 If you want to use a different syntax highlighter or have more control over the syntax highlighting, you can use the `defineCodeBlockHighlight` function to create an extension. This function accepts a `parser` object, defined by the [prosemirror-highlight] library. For more details on how to use the other syntax highlighters, refer to the [prosemirror-highlight] documentation.
 
 ```ts twoslash
@@ -126,3 +147,4 @@ See [examples/code-block](/examples/code-block) for a runnable implementation th
 
 [prosemirror-highlight]: https://github.com/ocavue/prosemirror-highlight
 [Shiki]: https://github.com/shikijs/shiki
+[dual themes]: https://shiki.style/guide/dual-themes

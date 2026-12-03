@@ -1,11 +1,10 @@
 <script lang="ts">
 import { union, type Editor } from '@prosekit/core'
 import { useSvelteRenderer } from '@prosemirror-adapter/svelte'
-import { getAllContexts } from 'svelte'
-import { readable } from 'svelte/store'
+import { queueExtension } from '@prosekit/web'
+import { getAllContexts, onDestroy } from 'svelte'
 import { defineSvelteMarkViewFactory } from '../../extensions/svelte-mark-view.ts'
 import { defineSvelteNodeViewFactory } from '../../extensions/svelte-node-view.ts'
-import { useEditorExtension } from '../../hooks/use-editor-extension.ts'
 
 export let editor: Editor
 
@@ -17,7 +16,13 @@ const extension = union([
   defineSvelteNodeViewFactory(renderSvelteRenderer, removeSvelteRenderer, context),
 ])
 
-useEditorExtension(editor, readable(extension))
+// The editor is usually mounted by a child of this component, so it's not
+// mounted yet. Adding the node view factories now lets the editor render the
+// document with the Svelte node views right away, instead of rendering it a
+// second time when they are added after mounting. If the editor is already
+// mounted, adding them would render Svelte components synchronously, so queue
+// them instead.
+onDestroy(editor.mounted ? queueExtension(editor, extension) : editor.use(extension))
 </script>
 
 <slot />

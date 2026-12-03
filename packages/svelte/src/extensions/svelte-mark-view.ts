@@ -1,4 +1,4 @@
-import { defineMarkViewComponent, defineMarkViewFactory, definePlugin, type Extension } from '@prosekit/core'
+import { defineMarkViewComponent, defineMarkViewFactory, definePlugin, isMountingEditor, type Extension } from '@prosekit/core'
 import type { CoreMarkViewUserOptions } from '@prosemirror-adapter/core'
 import {
   AbstractSvelteMarkView,
@@ -33,7 +33,12 @@ class ProseKitSvelteMarkView extends AbstractSvelteMarkView<SvelteMarkViewCompon
       context: options.context,
       props,
     })
-    flushSync()
+    // Flushing while the editor creates its view would flush Svelte effects
+    // from inside the effect that mounts the editor (e.g. `{@attach}`), which
+    // breaks later updates. The component's effects run in the next flush.
+    if (!isMountingEditor()) {
+      flushSync()
+    }
     return () => unmount(component)
   }
 }

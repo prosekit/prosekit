@@ -1,14 +1,17 @@
-import { noop } from '@ocavue/utils'
+import { noop, returnTrue } from '@ocavue/utils'
 import { Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
 import { wrap } from '../commands/wrap.ts'
+import { defineCommands } from '../extensions/command.ts'
+import { defineNodeView } from '../extensions/node-view.ts'
 import { definePlugin } from '../extensions/plugin.ts'
 import { defineTestExtension, setupTest } from '../testing/index.ts'
 import type { NodeJSON } from '../types/model.ts'
 
-import { createEditor } from './editor.ts'
+import { createEditor, isMountingEditor } from './editor.ts'
+import { union } from './union.ts'
 
 describe('createEditor', () => {
   it('can mount the editor', () => {
@@ -228,5 +231,74 @@ describe('createEditor', () => {
     expect(warn).toHaveBeenCalledOnce()
     expect(key.get(editor.state)).toBe(plugin)
     warn.mockRestore()
+  })
+})
+
+describe('use', () => {
+  function mountEditor(editor: ReturnType<typeof createEditor>) {
+    editor.mount(document.body.appendChild(document.createElement('div')))
+  }
+
+  it('applies extensions added before mounting when the view is created', () => {
+    const createView = vi.fn(() => ({}))
+    const editor = createEditor({
+      extension: union(defineTestExtension(), definePlugin(new Plugin({ view: createView }))),
+    })
+    const plugin = new Plugin({})
+    editor.use(definePlugin(plugin))
+
+    mountEditor(editor)
+
+    expect(editor.state.plugins).toContain(plugin)
+    // Applying the extension after creating the view would reconfigure the
+    // state, which destroys and creates every plugin view again (and renders
+    // the whole document again when it adds node views).
+    expect(createView).toHaveBeenCalledTimes(1)
+  })
+
+  it('defines commands from extensions added before mounting right away', () => {
+    const editor = createEditor({ extension: defineTestExtension() })
+    const dispose = editor.use(defineCommands({ noop: () => returnTrue }))
+    const commands: Record<string, unknown> = editor.commands
+    expect(commands).toHaveProperty('noop')
+    expect((commands.noop as () => boolean)()).toBe(true)
+    dispose()
+  })
+
+  it('can remove an extension before mounting', () => {
+    const editor = createEditor({ extension: defineTestExtension() })
+    const plugin = new Plugin({})
+    const dispose = editor.use(definePlugin(plugin))
+    dispose()
+
+    mountEditor(editor)
+    expect(editor.state.plugins).not.toContain(plugin)
+  })
+
+  it('reports whether node views are created while mounting', () => {
+    const mounting: boolean[] = []
+    const editor = createEditor({
+      extension: union(
+        defineTestExtension(),
+        defineNodeView({
+          name: 'paragraph',
+          constructor: () => {
+            mounting.push(isMountingEditor())
+            const dom = document.createElement('p')
+            return { dom, contentDOM: dom }
+          },
+        }),
+      ),
+    })
+
+    mountEditor(editor)
+    expect(mounting).toEqual([true])
+    expect(isMountingEditor()).toBe(false)
+
+    editor.exec((state, dispatch) => {
+      dispatch?.(state.tr.insert(state.doc.content.size, state.schema.nodes.paragraph.create()))
+      return true
+    })
+    expect(mounting).toEqual([true, false])
   })
 })

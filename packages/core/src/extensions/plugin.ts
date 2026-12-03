@@ -6,12 +6,14 @@ import { defineFacetPayload } from '../facets/facet-extension.ts'
 import { defineFacet, type Facet } from '../facets/facet.ts'
 import { stateFacet, type StatePayload } from '../facets/state.ts'
 import type { PlainExtension } from '../types/extension.ts'
+import { callOncePerSchema } from '../utils/call-once-per-schema.ts'
 
 /**
  * Adds a ProseMirror plugin to the editor.
  *
  * @param plugin - The ProseMirror plugin to add, or an array of plugins, or a
- * function that returns one or multiple plugins.
+ * function that returns one or multiple plugins. The function is called once
+ * per editor schema, and the returned plugins are reused afterwards.
  */
 export function definePlugin(
   plugin:
@@ -52,7 +54,7 @@ export const pluginFacet: Facet<PluginPayload, StatePayload> = defineFacet({
         ) {
           plugins.push(...payload)
         } else if (typeof payload === 'function') {
-          plugins.push(...[payload({ schema })].flat())
+          plugins.push(...[callOncePerSchema(payload, schema)].flat())
         } else {
           throw new ProseKitError('Invalid plugin')
         }

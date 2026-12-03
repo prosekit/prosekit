@@ -2,6 +2,7 @@ import type { Mark, ProseMirrorNode, Schema } from '@prosekit/pm/model'
 import type { EditorStateConfig, Plugin, Selection } from '@prosekit/pm/state'
 
 import { assert } from '../utils/assert.ts'
+import { callOncePerSchema } from '../utils/call-once-per-schema.ts'
 
 import { defineFacet, type Facet } from './facet.ts'
 import { rootFacet, type RootPayload } from './root.ts'
@@ -25,7 +26,7 @@ export const stateFacet: Facet<StatePayload, RootPayload> = defineFacet({
       const reversedCallbacks = [...callbacks].reverse()
 
       for (const callback of reversedCallbacks) {
-        const config = callback(ctx)
+        const config = callOncePerSchema(callback, ctx.schema)
 
         doc ||= config.doc
         selection ||= config.selection

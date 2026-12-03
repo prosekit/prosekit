@@ -1,4 +1,4 @@
-import { defineNodeViewComponent, defineNodeViewFactory, definePlugin, type Extension } from '@prosekit/core'
+import { defineNodeViewComponent, defineNodeViewFactory, definePlugin, isMountingEditor, type Extension } from '@prosekit/core'
 import type { CoreNodeViewUserOptions } from '@prosemirror-adapter/core'
 import {
   AbstractSvelteNodeView,
@@ -33,7 +33,12 @@ class ProseKitSvelteNodeView extends AbstractSvelteNodeView<SvelteNodeViewCompon
       context: options.context,
       props,
     })
-    flushSync()
+    // Flushing while the editor creates its view would flush Svelte effects
+    // from inside the effect that mounts the editor (e.g. `{@attach}`), which
+    // breaks later updates. The component's effects run in the next flush.
+    if (!isMountingEditor()) {
+      flushSync()
+    }
     return () => unmount(component)
   }
 }

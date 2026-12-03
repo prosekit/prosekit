@@ -68,6 +68,18 @@ export function createEditor<E extends Extension>(
   return new Editor(instance)
 }
 
+let mountingCount = 0
+
+/**
+ * Returns whether an editor is creating its view right now, i.e. whether node
+ * views and mark views are being created for the initial render.
+ *
+ * @internal
+ */
+export function isMountingEditor(): boolean {
+  return mountingCount > 0
+}
+
 /**
  * An internal class to make TypeScript generic type easier to use.
  *
@@ -82,7 +94,6 @@ export class EditorInstance {
 
   private tree: FacetNode
   private directEditorProps: DirectEditorProps
-  private afterMounted: Array<VoidFunction> = []
 
   constructor(extension: Extension) {
     this.tree = (extension as BaseExtension).getTree()
@@ -220,24 +231,6 @@ export class EditorInstance {
   }
 
   public use(extension: Extension): VoidFunction {
-    if (!this.mounted) {
-      let canceled = false
-      let lazyRemove: VoidFunction | null = null
-
-      const lazyCreate = () => {
-        if (!canceled) {
-          lazyRemove = this.use(extension)
-        }
-      }
-
-      this.afterMounted.push(lazyCreate)
-
-      return () => {
-        canceled = true
-        lazyRemove?.()
-      }
-    }
-
     this.updateExtension(extension, true)
     return () => this.updateExtension(extension, false)
   }
@@ -249,11 +242,12 @@ export class EditorInstance {
       // If the editor is already mounted to a different element, throw an error
       throw new ProseKitError('Editor is already mounted')
     }
-    this.view = new EditorView({ mount: place }, this.directEditorProps)
-    for (const callback of this.afterMounted) {
-      callback()
+    mountingCount++
+    try {
+      this.view = new EditorView({ mount: place }, this.directEditorProps)
+    } finally {
+      mountingCount--
     }
-    this.afterMounted.length = 0
   }
 
   public unmount(): void {

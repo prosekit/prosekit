@@ -393,8 +393,7 @@ export class Editor<E extends Extension = any> {
 
   /**
    * Register an extension to the editor. Return a function to unregister the
-   * extension. The extension takes effect immediately, also when the editor is
-   * not mounted.
+   * extension.
    */
   use = (extension: Extension): VoidFunction => {
     return this.instance.use(extension)

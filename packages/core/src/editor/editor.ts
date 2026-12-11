@@ -283,24 +283,6 @@ export class EditorInstance {
     return this.view
   }
 
-  public definePlugins(plugins: readonly Plugin[]): void {
-    const view = this.assertView
-    const state = view.state
-    const newPlugins = [...plugins, ...state.plugins]
-    const newState = state.reconfigure({ plugins: newPlugins })
-    view.setProps({ state: newState })
-  }
-
-  public removePlugins(plugins: readonly Plugin[]): void {
-    const view = this.view
-    if (!view) return
-
-    const state = view.state
-    const newPlugins = state.plugins.filter((p) => !plugins.includes(p))
-    const newState = state.reconfigure({ plugins: newPlugins })
-    view.setProps({ state: newState })
-  }
-
   exec(command: Command): boolean {
     const state = this.getState()
     return command(state, this.dispatch, this.view ?? undefined)

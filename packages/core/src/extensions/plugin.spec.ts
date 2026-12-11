@@ -3,7 +3,7 @@ import { Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
-import { createEditor } from '../editor/editor.ts'
+import { createEditor, type Editor } from '../editor/editor.ts'
 import { union } from '../editor/union.ts'
 import { withPriority } from '../editor/with-priority.ts'
 import { defineDoc, defineParagraph, defineTestExtension, defineText, setupTestFromExtension } from '../testing/index.ts'
@@ -12,6 +12,8 @@ import type { NodeJSON } from '../types/model.ts'
 import { Priority } from '../types/priority.ts'
 
 import { defineCommands } from './command.ts'
+import { defineKeymap } from './keymap.ts'
+import { defineNodeView } from './node-view.ts'
 import { definePlugin } from './plugin.ts'
 
 describe('plugin', () => {
@@ -214,5 +216,55 @@ describe('editor.use()', () => {
     expect(getCount()).toBe(2)
     dispose()
     expect(getCount()).toBe(2)
+  })
+
+  it('calls a plugin factory again after the extension is removed and added', () => {
+    const factory = vi.fn(() => new Plugin({}))
+    const extension = definePlugin(factory)
+    const editor = setupEditor()
+
+    const dispose = editor.use(extension)
+    expect(factory).toHaveBeenCalledTimes(1)
+
+    dispose()
+    editor.use(extension)
+    expect(factory).toHaveBeenCalledTimes(2)
+  })
+
+  it('creates separate plugins for editors that share an extension', () => {
+    const spec = {}
+    const factory = vi.fn(() => new Plugin(spec))
+    const extension = union(defineTestExtension(), definePlugin(factory))
+    const findPlugin = (editor: Editor) => editor.state.plugins.find((plugin) => plugin.spec === spec)
+
+    const editor1 = setupEditor(extension)
+    const editor2 = setupEditor(extension)
+
+    expect(factory).toHaveBeenCalledTimes(2)
+    expect(findPlugin(editor1)).toBeDefined()
+    expect(findPlugin(editor1)).not.toBe(findPlugin(editor2))
+  })
+
+  it('does not reconfigure the state when the extension adds a keymap', () => {
+    const editor = setupEditor(union(defineTestExtension(), definePlugin(() => new Plugin({}))))
+    const state = editor.state
+
+    const dispose = editor.use(defineKeymap({ F8: returnTrue }))
+    expect(editor.state).toBe(state)
+
+    dispose()
+    expect(editor.state).toBe(state)
+  })
+
+  it('keeps other factory plugins when a node view is added', () => {
+    const spec = {}
+    const editor = setupEditor(union(defineTestExtension(), definePlugin(() => new Plugin(spec))))
+    const findPlugin = () => editor.state.plugins.find((plugin) => plugin.spec === spec)
+    const plugin = findPlugin()
+    const state = editor.state
+
+    editor.use(defineNodeView({ name: 'paragraph', constructor: () => ({ dom: document.createElement('p') }) }))
+    expect(editor.state).not.toBe(state)
+    expect(findPlugin()).toBe(plugin)
   })
 })

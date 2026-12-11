@@ -1,9 +1,10 @@
-import { noop } from '@ocavue/utils'
+import { noop, returnTrue } from '@ocavue/utils'
 import { Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
 import { wrap } from '../commands/wrap.ts'
+import { defineCommands } from '../extensions/command.ts'
 import { definePlugin } from '../extensions/plugin.ts'
 import { defineTestExtension, setupTest } from '../testing/index.ts'
 import type { NodeJSON } from '../types/model.ts'
@@ -193,6 +194,36 @@ describe('createEditor', () => {
     editor.mount(document.body.appendChild(document.createElement('div')))
     expect(editor.mounted).toBe(true)
     expect(editor.view).not.toBe(view)
+  })
+
+  it('can add an extension before the editor is mounted', () => {
+    const editor = createEditor({ extension: defineTestExtension() })
+    const key = new PluginKey('test')
+    const plugin = new Plugin({ key })
+
+    editor.use(definePlugin(plugin))
+    editor.use(defineCommands({ noop: () => returnTrue }))
+    expect(key.get(editor.state)).toBe(plugin)
+    expect(editor.commands).toHaveProperty('noop')
+
+    const state = editor.state
+    editor.mount(document.body.appendChild(document.createElement('div')))
+    expect(editor.state).toBe(state)
+    expect(editor.view.state).toBe(state)
+  })
+
+  it('can remove an extension before the editor is mounted', () => {
+    const editor = createEditor({ extension: defineTestExtension() })
+    const key = new PluginKey('test')
+
+    const dispose = editor.use(definePlugin(new Plugin({ key })))
+    expect(key.get(editor.state)).toBeDefined()
+
+    dispose()
+    expect(key.get(editor.state)).toBeUndefined()
+
+    editor.mount(document.body.appendChild(document.createElement('div')))
+    expect(key.get(editor.state)).toBeUndefined()
   })
 
   it('can remove an extension after the editor is unmounted', () => {

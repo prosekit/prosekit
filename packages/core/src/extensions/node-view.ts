@@ -29,12 +29,10 @@ const nodeViewFacet = defineFacet<NodeViewOptions, PluginPayload>({
       }
     }
 
-    return () => [
-      new ProseMirrorPlugin({
-        key: new PluginKey('prosekit-node-view'),
-        props: { nodeViews },
-      }),
-    ]
+    return new ProseMirrorPlugin({
+      key: new PluginKey('prosekit-node-view'),
+      props: { nodeViews },
+    })
   },
   parent: pluginFacet,
 })

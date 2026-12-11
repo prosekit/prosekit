@@ -24,6 +24,9 @@ export abstract class BaseExtension<T extends ExtensionTyping = ExtensionTyping>
   abstract createTree(priority: Priority): FacetNode
 
   /**
+   * Returns the facet tree of this extension. The tree is cached, so all
+   * callers get the same nodes.
+   *
    * @internal
    */
   getTree(priority?: Priority): FacetNode {
@@ -32,6 +35,9 @@ export abstract class BaseExtension<T extends ExtensionTyping = ExtensionTyping>
   }
 
   /**
+   * Returns a copy of the facet tree for one editor. Stateful facets get new
+   * nodes, so editors that use the same extension don't share their state.
+   *
    * @internal
    */
   getIsolatedTree(priority?: Priority): FacetNode {

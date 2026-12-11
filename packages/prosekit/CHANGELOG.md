@@ -1,5 +1,13 @@
 # prosekit
 
+## 0.23.6
+
+### Patch Changes
+
+- [`3d70081`](https://github.com/ocavue/prosekit/commit/3d7008122331c2bf2c45be40fe005db319ceeae5) ![](https://prosekit.dev/b/extensions)
+
+  `defineCodeBlockShiki` now accepts a map of themes, such as `{ light: 'github-light', dark: 'github-dark' }`.
+
 ## 0.23.5
 
 ### Patch Changes

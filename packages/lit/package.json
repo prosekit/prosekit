@@ -1,7 +1,7 @@
 {
   "name": "@prosekit/lit",
   "type": "module",
-  "version": "0.7.10",
+  "version": "0.7.11",
   "private": false,
   "description": "Lit components and utilities for ProseKit",
   "author": {

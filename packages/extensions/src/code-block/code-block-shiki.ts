@@ -1,5 +1,5 @@
 import type { Extension } from '@prosekit/core'
-import type { SpecialLanguage } from 'shiki'
+import type { CodeOptionsMultipleThemes, SpecialLanguage } from 'shiki'
 
 import { defineCodeBlockHighlight } from './code-block-highlight.ts'
 import type { ShikiBundledLanguage, ShikiBundledTheme } from './shiki-bundle.ts'
@@ -33,11 +33,19 @@ export interface CodeBlockShikiOptions extends Omit<ShikiHighlighterOptions, 'th
   /**
    * With a map of `themes`, the color name of the theme that sets the colors
    * of the code blocks. `'light-dark()'` uses the `light` and `dark` themes,
-   * and follows the CSS `color-scheme` property.
+   * and follows the CSS `color-scheme` property. `false` sets no colors, only
+   * the CSS variables of every theme.
    *
    * @default 'light'
    */
-  defaultColor?: 'light' | 'dark' | 'light-dark()' | (string & {})
+  defaultColor?: CodeOptionsMultipleThemes['defaultColor']
+
+  /**
+   * With a map of `themes`, the prefix of the CSS variables.
+   *
+   * @default '--shiki-'
+   */
+  cssVariablePrefix?: string
 
   /**
    * A list of Shiki languages to pre-load.
@@ -70,13 +78,14 @@ export function defineCodeBlockShiki({
   themes = ['one-dark-pro'],
   langs = ['text'],
   defaultColor,
+  cssVariablePrefix,
   ...rest
 }: CodeBlockShikiOptions = {}): Extension {
   const parser = Array.isArray(themes)
     ? createLazyParser({ themes, langs, ...rest }, { theme: themes[0] })
     : createLazyParser(
       { themes: Object.values(themes).filter((theme) => theme != null), langs, ...rest },
-      { themes, defaultColor },
+      { themes, defaultColor, cssVariablePrefix },
     )
   return defineCodeBlockHighlight({ parser, nodeTypes })
 }

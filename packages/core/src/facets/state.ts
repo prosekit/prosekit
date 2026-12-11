@@ -60,7 +60,11 @@ export const stateFacet: Facet<StatePayload, RootPayload> = defineFacet({
         }
       }
 
-      return { doc, selection, storedMarks: Array.from(markSet) }
+      return {
+        doc,
+        selection,
+        storedMarks: markSet.size > 0 ? Array.from(markSet) : undefined,
+      }
     }
 
     const getPlugins = (ctx: PluginContext): Plugin[] => {

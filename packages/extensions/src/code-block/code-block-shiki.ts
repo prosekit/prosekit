@@ -4,7 +4,7 @@ import type { CodeOptionsMultipleThemes, SpecialLanguage } from 'shiki'
 import { defineCodeBlockHighlight } from './code-block-highlight.ts'
 import type { ShikiBundledLanguage, ShikiBundledTheme } from './shiki-bundle.ts'
 import type { ShikiHighlighterOptions } from './shiki-highlighter-chunk.ts'
-import { createLazyParser, type ShikiParserThemeOptions } from './shiki-parser.ts'
+import { createLazyParser } from './shiki-parser.ts'
 
 /**
  * The options to configure the Shiki highlighter.
@@ -20,30 +20,28 @@ export interface CodeBlockShikiOptions extends Omit<ShikiHighlighterOptions, 'th
   /**
    * The Shiki themes of the code blocks, either:
    *
-   * - A list of themes to pre-load. The first theme in the list will be used
-   *   to render the code block.
+   * - A list of themes to pre-load. The first theme in the list renders the
+   *   code blocks.
    * - A map of color names to themes, e.g. `{ light: 'github-light', dark:
    *   'github-dark' }`, to render [multiple
-   *   themes](https://shiki.style/guide/dual-themes). The tokens get the color
-   *   of the `defaultColor` theme, and the colors of the other themes in CSS
-   *   variables (`--shiki-dark`) that your CSS can switch to.
+   *   themes](https://shiki.style/guide/dual-themes).
    *
    * @default ['one-dark-pro']
    */
   themes?: ShikiBundledTheme[] | Partial<Record<string, ShikiBundledTheme>>
 
   /**
-   * With a map of `themes`, the theme rendered by default (the inline
-   * `color`). See Shiki's
-   * [`defaultColor`](https://shiki.style/guide/dual-themes#without-default-color).
+   * With a map of `themes`, the color name of the theme that sets the colors
+   * of the code blocks. `'light-dark()'` uses the `light` and `dark` themes,
+   * and follows the CSS `color-scheme` property. `false` sets no colors, only
+   * the CSS variables of every theme.
    *
    * @default 'light'
    */
   defaultColor?: CodeOptionsMultipleThemes['defaultColor']
 
   /**
-   * With a map of `themes`, the prefix of the CSS variables holding the colors
-   * of the other themes.
+   * With a map of `themes`, the prefix of the CSS variables.
    *
    * @default '--shiki-'
    */
@@ -70,9 +68,8 @@ export interface CodeBlockShikiOptions extends Omit<ShikiHighlighterOptions, 'th
  * - `--prosemirror-highlight`: sets text color
  * - `--prosemirror-highlight-bg`: sets background color
  *
- * With a map of `themes`, these are the colors of the `defaultColor` theme, and
- * the code block elements also get the colors of the other themes, e.g.
- * `--shiki-dark` and `--shiki-dark-bg`.
+ * With a map of `themes`, the code block elements also get the colors of the
+ * other themes, e.g. `--shiki-dark` and `--shiki-dark-bg`.
  *
  * @param options - The options to configure the Shiki highlighter.
  */
@@ -84,17 +81,11 @@ export function defineCodeBlockShiki({
   cssVariablePrefix,
   ...rest
 }: CodeBlockShikiOptions = {}): Extension {
-  let themeList: ShikiBundledTheme[]
-  let themeOptions: ShikiParserThemeOptions
-  if (Array.isArray(themes)) {
-    themeList = themes
-    themeOptions = { theme: themes[0] }
-  } else {
-    themeList = Object.values(themes).filter((theme) => theme != null)
-    themeOptions = { themes }
-    if (defaultColor !== undefined) themeOptions.defaultColor = defaultColor
-    if (cssVariablePrefix !== undefined) themeOptions.cssVariablePrefix = cssVariablePrefix
-  }
-  const parser = createLazyParser({ themes: themeList, langs, ...rest }, themeOptions)
+  const parser = Array.isArray(themes)
+    ? createLazyParser({ themes, langs, ...rest }, { theme: themes[0] })
+    : createLazyParser(
+      { themes: Object.values(themes).filter((theme) => theme != null), langs, ...rest },
+      { themes, defaultColor, cssVariablePrefix },
+    )
   return defineCodeBlockHighlight({ parser, nodeTypes })
 }

@@ -95,20 +95,29 @@ import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
 const extension = defineCodeBlockShiki({ themes: ['github-light'] })
 ```
 
-To switch between a light and a dark theme, pass a map of themes. As with Shiki's [dual themes], the code gets the colors of the `light` theme (the `defaultColor` option), and the colors of the `dark` theme in CSS variables, that your CSS can switch to:
+To follow the light and dark color schemes of your page, pass a map of themes and set `defaultColor` to `'light-dark()'`. The code blocks then use the CSS [`light-dark()`][light-dark] function, and follow the [`color-scheme`][color-scheme] property.
 
 ```ts twoslash
 import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
 
 const extension = defineCodeBlockShiki({
   themes: { light: 'github-light', dark: 'github-dark' },
+  defaultColor: 'light-dark()',
 })
 ```
 
 ```css
+:root {
+  color-scheme: light dark;
+}
+```
+
+Without `defaultColor`, the code blocks get the colors of the `light` theme, and the colors of the other themes in CSS variables, as with Shiki's [dual themes]. Your CSS can switch to them:
+
+```css
 .dark .ProseMirror pre {
-  background-color: var(--shiki-dark-bg);
-  color: var(--shiki-dark);
+  --prosemirror-highlight: var(--shiki-dark) !important;
+  --prosemirror-highlight-bg: var(--shiki-dark-bg) !important;
 }
 
 .dark .ProseMirror pre .shiki {
@@ -148,3 +157,5 @@ See [examples/code-block](/examples/code-block) for a runnable implementation th
 [prosemirror-highlight]: https://github.com/ocavue/prosemirror-highlight
 [Shiki]: https://github.com/shikijs/shiki
 [dual themes]: https://shiki.style/guide/dual-themes
+[light-dark]: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark
+[color-scheme]: https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme

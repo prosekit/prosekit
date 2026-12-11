@@ -8,6 +8,7 @@ import type { NodeJSON } from 'prosekit/core'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import { locateEditor } from './editor'
+import { unhover } from './mouse'
 import { waitForStableElement } from './query'
 
 function getExamples(story: string) {
@@ -212,6 +213,8 @@ async function getStableHTML({
   shouldWaitForImageToLoad: boolean
   setup?: () => Promise<void>
 }): Promise<string> {
+  await unhover()
+
   const screen = await renderExample(framework, story)
 
   if (setup) {

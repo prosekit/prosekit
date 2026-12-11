@@ -82,9 +82,9 @@ export class EditorInstance {
   commands: Record<string, CommandAction> = {}
 
   private tree: FacetNode
+  private factoryPlugins = new Map<PluginFactory, readonly Plugin[]>()
   private directEditorProps: DirectEditorProps
   private afterMounted: Array<VoidFunction> = []
-  private factoryPlugins = new Map<PluginFactory, readonly Plugin[]>()
 
   constructor(extension: Extension) {
     this.tree = (extension as BaseExtension).getTree()

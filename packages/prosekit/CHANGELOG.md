@@ -1,5 +1,31 @@
 # prosekit
 
+## 0.23.5
+
+### Patch Changes
+
+- [`ac58d95`](https://github.com/ocavue/prosekit/commit/ac58d95d17f64b9d0ae02a5c7a9c08bf2c6a4bcb) ![](https://prosekit.dev/b/core)
+
+  `editor.use()` no longer parses the default content again or recreates plugins.
+- [`397b3bd`](https://github.com/ocavue/prosekit/commit/397b3bdb2422ada06f1200ed32cbdb40e25ddeb5) ![](https://prosekit.dev/b/extensions)
+
+  Fix an infinite redraw loop in `definePageRendering` with `prosemirror-view` 1.43. The page layout now lives in the plugin state, and ProseMirror updates the `pm-page-chunk` wrappers through decorations. The wrappers no longer change their own attributes.
+- [`b7d805e`](https://github.com/ocavue/prosekit/commit/b7d805eb7af7f2fde46e46492ad5efe4d64ef620) ![](https://prosekit.dev/b/core)
+
+  Editors that share an extension no longer share keymaps and event handlers.
+- [`ef9eba0`](https://github.com/ocavue/prosekit/commit/ef9eba001c1f523f06545fcb3e2c11526ac2cb86) ![](https://prosekit.dev/b/pm)
+
+  Update ProseMirror dependencies.
+- [`dba51cf`](https://github.com/ocavue/prosekit/commit/dba51cfb9af70bf2aee6191eff7dc7feb10e0a8a) ![](https://prosekit.dev/b/core)
+
+  Fix the first typed character losing its marks in a new editor.
+- [`582d0c0`](https://github.com/ocavue/prosekit/commit/582d0c0659796cf50089002f245dd4b8a694b762) ![](https://prosekit.dev/b/core)
+
+  `editor.use()` now applies the extension immediately when the editor is not mounted.
+- [`775dab3`](https://github.com/ocavue/prosekit/commit/775dab32b33d10a4c8b7d0fdf4d155acd4072558) ![](https://prosekit.dev/b/core)
+
+  Node view and mark view plugins are now reused when other extensions change.
+
 ## 0.23.4
 
 ### Patch Changes

@@ -5,8 +5,6 @@ import { defineFacet, type Facet } from './facet.ts'
 import { rootFacet, type RootPayload } from './root.ts'
 
 /**
- * A function that creates one or multiple plugins for an editor.
- *
  * @internal
  */
 export type PluginFactory = (context: { schema: Schema }) => Plugin | Plugin[]
@@ -23,12 +21,6 @@ export interface InitialStateContext {
  */
 export interface PluginContext {
   schema: Schema
-
-  /**
-   * Returns the plugins that the given factory creates for the current editor.
-   * The editor calls a factory once, and reuses its plugins until the factory
-   * is removed from the editor.
-   */
   callFactory: (factory: PluginFactory) => readonly Plugin[]
 }
 
@@ -41,17 +33,7 @@ export type InitialStateConfig = Pick<EditorStateConfig, 'doc' | 'selection' | '
  * @internal
  */
 export interface StatePayload {
-  /**
-   * Returns the initial document, selection and stored marks. The editor calls
-   * it once, when the editor is created.
-   */
   getInitialState?: (ctx: InitialStateContext) => InitialStateConfig
-
-  /**
-   * Returns the plugins from higher to lower priority. The editor calls it
-   * when the editor is created, and each time an extension that provides
-   * plugins is added or removed.
-   */
   getPlugins?: (ctx: PluginContext) => readonly Plugin[]
 }
 

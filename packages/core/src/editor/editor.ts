@@ -180,11 +180,6 @@ export class EditorInstance {
     return htmlFromNode(doc, { ...options, DOMSerializer })
   }
 
-  /**
-   * Returns the plugins of the editor, from higher to lower priority. Calls
-   * each new plugin factory once, and drops the plugins of the factories that
-   * are no longer in the editor.
-   */
   private resolvePlugins(payload: StatePayload | undefined): Plugin[] {
     const schema = this.schema
     const oldFactoryPlugins = this.factoryPlugins
@@ -227,8 +222,6 @@ export class EditorInstance {
 
     const newPayload = this.tree.getRootOutput()
 
-    // The state facet node keeps its output until an extension under it is
-    // added or removed.
     if (newPayload.state !== oldPayload.state) {
       const oldState = this.getState()
       const newPlugins = this.resolvePlugins(newPayload.state)

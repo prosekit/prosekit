@@ -10,9 +10,7 @@ import type { PlainExtension } from '../types/extension.ts'
  * Adds a ProseMirror plugin to the editor.
  *
  * @param plugin - The ProseMirror plugin to add, or an array of plugins, or a
- * function that returns one or multiple plugins. Each editor calls the function
- * once, and reuses the returned plugins while the extension stays in the
- * editor.
+ * function that returns one or multiple plugins.
  */
 export function definePlugin(
   plugin: Plugin | Plugin[] | PluginFactory,
@@ -25,12 +23,6 @@ function definePluginPayload(payload: PluginPayload): PlainExtension {
 }
 
 /**
- * A plugin, an array of plugins, or a function that returns them.
- *
- * The editor identifies a function by reference. It calls each function once
- * and reuses the returned plugins while the function stays in the editor. A
- * facet that needs different plugins must return a new function.
- *
  * @internal
  */
 export type PluginPayload = Plugin | Plugin[] | PluginFactory

@@ -1,69 +1,81 @@
 import type { Mark, ProseMirrorNode, Schema } from '@prosekit/pm/model'
 import type { EditorStateConfig, Plugin, Selection } from '@prosekit/pm/state'
 
-import { assert } from '../utils/assert.ts'
-
 import { defineFacet, type Facet } from './facet.ts'
 import { rootFacet, type RootPayload } from './root.ts'
 
-export type StatePayload = (ctx: { schema: Schema }) => EditorStateConfig
+/**
+ * @internal
+ */
+export type PluginFactory = (context: { schema: Schema }) => Plugin | Plugin[]
+
+/**
+ * @internal
+ */
+export interface InitialStateContext {
+  schema: Schema
+}
+
+/**
+ * @internal
+ */
+export interface PluginContext {
+  schema: Schema
+  callFactory: (factory: PluginFactory) => readonly Plugin[]
+}
+
+/**
+ * @internal
+ */
+export type InitialStateConfig = Pick<EditorStateConfig, 'doc' | 'selection' | 'storedMarks'>
+
+/**
+ * @internal
+ */
+export interface StatePayload {
+  getInitialState?: (ctx: InitialStateContext) => InitialStateConfig
+  getPlugins?: (ctx: PluginContext) => readonly Plugin[]
+}
 
 export const stateFacet: Facet<StatePayload, RootPayload> = defineFacet({
-  reduce: () => {
-    // An array of state payloads from lower to higher priority.
-    let callbacks: StatePayload[] = []
+  reducer: (payloads: StatePayload[]): RootPayload => {
+    // An array of state payloads from higher to lower priority. This matches
+    // the order of plugins required by ProseMirror.
+    const reversedPayloads = [...payloads].reverse()
 
-    const state: StatePayload = (ctx) => {
+    const getInitialState = (ctx: InitialStateContext): InitialStateConfig => {
       let doc: ProseMirrorNode | undefined
       let selection: Selection | undefined
-      let schema: Schema | undefined = ctx.schema
       const markSet = new Set<Mark>()
-      const pluginSet = new Set<Plugin>()
 
-      // An array of state payloads from higher to lower priority. This matches the
-      // order of plugins required by ProseMirror.
-      const reversedCallbacks = [...callbacks].reverse()
-
-      for (const callback of reversedCallbacks) {
-        const config = callback(ctx)
+      for (const payload of reversedPayloads) {
+        const config = payload.getInitialState?.(ctx)
+        if (!config) continue
 
         doc ||= config.doc
         selection ||= config.selection
-        schema ||= config.schema
 
         for (const mark of (config.storedMarks ?? [])) {
           markSet.add(mark)
         }
+      }
 
-        for (const plugin of (config.plugins ?? [])) {
-          // `config.plugins` is an array of plugins from higher to lower priority.
+      return { doc, selection, storedMarks: Array.from(markSet) }
+    }
+
+    const getPlugins = (ctx: PluginContext): Plugin[] => {
+      const pluginSet = new Set<Plugin>()
+
+      for (const payload of reversedPayloads) {
+        for (const plugin of (payload.getPlugins?.(ctx) ?? [])) {
           pluginSet.add(plugin)
         }
       }
 
-      // If both doc and schema are provided, the schema is not needed.
-      if (doc && schema) {
-        schema = undefined
-      }
-
-      assert(
-        doc || schema,
-        "Can't create state without a schema nor a document",
-      )
-
-      return {
-        doc,
-        selection,
-        schema,
-        storedMarks: Array.from(markSet),
-        plugins: Array.from(pluginSet),
-      }
+      return Array.from(pluginSet)
     }
 
-    return function reducer(inputs) {
-      callbacks = inputs
-      return { state }
-    }
+    return { state: { getInitialState, getPlugins } }
   },
   singleton: true,
   parent: rootFacet,

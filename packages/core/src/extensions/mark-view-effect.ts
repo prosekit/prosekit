@@ -68,12 +68,10 @@ const markViewFactoryFacet = defineFacet<MarkViewFactoryInput, PluginPayload>({
       markViews[name] = factory.factory(args)
     }
 
-    return () => [
-      new ProseMirrorPlugin({
-        key: new PluginKey('prosekit-mark-view-effect'),
-        props: { markViews },
-      }),
-    ]
+    return new ProseMirrorPlugin({
+      key: new PluginKey('prosekit-mark-view-effect'),
+      props: { markViews },
+    })
   },
   parent: pluginFacet,
 })

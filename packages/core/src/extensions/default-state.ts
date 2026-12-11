@@ -1,7 +1,7 @@
-import { Selection, type EditorStateConfig } from '@prosekit/pm/state'
+import { Selection } from '@prosekit/pm/state'
 
 import { defineFacetPayload } from '../facets/facet-extension.ts'
-import { stateFacet } from '../facets/state.ts'
+import { stateFacet, type InitialStateConfig, type InitialStateContext } from '../facets/state.ts'
 import type { PlainExtension } from '../types/extension.ts'
 import type { NodeJSON, SelectionJSON } from '../types/model.ts'
 import { getEditorContentJSON } from '../utils/editor-content.ts'
@@ -29,17 +29,17 @@ export function defineDefaultState({
   defaultSelection,
   defaultContent,
 }: DefaultStateOptions): PlainExtension {
-  return defineFacetPayload(stateFacet, [
-    ({ schema }) => {
-      const config: EditorStateConfig = {}
-      if (defaultContent) {
-        const json = getEditorContentJSON(schema, defaultContent)
-        config.doc = schema.nodeFromJSON(json)
-        if (defaultSelection) {
-          config.selection = Selection.fromJSON(config.doc, defaultSelection)
-        }
+  const getInitialState = ({ schema }: InitialStateContext): InitialStateConfig => {
+    const config: InitialStateConfig = {}
+    if (defaultContent) {
+      const json = getEditorContentJSON(schema, defaultContent)
+      config.doc = schema.nodeFromJSON(json)
+      if (defaultSelection) {
+        config.selection = Selection.fromJSON(config.doc, defaultSelection)
       }
-      return config
-    },
-  ]) as PlainExtension
+    }
+    return config
+  }
+
+  return defineFacetPayload(stateFacet, [{ getInitialState }]) as PlainExtension
 }

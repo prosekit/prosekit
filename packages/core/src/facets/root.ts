@@ -1,39 +1,32 @@
 import type { Schema } from '@prosekit/pm/model'
-import type { EditorStateConfig } from '@prosekit/pm/state'
 import type { DirectEditorProps } from '@prosekit/pm/view'
 
 import type { CommandCreators } from '../types/extension-command.ts'
 
 import { Facet } from './facet.ts'
+import type { StatePayload } from './state.ts'
 
 export type RootPayload = {
   schema?: Schema | null
   commands?: CommandCreators
-  state?: (ctx: { schema: Schema }) => EditorStateConfig
+  state?: StatePayload
   view?: Omit<DirectEditorProps, 'state'>
 }
 
-export type RootOutput = {
-  schema?: Schema | null
-  commands?: CommandCreators
-  state?: EditorStateConfig
-  view?: Omit<DirectEditorProps, 'state'>
-}
+export type RootOutput = RootPayload
 
 function rootReducer(inputs: RootPayload[]): RootOutput {
   let schema: Schema | undefined
   let commands: CommandCreators | undefined
-  let stateFunc: ((ctx: { schema: Schema }) => EditorStateConfig) | undefined
+  let state: StatePayload | undefined
   let view: Omit<DirectEditorProps, 'state'> | undefined
 
   for (const input of inputs) {
     schema = input.schema || schema
     commands = input.commands || commands
-    stateFunc = input.state || stateFunc
+    state = input.state || state
     view = input.view || view
   }
-
-  const state = schema && (stateFunc?.({ schema }) ?? { schema })
 
   return { schema, state, commands, view }
 }

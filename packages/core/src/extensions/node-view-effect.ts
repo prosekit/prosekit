@@ -68,12 +68,10 @@ const nodeViewFactoryFacet = defineFacet<NodeViewFactoryInput, PluginPayload>({
       nodeViews[name] = factory.factory(args)
     }
 
-    return () => [
-      new ProseMirrorPlugin({
-        key: new PluginKey('prosekit-node-view-effect'),
-        props: { nodeViews },
-      }),
-    ]
+    return new ProseMirrorPlugin({
+      key: new PluginKey('prosekit-node-view-effect'),
+      props: { nodeViews },
+    })
   },
   parent: pluginFacet,
 })

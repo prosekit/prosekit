@@ -86,7 +86,7 @@ export class EditorInstance {
   private directEditorProps: DirectEditorProps
 
   constructor(extension: Extension) {
-    this.tree = (extension as BaseExtension).getTree()
+    this.tree = (extension as BaseExtension).getIsolatedTree()
 
     const payload = this.tree.getRootOutput()
     const schema = payload.schema
@@ -203,7 +203,9 @@ export class EditorInstance {
       return
     }
 
-    const tree = (extension as BaseExtension).getTree()
+    const tree = add
+      ? (extension as BaseExtension).getIsolatedTree()
+      : (extension as BaseExtension).getTree()
     const payload = tree.getRootOutput()
 
     if (payload?.schema) {

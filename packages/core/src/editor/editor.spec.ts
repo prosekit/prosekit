@@ -5,11 +5,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { insertText } from '../commands/insert-text.ts'
 import { wrap } from '../commands/wrap.ts'
 import { defineCommands } from '../extensions/command.ts'
+import { defineUpdateHandler } from '../extensions/events/plugin-view.ts'
+import { defineKeymap } from '../extensions/keymap.ts'
 import { definePlugin } from '../extensions/plugin.ts'
 import { defineTestExtension, setupTest } from '../testing/index.ts'
 import type { NodeJSON } from '../types/model.ts'
 
-import { createEditor } from './editor.ts'
+import { createEditor, type Editor } from './editor.ts'
 
 describe('createEditor', () => {
   it('can mount the editor', () => {
@@ -224,6 +226,53 @@ describe('createEditor', () => {
 
     editor.mount(document.body.appendChild(document.createElement('div')))
     expect(key.get(editor.state)).toBeUndefined()
+  })
+
+  it('does not share keymaps between editors that share an extension', () => {
+    const extension = defineTestExtension()
+    const editor1 = createEditor({ extension })
+    const editor2 = createEditor({ extension })
+    editor1.mount(document.body.appendChild(document.createElement('div')))
+    editor2.mount(document.body.appendChild(document.createElement('div')))
+
+    expect(editor1.schema).toBe(extension.schema)
+    expect(editor2.schema).toBe(extension.schema)
+
+    const press = (editor: Editor) => {
+      editor.view.dom.dispatchEvent(new KeyboardEvent('keydown', { key: 'F9', bubbles: true, cancelable: true }))
+    }
+    const handler1 = vi.fn(returnTrue)
+    const handler2 = vi.fn(returnTrue)
+
+    editor1.use(defineKeymap({ F9: handler1 }))
+    press(editor2)
+    expect(handler1).not.toHaveBeenCalled()
+
+    editor2.use(defineKeymap({ F9: handler2 }))
+    press(editor1)
+    expect(handler1).toHaveBeenCalledTimes(1)
+    expect(handler2).not.toHaveBeenCalled()
+  })
+
+  it('does not share handlers between editors that use the same extension', () => {
+    const editor1 = createEditor({ extension: defineTestExtension() })
+    const editor2 = createEditor({ extension: defineTestExtension() })
+    editor1.mount(document.body.appendChild(document.createElement('div')))
+    editor2.mount(document.body.appendChild(document.createElement('div')))
+
+    const shared = defineUpdateHandler(noop)
+    editor1.use(shared)
+    editor2.use(shared)
+
+    const handler1 = vi.fn()
+    editor1.use(defineUpdateHandler(handler1))
+    handler1.mockClear()
+
+    editor2.exec(insertText({ text: 'a' }))
+    expect(handler1).not.toHaveBeenCalled()
+
+    editor1.exec(insertText({ text: 'a' }))
+    expect(handler1).toHaveBeenCalled()
   })
 
   it('can remove an extension after the editor is unmounted', () => {

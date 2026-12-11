@@ -101,6 +101,22 @@ export function subtractFacetNode<I, O>(
   )
 }
 
+/**
+ * @internal
+ */
+export function isolateFacetNode<I, O>(node: FacetNode<I, O>): FacetNode<I, O> {
+  let changed = node.facet.stateful
+  const children = new Map<number, FacetNode>()
+
+  for (const [key, child] of node.children) {
+    const isolated = isolateFacetNode(child)
+    changed ||= isolated !== child
+    children.set(key, isolated)
+  }
+
+  return changed ? new FacetNode(node.facet, node.inputs, children) : node
+}
+
 export class FacetNode<I = any, O = any> {
   output: Tuple5<O | null> | null = null
 

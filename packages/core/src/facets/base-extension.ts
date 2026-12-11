@@ -3,7 +3,7 @@ import type { Schema } from '@prosekit/pm/model'
 import type { Extension, ExtensionTyping } from '../types/extension.ts'
 import type { Priority } from '../types/priority.ts'
 
-import type { FacetNode } from './facet-node.ts'
+import { isolateFacetNode, type FacetNode } from './facet-node.ts'
 import type { Tuple5 } from './facet-types.ts'
 import type { Facet } from './facet.ts'
 import { schemaFacet } from './schema.ts'
@@ -24,11 +24,24 @@ export abstract class BaseExtension<T extends ExtensionTyping = ExtensionTyping>
   abstract createTree(priority: Priority): FacetNode
 
   /**
+   * Returns the facet tree of this extension. The tree is cached, so all
+   * callers get the same nodes.
+   *
    * @internal
    */
   getTree(priority?: Priority): FacetNode {
     const pri = priority ?? this.priority ?? (2 satisfies typeof Priority.default)
     return (this.trees[pri] ||= this.createTree(pri))
+  }
+
+  /**
+   * Returns a copy of the facet tree for one editor. Stateful facets get new
+   * nodes, so editors that use the same extension don't share their state.
+   *
+   * @internal
+   */
+  getIsolatedTree(priority?: Priority): FacetNode {
+    return isolateFacetNode(this.getTree(priority))
   }
 
   /**

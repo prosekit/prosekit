@@ -86,7 +86,7 @@ export class EditorInstance {
   private directEditorProps: DirectEditorProps
 
   constructor(extension: Extension) {
-    this.tree = (extension as BaseExtension).getTree()
+    this.tree = (extension as BaseExtension).getIsolatedTree()
 
     const payload = this.tree.getRootOutput()
     const schema = payload.schema
@@ -203,7 +203,9 @@ export class EditorInstance {
       return
     }
 
-    const tree = (extension as BaseExtension).getTree()
+    const tree = add
+      ? (extension as BaseExtension).getIsolatedTree()
+      : (extension as BaseExtension).getTree()
     const payload = tree.getRootOutput()
 
     if (payload?.schema) {
@@ -279,24 +281,6 @@ export class EditorInstance {
       throw new ProseKitError('Editor is not mounted')
     }
     return this.view
-  }
-
-  public definePlugins(plugins: readonly Plugin[]): void {
-    const view = this.assertView
-    const state = view.state
-    const newPlugins = [...plugins, ...state.plugins]
-    const newState = state.reconfigure({ plugins: newPlugins })
-    view.setProps({ state: newState })
-  }
-
-  public removePlugins(plugins: readonly Plugin[]): void {
-    const view = this.view
-    if (!view) return
-
-    const state = view.state
-    const newPlugins = state.plugins.filter((p) => !plugins.includes(p))
-    const newState = state.reconfigure({ plugins: newPlugins })
-    view.setProps({ state: newState })
   }
 
   exec(command: Command): boolean {

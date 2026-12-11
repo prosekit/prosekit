@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { createEditor } from '../editor/editor.ts'
 import { defineTestExtension } from '../testing/index.ts'
+import { inputText } from '../testing/keyboard.ts'
 
 import type { DefaultStateOptions } from './default-state.ts'
 
@@ -48,5 +49,27 @@ describe('defineDefaultState', () => {
     expect(editor.state.selection.content().content.toString()).toEqual(
       '<paragraph("doc")>',
     )
+  })
+
+  it('keeps the marks of the first inserted text', async () => {
+    const editor = createEditor({
+      extension: defineTestExtension(),
+      defaultContent: {
+        type: 'doc',
+        content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'bold', marks: [{ type: 'bold' }] }] },
+        ],
+      },
+      defaultSelection: { type: 'text', anchor: 3, head: 3 },
+    })
+    expect(editor.state.storedMarks).toBeNull()
+
+    editor.mount(document.body.appendChild(document.createElement('div')))
+    editor.focus()
+    await inputText('x')
+
+    expect(editor.getDocJSON().content).toEqual([
+      { type: 'paragraph', content: [{ type: 'text', text: 'boxld', marks: [{ type: 'bold' }] }] },
+    ])
   })
 })

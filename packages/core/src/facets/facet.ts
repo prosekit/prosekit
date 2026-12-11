@@ -21,6 +21,10 @@ export class Facet<Input, Output> {
    */
   readonly singleton: boolean
   /**
+   * @internal
+   */
+  readonly stateful: boolean
+  /**
    * A index path to retrieve the current facet in a tree from the root.
    *
    * @internal
@@ -48,6 +52,7 @@ export class Facet<Input, Output> {
 
     this.parent = parent
     this.singleton = singleton
+    this.stateful = !!reduce
     this.path = parent ? [...parent.path, this.index] : []
   }
 

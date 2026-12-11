@@ -272,8 +272,8 @@ importers:
         specifier: ^0.1.6
         version: 0.1.6
       prosemirror-flat-list:
-        specifier: ^0.7.5
-        version: 0.7.5
+        specifier: ^0.7.6
+        version: 0.7.6
       prosemirror-gapcursor:
         specifier: ^1.4.1
         version: 1.4.1
@@ -6484,8 +6484,8 @@ packages:
   prosemirror-enter-rules@0.1.6:
     resolution: {integrity: sha512-l/mddqScZT0FICDNu6Kijs6zpAPRnMZG4pZAlCHIl7uVg26kLSK+NM3JuKkFKBN1Zs2l1Qi/SYc2Z6dmA4elPQ==}
 
-  prosemirror-flat-list@0.7.5:
-    resolution: {integrity: sha512-xNHw6OoZp9GFjz6YItAX7Fk/H+haUK8dMtHzhigB1VKXMhjT/aqJiwoy1eji0t34xNZyVzmZcCtkUftxtPf2Lw==}
+  prosemirror-flat-list@0.7.6:
+    resolution: {integrity: sha512-oHdp/i/L4Z5/aAykd6WfpzrWVIpVgoflr+gLtevDYDX4m+9XBtaSIJh2aksiWynUBAcUCdPL1U60J26/C20umg==}
 
   prosemirror-gapcursor@1.4.1:
     resolution: {integrity: sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw==}
@@ -6546,8 +6546,8 @@ packages:
   prosemirror-model@1.25.13:
     resolution: {integrity: sha512-MlDMWGjYXaYOeCiO17jcybntCOzPnN+97U0809ke2QsgPtxW3n5/sD6ZKyJONUgMw1iP93ohZTjeKjnRJ7L6kQ==}
 
-  prosemirror-safari-ime-span@1.0.2:
-    resolution: {integrity: sha512-QJqD8s1zE/CuK56kDsUhndh5hiHh/gFnAuPOA9ytva2s85/ZEt2tNWeALTJN48DtWghSKOmiBsvVn2OlnJ5H2w==}
+  prosemirror-safari-ime-span@1.0.4:
+    resolution: {integrity: sha512-QGHptPzrFCkDsXZ51vTbK4YXqrm7iNjtV6oo62QrQBkXlDk/rIrN9IykKX2GBoN0YbqTyD5NTCPOLdVZf3hO/g==}
 
   prosemirror-search@1.1.1:
     resolution: {integrity: sha512-1dbxbF1YYlP9mYJnFbfdOb9+RTdFHeZ/GwgEyHD4jg9szA8EVitMCnfXUBYLmFun500FMZBkRvcV0gp5BpLw4Q==}
@@ -13514,12 +13514,12 @@ snapshots:
       prosemirror-state: 1.4.4
       prosemirror-view: 1.44.3
 
-  prosemirror-flat-list@0.7.5:
+  prosemirror-flat-list@0.7.6:
     dependencies:
       prosemirror-commands: 1.7.2
       prosemirror-inputrules: 1.7.0
       prosemirror-model: 1.25.13
-      prosemirror-safari-ime-span: 1.0.2
+      prosemirror-safari-ime-span: 1.0.4
       prosemirror-splittable: 1.1.0(prosemirror-model@1.25.13)(prosemirror-state@1.4.4)(prosemirror-transform@1.12.8)
       prosemirror-state: 1.4.4
       prosemirror-transform: 1.12.8
@@ -13571,7 +13571,7 @@ snapshots:
     dependencies:
       orderedmap: 2.1.1
 
-  prosemirror-safari-ime-span@1.0.2:
+  prosemirror-safari-ime-span@1.0.4:
     dependencies:
       prosemirror-state: 1.4.4
       prosemirror-view: 1.44.3

@@ -1,5 +1,5 @@
 import type { HostElement } from '@aria-ui/core'
-import { defineUpdateHandler, type Editor, type UpdateHandler } from '@prosekit/core'
+import { defineMountHandler, defineUpdateHandler, union, type Editor, type UpdateHandler } from '@prosekit/core'
 
 import { useEditorExtension } from './use-editor-extension.ts'
 
@@ -11,6 +11,9 @@ export function useEditorUpdateEvent(
   getEditor: () => Editor | null,
   handler: UpdateHandler,
 ): void {
-  const extension = defineUpdateHandler(handler)
+  const extension = union(
+    defineMountHandler((view) => handler(view, view.state)),
+    defineUpdateHandler(handler),
+  )
   useEditorExtension(host, getEditor, extension)
 }

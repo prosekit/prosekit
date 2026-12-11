@@ -1,4 +1,5 @@
 import { EditorNotFoundError, type Editor, type Extension } from '@prosekit/core'
+import { queueExtension } from '@prosekit/web'
 import { toValue, watchPostEffect, type MaybeRefOrGetter } from 'vue'
 
 import { useEditorContext } from '../injection/editor-context.ts'
@@ -20,7 +21,7 @@ export function useEditorExtension(
       throw new EditorNotFoundError()
     }
     if (extension) {
-      onCleanup(editor.use(extension))
+      onCleanup(queueExtension(editor, extension))
     }
   })
 }

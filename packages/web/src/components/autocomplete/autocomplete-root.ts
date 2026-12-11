@@ -19,6 +19,7 @@ import { defineDOMEventHandler, defineKeymap, union, withPriority, type Editor, 
 import { AutocompleteRule, defineAutocomplete, type MatchHandler } from '@prosekit/extensions/autocomplete'
 
 import { useEditorExtension } from '../../hooks/use-editor-extension.ts'
+import { queueExtension } from '../../queue-extension.ts'
 import { KeyboardEventTarget } from '../../utils/event.ts'
 import { getSafeEditorView } from '../../utils/get-safe-editor-view.ts'
 import { resolveAnchor, type AnchorReference } from '../../utils/resolve-anchor.ts'
@@ -280,7 +281,7 @@ function useAutocompleteExtension(
       requestOpenChange,
     )
     const extension = defineAutocomplete(rule)
-    return editor.use(extension)
+    return queueExtension(editor, extension)
   })
 }
 

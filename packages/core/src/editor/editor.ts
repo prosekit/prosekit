@@ -1,4 +1,4 @@
-import { isDeepEqual } from '@ocavue/utils'
+import { isDeepEqual, isShallowEqual } from '@ocavue/utils'
 import type { ProseMirrorNode, Schema } from '@prosekit/pm/model'
 import { EditorState, type Command, type Plugin, type Selection, type Transaction } from '@prosekit/pm/state'
 import { EditorView, type DirectEditorProps, type EditorProps } from '@prosekit/pm/view'
@@ -7,6 +7,7 @@ import { ProseKitError } from '../error.ts'
 import { defineDefaultState } from '../extensions/default-state.ts'
 import type { BaseExtension } from '../facets/base-extension.ts'
 import { subtractFacetNode, unionFacetNode, type FacetNode } from '../facets/facet-node.ts'
+import type { PluginFactory, StatePayload } from '../facets/state.ts'
 import type { CommandAction, CommandCreator } from '../types/extension-command.ts'
 import type {
   Extension,
@@ -81,6 +82,7 @@ export class EditorInstance {
   commands: Record<string, CommandAction> = {}
 
   private tree: FacetNode
+  private factoryPlugins = new Map<PluginFactory, readonly Plugin[]>()
   private directEditorProps: DirectEditorProps
 
   constructor(extension: Extension) {
@@ -88,11 +90,16 @@ export class EditorInstance {
 
     const payload = this.tree.getRootOutput()
     const schema = payload.schema
-    const stateConfig = payload.state
 
-    assert(schema && stateConfig, 'Schema must be defined')
+    assert(schema, 'Schema must be defined')
 
-    const state = EditorState.create(stateConfig)
+    this.schema = schema
+
+    const state = EditorState.create({
+      schema,
+      ...payload.state?.getInitialState?.({ schema }),
+      plugins: this.resolvePlugins(payload.state),
+    })
 
     if (payload.commands) {
       for (const [name, commandCreator] of Object.entries(payload.commands)) {
@@ -103,7 +110,6 @@ export class EditorInstance {
     this.nodes = createNodeActionsRaw(state.schema, this.getState)
     this.marks = createMarkActionsRaw(state.schema, this.getState)
 
-    this.schema = state.schema
     this.directEditorProps = { state, ...payload.view }
   }
 
@@ -174,6 +180,23 @@ export class EditorInstance {
     return htmlFromNode(doc, { ...options, DOMSerializer })
   }
 
+  private resolvePlugins(payload: StatePayload | undefined): Plugin[] {
+    const schema = this.schema
+    const oldFactoryPlugins = this.factoryPlugins
+    const newFactoryPlugins = new Map<PluginFactory, readonly Plugin[]>()
+
+    const callFactory = (factory: PluginFactory): readonly Plugin[] => {
+      let plugins = newFactoryPlugins.get(factory) ?? oldFactoryPlugins.get(factory)
+      plugins ||= [factory({ schema })].flat()
+      newFactoryPlugins.set(factory, plugins)
+      return plugins
+    }
+
+    const plugins = payload?.getPlugins?.({ schema, callFactory }) ?? []
+    this.factoryPlugins = newFactoryPlugins
+    return [...plugins]
+  }
+
   private updateExtension(extension: Extension, add: boolean): void {
     if (this.view?.isDestroyed) {
       console.warn('[prosekit] Unable to update extensions because the editor view is destroyed but not unmounted.')
@@ -194,18 +217,20 @@ export class EditorInstance {
     }
 
     const oldPayload = this.tree.getRootOutput()
-    const oldState = this.getState()
-    const oldPlugins = [...oldState.plugins]
 
     this.tree = add
       ? unionFacetNode(this.tree, tree)
       : subtractFacetNode(this.tree, tree)
 
     const newPayload = this.tree.getRootOutput()
-    const newPlugins = [...(newPayload?.state?.plugins ?? [])]
 
-    if (!isDeepEqual(oldPlugins, newPlugins)) {
-      this.updateState(oldState.reconfigure({ plugins: newPlugins }))
+    if (newPayload.state !== oldPayload.state) {
+      const oldState = this.getState()
+      const newPlugins = this.resolvePlugins(newPayload.state)
+
+      if (!isShallowEqual(oldState.plugins, newPlugins)) {
+        this.updateState(oldState.reconfigure({ plugins: newPlugins }))
+      }
     }
 
     if (

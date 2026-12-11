@@ -1,23 +1,21 @@
-import type { Schema } from '@prosekit/pm/model'
-import { Plugin, type ProseMirrorPlugin } from '@prosekit/pm/state'
+import { Plugin } from '@prosekit/pm/state'
 
 import { ProseKitError } from '../error.ts'
 import { defineFacetPayload } from '../facets/facet-extension.ts'
 import { defineFacet, type Facet } from '../facets/facet.ts'
-import { stateFacet, type StatePayload } from '../facets/state.ts'
+import { stateFacet, type PluginContext, type PluginFactory, type StatePayload } from '../facets/state.ts'
 import type { PlainExtension } from '../types/extension.ts'
 
 /**
  * Adds a ProseMirror plugin to the editor.
  *
  * @param plugin - The ProseMirror plugin to add, or an array of plugins, or a
- * function that returns one or multiple plugins.
+ * function that returns one or multiple plugins. Each editor calls the function
+ * once, and reuses the returned plugins while the extension stays in the
+ * editor.
  */
 export function definePlugin(
-  plugin:
-    | Plugin
-    | Plugin[]
-    | ((context: { schema: Schema }) => Plugin | Plugin[]),
+  plugin: Plugin | Plugin[] | PluginFactory,
 ): PlainExtension {
   return definePluginPayload(plugin)
 }
@@ -27,21 +25,24 @@ function definePluginPayload(payload: PluginPayload): PlainExtension {
 }
 
 /**
+ * A plugin, an array of plugins, or a function that returns them.
+ *
+ * The editor identifies a function by reference. It calls each function once
+ * and reuses the returned plugins while the function stays in the editor. A
+ * facet that needs different plugins must return a new function.
+ *
  * @internal
  */
-export type PluginPayload =
-  | Plugin
-  | Plugin[]
-  | ((context: { schema: Schema }) => Plugin | Plugin[])
+export type PluginPayload = Plugin | Plugin[] | PluginFactory
 
 /**
  * @internal
  */
 export const pluginFacet: Facet<PluginPayload, StatePayload> = defineFacet({
   reducer: (payloads): StatePayload => {
-    return ({ schema }) => {
+    const getPlugins = ({ callFactory }: PluginContext): Plugin[] => {
       // An array of plugins from lower to higher priority.
-      const plugins: ProseMirrorPlugin[] = []
+      const plugins: Plugin[] = []
 
       for (const payload of payloads) {
         if (payload instanceof Plugin) {
@@ -52,7 +53,7 @@ export const pluginFacet: Facet<PluginPayload, StatePayload> = defineFacet({
         ) {
           plugins.push(...payload)
         } else if (typeof payload === 'function') {
-          plugins.push(...[payload({ schema })].flat())
+          plugins.push(...callFactory(payload))
         } else {
           throw new ProseKitError('Invalid plugin')
         }
@@ -60,10 +61,10 @@ export const pluginFacet: Facet<PluginPayload, StatePayload> = defineFacet({
 
       // An array of plugins from higher to lower priority. This matches the
       // order of plugins required by ProseMirror.
-      const reversedPlugins = [...plugins].reverse()
-
-      return { plugins: reversedPlugins }
+      return plugins.reverse()
     }
+
+    return { getPlugins }
   },
   parent: stateFacet,
 })

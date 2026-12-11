@@ -6,6 +6,7 @@ import {
   collapseSelection,
   emptyEditor,
   extendSelection,
+  focusEditor,
   getSelectedHtml,
   getSelectedText,
   moveSelection,
@@ -211,7 +212,7 @@ async function setup() {
 
   const typeAndSelect = async () => {
     // Type "Hello world"
-    await userEvent.click(editor)
+    await focusEditor({ editor })
     await collapseSelection('end')
     await userEvent.type(editor, 'Hello world')
 

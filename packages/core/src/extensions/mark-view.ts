@@ -29,12 +29,10 @@ const markViewFacet = defineFacet<MarkViewOptions, PluginPayload>({
       }
     }
 
-    return () => [
-      new ProseMirrorPlugin({
-        key: new PluginKey('prosekit-mark-view'),
-        props: { markViews },
-      }),
-    ]
+    return new ProseMirrorPlugin({
+      key: new PluginKey('prosekit-mark-view'),
+      props: { markViews },
+    })
   },
   parent: pluginFacet,
 })

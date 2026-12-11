@@ -33,7 +33,6 @@ describe('defineCodeBlockShiki', () => {
       themes: { light: 'github-light', dark: 'github-dark' },
     })
 
-    // The default color is the light theme, the dark one is in a CSS variable
     expect(keyword.style.color).toBe('rgb(215, 58, 73)')
     expect(keyword.style.getPropertyValue('--shiki-dark')).toBe('#F97583')
     expect(pre.style.getPropertyValue('--prosemirror-highlight')).toBe('#24292e')
@@ -42,14 +41,14 @@ describe('defineCodeBlockShiki', () => {
     expect(pre.style.getPropertyValue('--shiki-dark-bg')).toBe('#24292e')
   })
 
-  it('accepts the default color and the prefix of the CSS variables', async () => {
-    const { keyword } = await setupHighlighted({
+  it('renders the `light-dark()` color function', async () => {
+    const { pre, keyword } = await setupHighlighted({
       themes: { light: 'github-light', dark: 'github-dark' },
-      defaultColor: 'dark',
-      cssVariablePrefix: '--code-',
+      defaultColor: 'light-dark()',
     })
 
-    expect(keyword.style.color).toBe('rgb(249, 117, 131)')
-    expect(keyword.style.getPropertyValue('--code-light')).toBe('#D73A49')
+    expect(keyword.style.color).toContain('light-dark(')
+    expect(pre.style.getPropertyValue('--prosemirror-highlight')).toBe('light-dark(#24292e, #e1e4e8)')
+    expect(pre.style.getPropertyValue('--prosemirror-highlight-bg')).toBe('light-dark(#fff, #24292e)')
   })
 })

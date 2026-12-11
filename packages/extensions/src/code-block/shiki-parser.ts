@@ -6,9 +6,6 @@ import type { ShikiBundledLanguage, ShikiBundledTheme } from './shiki-bundle.ts'
 import { createOrGetHighlighter, type HighlighterOptions } from './shiki-highlighter.ts'
 
 /**
- * The theme options given to Shiki's `codeToTokens`: a single theme, or
- * multiple themes.
- *
  * @internal
  */
 export type ShikiParserThemeOptions =
@@ -20,7 +17,7 @@ export type ShikiParserThemeOptions =
  */
 export function createLazyParser(
   highlighterOptions: HighlighterOptions,
-  themeOptions: ShikiParserThemeOptions = { theme: highlighterOptions.themes[0] },
+  themeOptions: ShikiParserThemeOptions,
 ): Parser {
   let parser: Parser | undefined
 

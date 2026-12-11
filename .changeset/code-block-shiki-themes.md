@@ -3,4 +3,4 @@
 "prosekit": minor
 ---
 
-`defineCodeBlockShiki` now accepts a map of themes, e.g. `{ light: 'github-light', dark: 'github-dark' }`, to render multiple themes as Shiki's dual themes do: the code gets the colors of the `defaultColor` theme, and the colors of the other themes in CSS variables such as `--shiki-dark`. The new `defaultColor` and `cssVariablePrefix` options are passed to Shiki.
+`defineCodeBlockShiki` now accepts a map of themes, e.g. `{ light: 'github-light', dark: 'github-dark' }`, to render Shiki's dual themes. The new `defaultColor` option selects the theme that sets the colors. Set it to `'light-dark()'` to follow the CSS `color-scheme` property.

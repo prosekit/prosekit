@@ -3,7 +3,7 @@ import type { Schema } from '@prosekit/pm/model'
 import type { Extension, ExtensionTyping } from '../types/extension.ts'
 import type { Priority } from '../types/priority.ts'
 
-import type { FacetNode } from './facet-node.ts'
+import { isolateFacetNode, type FacetNode } from './facet-node.ts'
 import type { Tuple5 } from './facet-types.ts'
 import type { Facet } from './facet.ts'
 import { schemaFacet } from './schema.ts'
@@ -29,6 +29,13 @@ export abstract class BaseExtension<T extends ExtensionTyping = ExtensionTyping>
   getTree(priority?: Priority): FacetNode {
     const pri = priority ?? this.priority ?? (2 satisfies typeof Priority.default)
     return (this.trees[pri] ||= this.createTree(pri))
+  }
+
+  /**
+   * @internal
+   */
+  getIsolatedTree(priority?: Priority): FacetNode {
+    return isolateFacetNode(this.getTree(priority))
   }
 
   /**

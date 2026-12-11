@@ -6,7 +6,7 @@ import { EditorView, type DirectEditorProps, type EditorProps } from '@prosekit/
 import { ProseKitError } from '../error.ts'
 import { defineDefaultState } from '../extensions/default-state.ts'
 import type { BaseExtension } from '../facets/base-extension.ts'
-import { isolateFacetNode, subtractFacetNode, unionFacetNode, type FacetNode } from '../facets/facet-node.ts'
+import { subtractFacetNode, unionFacetNode, type FacetNode } from '../facets/facet-node.ts'
 import type { CommandAction, CommandCreator } from '../types/extension-command.ts'
 import type {
   Extension,
@@ -84,7 +84,7 @@ export class EditorInstance {
   private directEditorProps: DirectEditorProps
 
   constructor(extension: Extension) {
-    this.tree = isolateFacetNode((extension as BaseExtension).getTree())
+    this.tree = (extension as BaseExtension).getIsolatedTree()
 
     const payload = this.tree.getRootOutput()
     const schema = payload.schema
@@ -180,7 +180,9 @@ export class EditorInstance {
       return
     }
 
-    const tree = (extension as BaseExtension).getTree()
+    const tree = add
+      ? (extension as BaseExtension).getIsolatedTree()
+      : (extension as BaseExtension).getTree()
     const payload = tree.getRootOutput()
 
     if (payload?.schema) {
@@ -196,7 +198,7 @@ export class EditorInstance {
     const oldPlugins = [...oldState.plugins]
 
     this.tree = add
-      ? unionFacetNode(this.tree, isolateFacetNode(tree))
+      ? unionFacetNode(this.tree, tree)
       : subtractFacetNode(this.tree, tree)
 
     const newPayload = this.tree.getRootOutput()

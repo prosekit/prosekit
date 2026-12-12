@@ -272,8 +272,8 @@ importers:
         specifier: ^0.1.6
         version: 0.1.6
       prosemirror-flat-list:
-        specifier: ^0.7.6
-        version: 0.7.6
+        specifier: ^0.7.8
+        version: 0.7.8
       prosemirror-gapcursor:
         specifier: ^1.4.1
         version: 1.4.1
@@ -6484,8 +6484,8 @@ packages:
   prosemirror-enter-rules@0.1.6:
     resolution: {integrity: sha512-l/mddqScZT0FICDNu6Kijs6zpAPRnMZG4pZAlCHIl7uVg26kLSK+NM3JuKkFKBN1Zs2l1Qi/SYc2Z6dmA4elPQ==}
 
-  prosemirror-flat-list@0.7.6:
-    resolution: {integrity: sha512-oHdp/i/L4Z5/aAykd6WfpzrWVIpVgoflr+gLtevDYDX4m+9XBtaSIJh2aksiWynUBAcUCdPL1U60J26/C20umg==}
+  prosemirror-flat-list@0.7.8:
+    resolution: {integrity: sha512-Voc8zPhjGedK6vXbpVl4fXnyUQfP79Qr8BZ6kpQJmKyO8TSDgE43lvQvf4XXM4/Ga7As/6c9yTPIWQWlVdSHkA==}
 
   prosemirror-gapcursor@1.4.1:
     resolution: {integrity: sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw==}
@@ -13514,7 +13514,7 @@ snapshots:
       prosemirror-state: 1.4.4
       prosemirror-view: 1.44.3
 
-  prosemirror-flat-list@0.7.6:
+  prosemirror-flat-list@0.7.8:
     dependencies:
       prosemirror-commands: 1.7.2
       prosemirror-inputrules: 1.7.0

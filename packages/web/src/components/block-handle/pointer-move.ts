@@ -14,10 +14,21 @@ export type ElementHoverHandler = (
 ) => void
 
 export interface ElementHover {
+  /**
+   * Listens for pointer events on the editor and reports the hovered block.
+   */
   extension: PlainExtension
+
+  /**
+   * Call this for `pointerout` events on the block handle root element.
+   */
   handleHostPointerOut: (view: EditorView, event: PointerEvent) => void
 }
 
+/**
+ * Tracks the block under the pointer and reports it to `handler`. `host` is
+ * the block handle root element.
+ */
 export function createElementHover(handler: ElementHoverHandler, host: Element): ElementHover {
   const handleElement = (
     node: ProseMirrorNode,
@@ -84,18 +95,25 @@ export function createElementHover(handler: ElementHoverHandler, host: Element):
     }
   }
 
+  // True after the pointer moved to an element that is not the editor or the
+  // block handle, until the pointer enters the editor again.
   let outside = false
 
+  // Whether the pointer is moving to an element that is not the editor or the
+  // block handle, for example a dialog that covers the editor.
   const isLeaving = (view: EditorView, event: PointerEvent) => {
     const target = event.relatedTarget
     return isElementLike(target) && !view.dom.contains(target) && !host.contains(target)
   }
 
+  // Clears the hover state.
   const leave = () => {
     outside = true
     handler()
   }
 
+  // Skips throttled trailing calls that run after the pointer has left. They
+  // carry the old coordinates.
   const handlePointerMove = (view: EditorView, event: PointerEvent) => {
     if (!outside) {
       handlePointerEvent(view, event)
@@ -107,6 +125,7 @@ export function createElementHover(handler: ElementHoverHandler, host: Element):
     handlePointerEvent(view, event)
   }
 
+  // Handles `pointerout` events on the editor.
   const handlePointerOut = (view: EditorView, event: PointerEvent) => {
     if (isLeaving(view, event)) {
       leave()
@@ -115,6 +134,8 @@ export function createElementHover(handler: ElementHoverHandler, host: Element):
     }
   }
 
+  // Handles `pointerout` events on the block handle. These events do not
+  // reach the editor.
   const handleHostPointerOut = (view: EditorView, event: PointerEvent) => {
     if (isLeaving(view, event)) {
       leave()

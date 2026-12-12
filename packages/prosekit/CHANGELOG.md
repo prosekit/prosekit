@@ -1,5 +1,16 @@
 # prosekit
 
+## 0.23.7
+
+### Patch Changes
+
+- [`ba223dd`](https://github.com/ocavue/prosekit/commit/ba223dd65fb7300e005ab1f7232117c89ef5ad2e) ![](https://prosekit.dev/b/web)
+
+  Close the block handle when the pointer moves from the editor onto another element that covers it, such as a dialog.
+- [`fc11405`](https://github.com/ocavue/prosekit/commit/fc1140581aaecda22f4a8b08443cab146e13d100) ![](https://prosekit.dev/b/extensions)
+
+  Update `prosemirror-flat-list` to 0.7.8.
+
 ## 0.23.6
 
 ### Patch Changes

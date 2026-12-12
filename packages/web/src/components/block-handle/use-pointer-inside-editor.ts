@@ -10,7 +10,7 @@ import { getSafeEditorView } from '../../utils/get-safe-editor-view.ts'
  * the pointer is over another element, for example a dialog that covers the
  * editor.
  */
-export function usePointerInside(host: HostElement, getEditor: () => Editor | null): () => boolean {
+export function usePointerInsideEditor(host: HostElement, getEditor: () => Editor | null): () => boolean {
   const state = createSignal(true)
   useGlobalEventListener(host, 'pointerover', (event) => {
     const view = getSafeEditorView(getEditor())

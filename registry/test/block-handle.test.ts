@@ -1,3 +1,4 @@
+import { sleep } from '@ocavue/utils'
 import type { Editor } from 'prosekit/core'
 import { expect, it, vi } from 'vitest'
 import { keyboard } from 'vitest-browser-commands/playwright'
@@ -138,6 +139,67 @@ testStory({ story: 'block-handle', emptyContent: true }, () => {
     await expect.element(p2).not.toHaveClass(/ProseMirror-selectednode/)
 
     await closeBlockHandle()
+  })
+
+  it('keeps the block handle open when the pointer moves onto it', async () => {
+    const editor = await waitForEditor()
+    await editor.click()
+    await unhover()
+
+    await userEvent.type(editor, 'Paragraph 1')
+
+    await hover(editor.locate('p', { hasText: 'Paragraph 1' }))
+    await expectBlockHandleToOpen()
+
+    await hover(page.locate('prosekit-block-handle-draggable'), { steps: 1 })
+    // Let the pending close timer run
+    await sleep(1)
+    expect(page.locate('prosekit-block-handle-popup').element().getAttribute('data-state')).toBe('open')
+  })
+
+  it('closes the block handle when the pointer moves onto an element that covers the editor', async () => {
+    const editor = await waitForEditor()
+    await editor.click()
+    await unhover()
+
+    await userEvent.type(editor, 'Paragraph 1')
+
+    const point = await hover(editor.locate('p', { hasText: 'Paragraph 1' }))
+    await expectBlockHandleToOpen()
+
+    const cover = document.createElement('div')
+    cover.dataset.testid = 'cover'
+    cover.style.cssText = 'position: fixed; inset: 0; z-index: 1000;'
+    document.body.append(cover)
+    try {
+      await hover(page.getByTestId('cover'), { position: { x: point.x + 2, y: point.y + 2 } })
+      await expectBlockHandleToClose()
+    } finally {
+      cover.remove()
+    }
+  })
+
+  it('closes the block handle when an element covers the hovered handle', async () => {
+    const editor = await waitForEditor()
+    await editor.click()
+    await unhover()
+
+    await userEvent.type(editor, 'Paragraph 1')
+
+    await hover(editor.locate('p', { hasText: 'Paragraph 1' }))
+    await expectBlockHandleToOpen()
+    const point = await hover(page.locate('prosekit-block-handle-draggable'), { steps: 1 })
+
+    const cover = document.createElement('div')
+    cover.dataset.testid = 'cover'
+    cover.style.cssText = 'position: fixed; inset: 0; z-index: 1000;'
+    document.body.append(cover)
+    try {
+      await hover(page.getByTestId('cover'), { position: { x: point.x + 2, y: point.y + 2 } })
+      await expectBlockHandleToClose()
+    } finally {
+      cover.remove()
+    }
   })
 
   it('writes ProseMirror clipboard data when dragging the handle', async () => {

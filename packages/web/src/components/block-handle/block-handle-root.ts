@@ -21,7 +21,7 @@ import { useScrolling } from '../../hooks/use-scrolling.ts'
 import { blockHandleOverlayStoreContext, BlockHandleStore, blockHandleStoreContext } from './context.ts'
 import { useHasTextSelection } from './use-has-text-selection.ts'
 import { useHoverExtension } from './use-hover-extension.ts'
-import { usePointerInside } from './use-pointer-inside.ts'
+import { usePointerInside } from './use-pointer-inside-editor.ts'
 
 export interface BlockHandleRootProps {
   /**

@@ -13,7 +13,12 @@ export type ElementHoverHandler = (
   hoverState?: HoverState,
 ) => void
 
-export function defineElementHoverHandler(handler: ElementHoverHandler, host: Element): PlainExtension {
+export interface ElementHover {
+  extension: PlainExtension
+  handleHostPointerOut: (view: EditorView, event: PointerEvent) => void
+}
+
+export function createElementHover(handler: ElementHoverHandler, host: Element): ElementHover {
   const handleElement = (
     node: ProseMirrorNode,
     pos: number,
@@ -79,21 +84,51 @@ export function defineElementHoverHandler(handler: ElementHoverHandler, host: El
     }
   }
 
-  const handlePointerOut = (view: EditorView, event: PointerEvent) => {
+  let outside = false
+
+  const isLeaving = (view: EditorView, event: PointerEvent) => {
     const target = event.relatedTarget
-    if (isElementLike(target) && !view.dom.contains(target) && !host.contains(target)) {
-      handler()
-      return
+    return isElementLike(target) && !view.dom.contains(target) && !host.contains(target)
+  }
+
+  const leave = () => {
+    outside = true
+    handler()
+  }
+
+  const handlePointerMove = (view: EditorView, event: PointerEvent) => {
+    if (!outside) {
+      handlePointerEvent(view, event)
     }
+  }
+
+  const handlePointerEnter = (view: EditorView, event: PointerEvent) => {
+    outside = false
     handlePointerEvent(view, event)
   }
 
-  return union(
-    defineDOMEventHandler('pointermove', throttle(handlePointerEvent, 200)),
-    defineDOMEventHandler('pointerenter', handlePointerEvent),
+  const handlePointerOut = (view: EditorView, event: PointerEvent) => {
+    if (isLeaving(view, event)) {
+      leave()
+    } else {
+      handlePointerEvent(view, event)
+    }
+  }
+
+  const handleHostPointerOut = (view: EditorView, event: PointerEvent) => {
+    if (isLeaving(view, event)) {
+      leave()
+    }
+  }
+
+  const extension = union(
+    defineDOMEventHandler('pointermove', throttle(handlePointerMove, 200)),
+    defineDOMEventHandler('pointerenter', handlePointerEnter),
     defineDOMEventHandler('pointerout', handlePointerOut),
     defineDOMEventHandler('keypress', () => handler()),
   )
+
+  return { extension, handleHostPointerOut }
 }
 
 function findBlockByCoords(view: EditorView, x: number, y: number): { node: ProseMirrorNode; pos: number } | undefined {

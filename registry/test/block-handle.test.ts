@@ -179,6 +179,29 @@ testStory({ story: 'block-handle', emptyContent: true }, () => {
     }
   })
 
+  it('closes the block handle when an element covers the hovered handle', async () => {
+    const editor = await waitForEditor()
+    await editor.click()
+    await unhover()
+
+    await userEvent.type(editor, 'Paragraph 1')
+
+    await hover(editor.locate('p', { hasText: 'Paragraph 1' }))
+    await expectBlockHandleToOpen()
+    const point = await hover(page.locate('prosekit-block-handle-draggable'), { steps: 1 })
+
+    const cover = document.createElement('div')
+    cover.dataset.testid = 'cover'
+    cover.style.cssText = 'position: fixed; inset: 0; z-index: 1000;'
+    document.body.append(cover)
+    try {
+      await hover(page.getByTestId('cover'), { position: { x: point.x + 2, y: point.y + 2 } })
+      await expectBlockHandleToClose()
+    } finally {
+      cover.remove()
+    }
+  })
+
   it('writes ProseMirror clipboard data when dragging the handle', async () => {
     const editor = await waitForEditor()
     await editor.click()

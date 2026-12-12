@@ -1,13 +1,11 @@
 import type { HostElement } from '@aria-ui/core'
-import { useEventListener } from '@aria-ui/utils'
 import type { Editor } from '@prosekit/core'
 
 import { useEditorExtension } from '../../hooks/use-editor-extension.ts'
-import { getSafeEditorView } from '../../utils/get-safe-editor-view.ts'
 import { prefersReducedMotion } from '../../utils/prefers-reduced-motion.ts'
 
 import { isHoverStateEqual, type HoverState } from './hover-state.ts'
-import { createElementHover, type ElementHoverHandler } from './pointer-move.ts'
+import { defineElementHoverHandler, type ElementHoverHandler } from './pointer-move.ts'
 
 export function useHoverExtension(
   host: HostElement,
@@ -25,7 +23,7 @@ export function useHoverExtension(
     handler(reference, hoverState)
   }
 
-  const { extension, handleHostPointerOut } = createElementHover((reference, hoverState) => {
+  const extension = defineElementHoverHandler((reference, hoverState) => {
     if (hoverState && invalidTimeoutId != null) {
       clearTimeout(invalidTimeoutId)
       invalidTimeoutId = undefined
@@ -61,14 +59,7 @@ export function useHoverExtension(
         invalidTimeoutId = undefined
       }, invalidTimeoutMs)
     }
-  }, host)
+  })
 
   useEditorExtension(host, getEditor, extension)
-
-  useEventListener(host, 'pointerout', (event) => {
-    const view = getSafeEditorView(getEditor())
-    if (view) {
-      handleHostPointerOut(view, event)
-    }
-  })
 }

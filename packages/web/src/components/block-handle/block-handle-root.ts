@@ -21,6 +21,7 @@ import { useScrolling } from '../../hooks/use-scrolling.ts'
 import { blockHandleOverlayStoreContext, BlockHandleStore, blockHandleStoreContext } from './context.ts'
 import { useHasTextSelection } from './use-has-text-selection.ts'
 import { useHoverExtension } from './use-hover-extension.ts'
+import { usePointerInside } from './use-pointer-inside.ts'
 
 export interface BlockHandleRootProps {
   /**
@@ -74,7 +75,10 @@ export function setupBlockHandleRoot(
   // Hide the block handle when there is a text selection to avoid the block handle overlapping with inline menu
   const getHasTextSelection = useHasTextSelection(host, getEditor)
 
-  const getOpen = computed(() => !!store.hoverState.get() && !getScrolling() && !getHasTextSelection())
+  // Hide the block handle when another element covers the editor
+  const getPointerInside = usePointerInside(host, getEditor)
+
+  const getOpen = computed(() => !!store.hoverState.get() && !getScrolling() && !getHasTextSelection() && getPointerInside())
 
   const overlayStore = createOverlayStore(
     getOpen,

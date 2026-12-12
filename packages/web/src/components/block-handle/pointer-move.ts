@@ -1,5 +1,5 @@
 import type { VirtualElement } from '@floating-ui/dom'
-import { isElement, isElementLike, isHTMLElement, isTextNode, throttle } from '@ocavue/utils'
+import { isElement, isHTMLElement, isTextNode, throttle } from '@ocavue/utils'
 import { defineDOMEventHandler, union, type PlainExtension } from '@prosekit/core'
 import type { ProseMirrorNode } from '@prosekit/pm/model'
 import type { EditorView } from '@prosekit/pm/view'
@@ -13,23 +13,7 @@ export type ElementHoverHandler = (
   hoverState?: HoverState,
 ) => void
 
-export interface ElementHover {
-  /**
-   * Listens for pointer events on the editor and reports the hovered block.
-   */
-  extension: PlainExtension
-
-  /**
-   * Call this for `pointerout` events on the block handle root element.
-   */
-  handleHostPointerOut: (view: EditorView, event: PointerEvent) => void
-}
-
-/**
- * Tracks the block under the pointer and reports it to `handler`. `host` is
- * the block handle root element.
- */
-export function createElementHover(handler: ElementHoverHandler, host: Element): ElementHover {
+export function defineElementHoverHandler(handler: ElementHoverHandler): PlainExtension {
   const handleElement = (
     node: ProseMirrorNode,
     pos: number,
@@ -95,61 +79,12 @@ export function createElementHover(handler: ElementHoverHandler, host: Element):
     }
   }
 
-  // True after the pointer moved to an element that is not the editor or the
-  // block handle, until the pointer enters the editor again.
-  let outside = false
-
-  // Whether the pointer is moving to an element that is not the editor or the
-  // block handle, for example a dialog that covers the editor.
-  const isLeaving = (view: EditorView, event: PointerEvent) => {
-    const target = event.relatedTarget
-    return isElementLike(target) && !view.dom.contains(target) && !host.contains(target)
-  }
-
-  // Clears the hover state.
-  const leave = () => {
-    outside = true
-    handler()
-  }
-
-  // Skips throttled trailing calls that run after the pointer has left. They
-  // carry the old coordinates.
-  const handlePointerMove = (view: EditorView, event: PointerEvent) => {
-    if (!outside) {
-      handlePointerEvent(view, event)
-    }
-  }
-
-  const handlePointerEnter = (view: EditorView, event: PointerEvent) => {
-    outside = false
-    handlePointerEvent(view, event)
-  }
-
-  // Handles `pointerout` events on the editor.
-  const handlePointerOut = (view: EditorView, event: PointerEvent) => {
-    if (isLeaving(view, event)) {
-      leave()
-    } else {
-      handlePointerEvent(view, event)
-    }
-  }
-
-  // Handles `pointerout` events on the block handle. These events do not
-  // reach the editor.
-  const handleHostPointerOut = (view: EditorView, event: PointerEvent) => {
-    if (isLeaving(view, event)) {
-      leave()
-    }
-  }
-
-  const extension = union(
-    defineDOMEventHandler('pointermove', throttle(handlePointerMove, 200)),
-    defineDOMEventHandler('pointerenter', handlePointerEnter),
-    defineDOMEventHandler('pointerout', handlePointerOut),
+  return union(
+    defineDOMEventHandler('pointermove', throttle(handlePointerEvent, 200)),
+    defineDOMEventHandler('pointerenter', handlePointerEvent),
+    defineDOMEventHandler('pointerout', handlePointerEvent),
     defineDOMEventHandler('keypress', () => handler()),
   )
-
-  return { extension, handleHostPointerOut }
 }
 
 function findBlockByCoords(view: EditorView, x: number, y: number): { node: ProseMirrorNode; pos: number } | undefined {

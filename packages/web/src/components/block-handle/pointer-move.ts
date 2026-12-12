@@ -1,5 +1,5 @@
 import type { VirtualElement } from '@floating-ui/dom'
-import { isElement, isHTMLElement, isTextNode, throttle } from '@ocavue/utils'
+import { isElement, isElementLike, isHTMLElement, isTextNode, throttle } from '@ocavue/utils'
 import { defineDOMEventHandler, union, type PlainExtension } from '@prosekit/core'
 import type { ProseMirrorNode } from '@prosekit/pm/model'
 import type { EditorView } from '@prosekit/pm/view'
@@ -13,7 +13,7 @@ export type ElementHoverHandler = (
   hoverState?: HoverState,
 ) => void
 
-export function defineElementHoverHandler(handler: ElementHoverHandler): PlainExtension {
+export function defineElementHoverHandler(handler: ElementHoverHandler, host: Element): PlainExtension {
   const handleElement = (
     node: ProseMirrorNode,
     pos: number,
@@ -79,10 +79,19 @@ export function defineElementHoverHandler(handler: ElementHoverHandler): PlainEx
     }
   }
 
+  const handlePointerOut = (view: EditorView, event: PointerEvent) => {
+    const target = event.relatedTarget
+    if (isElementLike(target) && !view.dom.contains(target) && !host.contains(target)) {
+      handler()
+      return
+    }
+    handlePointerEvent(view, event)
+  }
+
   return union(
     defineDOMEventHandler('pointermove', throttle(handlePointerEvent, 200)),
     defineDOMEventHandler('pointerenter', handlePointerEvent),
-    defineDOMEventHandler('pointerout', handlePointerEvent),
+    defineDOMEventHandler('pointerout', handlePointerOut),
     defineDOMEventHandler('keypress', () => handler()),
   )
 }

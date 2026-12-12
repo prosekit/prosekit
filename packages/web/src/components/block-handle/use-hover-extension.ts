@@ -59,7 +59,7 @@ export function useHoverExtension(
         invalidTimeoutId = undefined
       }, invalidTimeoutMs)
     }
-  })
+  }, host)
 
   useEditorExtension(host, getEditor, extension)
 }

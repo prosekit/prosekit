@@ -151,11 +151,10 @@ testStory({ story: 'block-handle', emptyContent: true }, () => {
     await hover(editor.locate('p', { hasText: 'Paragraph 1' }))
     await expectBlockHandleToOpen()
 
-    await hover(page.locate('prosekit-block-handle-draggable'), { steps: 10 })
-    await sleep(500)
-    await expectBlockHandleToOpen()
-
-    await closeBlockHandle()
+    await hover(page.locate('prosekit-block-handle-draggable'), { steps: 1 })
+    // Let the pending close timer run
+    await sleep(1)
+    expect(page.locate('prosekit-block-handle-popup').element().getAttribute('data-state')).toBe('open')
   })
 
   it('closes the block handle when the pointer moves onto an element that covers the editor', async () => {

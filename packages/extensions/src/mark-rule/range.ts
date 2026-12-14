@@ -66,24 +66,25 @@ function getTextRanges(
   }
 }
 
-function getMapRange(
+function getMapRanges(
   transactions: readonly Transaction[],
   oldState: EditorState,
   newState: EditorState,
-) {
+): Array<[number, number]> {
   const map = transactions
     .flatMap((tr) => tr.mapping.maps)
     .reduce((acc, stepMap) => acc.compose(stepMap), StepMap.empty)
 
-  let lo = Math.min(map.map(oldState.selection.from), newState.selection.from)
-  let hi = Math.max(map.map(oldState.selection.to), newState.selection.to)
+  const ranges: Array<[number, number]> = [
+    [map.map(oldState.selection.from), map.map(oldState.selection.to)],
+    [newState.selection.from, newState.selection.to],
+  ]
 
   map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
-    lo = Math.min(lo, newStart)
-    hi = Math.max(hi, newEnd)
+    ranges.push([newStart, newEnd])
   })
 
-  return [lo, hi] as const
+  return ranges
 }
 
 export function getCheckRanges(
@@ -91,6 +92,11 @@ export function getCheckRanges(
   oldState: EditorState,
   newState: EditorState,
 ): Array<[number, number]> {
-  const [from, to] = getMapRange(transactions, oldState, newState)
-  return getTextRanges(newState.doc, from, to)
+  const textRanges = new Map<number, [number, number]>()
+  for (const [from, to] of getMapRanges(transactions, oldState, newState)) {
+    for (const range of getTextRanges(newState.doc, from, to)) {
+      textRanges.set(range[0], range)
+    }
+  }
+  return [...textRanges.values()]
 }

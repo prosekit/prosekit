@@ -1,10 +1,13 @@
 import { createEditor, defineBaseCommands, defineMarkSpec, elementFromNode, union, type Editor } from '@prosekit/core'
 import type { ProseMirrorNode } from '@prosekit/pm/model'
+import { TextSelection } from '@prosekit/pm/state'
 import { describe, expect, it } from 'vitest'
 
 import { defineDoc } from '../doc/index.ts'
 import { defineParagraph } from '../paragraph/index.ts'
 import { defineText } from '../text/index.ts'
+
+import { getCheckRanges } from './range.ts'
 
 import { defineMarkRule } from './index.ts'
 
@@ -97,6 +100,24 @@ describe('defineMarkRule', () => {
     expect(html).toMatchInlineSnapshot(
       `"<p> <mark-email>hello@example.com</mark-email><mark-tag>#12345</mark-tag></p>"`,
     )
+  })
+
+  it('can match in every inserted paragraph', () => {
+    setDoc(editor, n.doc(n.p('')))
+    const slice = n.doc(n.p('#1'), n.p('#2'), n.p('#3')).slice(0)
+    editor.view.dispatch(editor.state.tr.replaceSelection(slice))
+    const html = elementFromNode(editor.state.doc).innerHTML
+
+    expect(html).toMatchInlineSnapshot(`"<p><mark-tag>#1</mark-tag></p><p><mark-tag>#2</mark-tag></p><p><mark-tag>#3</mark-tag></p>"`)
+  })
+
+  it('checks only the changed text blocks and the selection', () => {
+    setDoc(editor, n.doc(n.p('a'), n.p('b'), n.p('c')))
+    editor.view.dispatch(editor.state.tr.setSelection(TextSelection.create(editor.state.doc, 1)))
+    const tr = editor.state.tr.insertText('x', 8)
+    const ranges = getCheckRanges([tr], editor.state, editor.state.apply(tr))
+
+    expect(ranges).toEqual([[1, 2], [7, 9]])
   })
 })
 

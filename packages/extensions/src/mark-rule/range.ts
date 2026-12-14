@@ -1,3 +1,4 @@
+import { composeStepMaps } from '@prosekit/core'
 import type { ProseMirrorNode, ResolvedPos } from '@prosekit/pm/model'
 import type { EditorState, Transaction } from '@prosekit/pm/state'
 import type { ProsemirrorNode } from 'prosemirror-flat-list'
@@ -65,30 +66,23 @@ function getTextRanges(
   }
 }
 
-function getMapRange(
+function getMapRanges(
   transactions: readonly Transaction[],
   oldState: EditorState,
   newState: EditorState,
-) {
-  let lo = oldState.selection.from
-  let hi = oldState.selection.to
+): Array<[number, number]> {
+  const map = composeStepMaps(transactions.flatMap((tr) => tr.mapping.maps))
 
-  for (const tr of transactions) {
-    for (const map of tr.mapping.maps) {
-      lo = map.map(lo)
-      hi = map.map(hi)
+  const ranges: Array<[number, number]> = [
+    [map.map(oldState.selection.from), map.map(oldState.selection.to)],
+    [newState.selection.from, newState.selection.to],
+  ]
 
-      map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
-        lo = Math.min(lo, hi, newStart)
-        hi = Math.max(lo, hi, newEnd)
-      })
-    }
-  }
+  map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
+    ranges.push([newStart, newEnd])
+  })
 
-  lo = Math.min(lo, hi, newState.selection.from)
-  hi = Math.min(lo, hi, newState.selection.to)
-
-  return [lo, hi] as const
+  return ranges
 }
 
 export function getCheckRanges(
@@ -96,6 +90,11 @@ export function getCheckRanges(
   oldState: EditorState,
   newState: EditorState,
 ): Array<[number, number]> {
-  const [from, to] = getMapRange(transactions, oldState, newState)
-  return getTextRanges(newState.doc, from, to)
+  const textRanges = new Map<number, [number, number]>()
+  for (const [from, to] of getMapRanges(transactions, oldState, newState)) {
+    for (const range of getTextRanges(newState.doc, from, to)) {
+      textRanges.set(range[0], range)
+    }
+  }
+  return [...textRanges.values()]
 }

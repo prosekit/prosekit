@@ -98,6 +98,15 @@ describe('defineMarkRule', () => {
       `"<p> <mark-email>hello@example.com</mark-email><mark-tag>#12345</mark-tag></p>"`,
     )
   })
+
+  it('can match in every inserted paragraph', () => {
+    setDoc(editor, n.doc(n.p('')))
+    const slice = n.doc(n.p('#1'), n.p('#2'), n.p('#3')).slice(0)
+    editor.view.dispatch(editor.state.tr.replaceSelection(slice))
+    const html = elementFromNode(editor.state.doc).innerHTML
+
+    expect(html).toMatchInlineSnapshot(`"<p><mark-tag>#1</mark-tag></p><p><mark-tag>#2</mark-tag></p><p><mark-tag>#3</mark-tag></p>"`)
+  })
 })
 
 function setDoc(editor: Editor, doc: ProseMirrorNode) {

@@ -1,5 +1,6 @@
 import type { ProseMirrorNode, ResolvedPos } from '@prosekit/pm/model'
 import type { EditorState, Transaction } from '@prosekit/pm/state'
+import { StepMap } from '@prosekit/pm/transform'
 import type { ProsemirrorNode } from 'prosemirror-flat-list'
 
 function getSpanTextRanges($from: ResolvedPos, $to: ResolvedPos) {
@@ -70,23 +71,17 @@ function getMapRange(
   oldState: EditorState,
   newState: EditorState,
 ) {
-  let lo = oldState.selection.from
-  let hi = oldState.selection.to
+  const map = transactions
+    .flatMap((tr) => tr.mapping.maps)
+    .reduce((acc, stepMap) => acc.compose(stepMap), StepMap.empty)
 
-  for (const tr of transactions) {
-    for (const map of tr.mapping.maps) {
-      lo = map.map(lo)
-      hi = map.map(hi)
+  let lo = Math.min(map.map(oldState.selection.from), newState.selection.from)
+  let hi = Math.max(map.map(oldState.selection.to), newState.selection.to)
 
-      map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
-        lo = Math.min(lo, hi, newStart)
-        hi = Math.max(lo, hi, newEnd)
-      })
-    }
-  }
-
-  lo = Math.min(lo, hi, newState.selection.from)
-  hi = Math.min(lo, hi, newState.selection.to)
+  map.forEach((_oldStart, _oldEnd, newStart, newEnd) => {
+    lo = Math.min(lo, newStart)
+    hi = Math.max(hi, newEnd)
+  })
 
   return [lo, hi] as const
 }

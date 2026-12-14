@@ -3,4 +3,4 @@
 "@prosekit/extensions": patch
 ---
 
-Fix mark rules so that they apply to every changed text block, not only the first one, for example when pasting several paragraphs.
+Mark rules now check every changed text block, not only the first one.

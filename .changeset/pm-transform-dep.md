@@ -3,4 +3,4 @@
 "@prosekit/pm": patch
 ---
 
-Update `prosemirror-transform` to 1.13.0.
+Update `prosemirror-transform` to `^1.13.0`.

@@ -1,8 +1,7 @@
+import { composeStepMaps } from '@prosekit/core'
 import type { ProseMirrorNode, ResolvedPos } from '@prosekit/pm/model'
 import type { EditorState, Transaction } from '@prosekit/pm/state'
 import type { ProsemirrorNode } from 'prosemirror-flat-list'
-
-import { composeStepMaps } from './compose-step-maps.ts'
 
 function getSpanTextRanges($from: ResolvedPos, $to: ResolvedPos) {
   const nodeRange = $from.blockRange($to)

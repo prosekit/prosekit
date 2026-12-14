@@ -52,7 +52,7 @@
     "prosemirror-keymap": "^1.2.3",
     "prosemirror-model": "^1.25.13",
     "prosemirror-state": "^1.4.4",
-    "prosemirror-transform": "^1.12.8",
+    "prosemirror-transform": "^1.13.0",
     "prosemirror-view": "^1.44.3"
   },
   "devDependencies": {

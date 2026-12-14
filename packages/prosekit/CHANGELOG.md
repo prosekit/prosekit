@@ -1,5 +1,19 @@
 # prosekit
 
+## 0.23.8
+
+### Patch Changes
+
+- [`faf873f`](https://github.com/ocavue/prosekit/commit/faf873ffc16740076d6081b5222ba156b22535be) ![](https://prosekit.dev/b/core)
+
+  Add `composeStepMaps`, which combines a list of step maps into one step map.
+- [`faf873f`](https://github.com/ocavue/prosekit/commit/faf873ffc16740076d6081b5222ba156b22535be) ![](https://prosekit.dev/b/extensions)
+
+  Mark rules now check every changed text block, not only the first one.
+- [`faf873f`](https://github.com/ocavue/prosekit/commit/faf873ffc16740076d6081b5222ba156b22535be) ![](https://prosekit.dev/b/pm)
+
+  Update `prosemirror-transform` to `^1.13.0`.
+
 ## 0.23.7
 
 ### Patch Changes

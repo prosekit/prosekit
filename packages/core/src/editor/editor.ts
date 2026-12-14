@@ -83,6 +83,8 @@ export class EditorInstance {
 
   private tree: FacetNode
   private factoryPlugins = new Map<PluginFactory, readonly Plugin[]>()
+  private statePayload: StatePayload | undefined
+  private batchDepth = 0
   private directEditorProps: DirectEditorProps
 
   constructor(extension: Extension) {
@@ -94,6 +96,7 @@ export class EditorInstance {
     assert(schema, 'Schema must be defined')
 
     this.schema = schema
+    this.statePayload = payload.state
 
     const state = EditorState.create({
       schema,
@@ -197,6 +200,31 @@ export class EditorInstance {
     return [...plugins]
   }
 
+  private syncPlugins(): void {
+    const payload = this.tree.getRootOutput().state
+    if (payload === this.statePayload) return
+    this.statePayload = payload
+
+    const oldState = this.getState()
+    const newPlugins = this.resolvePlugins(payload)
+
+    if (!isShallowEqual(oldState.plugins, newPlugins)) {
+      this.updateState(oldState.reconfigure({ plugins: newPlugins }))
+    }
+  }
+
+  public batch(callback: VoidFunction): void {
+    this.batchDepth++
+    try {
+      callback()
+    } finally {
+      this.batchDepth--
+      if (this.batchDepth === 0) {
+        this.syncPlugins()
+      }
+    }
+  }
+
   private updateExtension(extension: Extension, add: boolean): void {
     if (this.view?.isDestroyed) {
       console.warn('[prosekit] Unable to update extensions because the editor view is destroyed but not unmounted.')
@@ -224,13 +252,8 @@ export class EditorInstance {
 
     const newPayload = this.tree.getRootOutput()
 
-    if (newPayload.state !== oldPayload.state) {
-      const oldState = this.getState()
-      const newPlugins = this.resolvePlugins(newPayload.state)
-
-      if (!isShallowEqual(oldState.plugins, newPlugins)) {
-        this.updateState(oldState.reconfigure({ plugins: newPlugins }))
-      }
+    if (this.batchDepth === 0) {
+      this.syncPlugins()
     }
 
     if (
@@ -406,6 +429,13 @@ export class Editor<E extends Extension = any> {
    */
   use = (extension: Extension): VoidFunction => {
     return this.instance.use(extension)
+  }
+
+  /**
+   * @internal
+   */
+  batch = (callback: VoidFunction): void => {
+    this.instance.batch(callback)
   }
 
   /**

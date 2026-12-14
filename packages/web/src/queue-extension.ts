@@ -78,18 +78,44 @@ export function queueExtension(editor: Editor, extension: Extension): VoidFuncti
 
   let canceled = false
   let dispose: VoidFunction | undefined
-  const timeout = setTimeout(() => {
+
+  queueTask(editor, () => {
     if (canceled) return
-    dispose?.()
     dispose = editor.use(extension)
   })
 
   return () => {
     canceled = true
-    clearTimeout(timeout)
-    setTimeout(() => {
+    queueTask(editor, () => {
       dispose?.()
       dispose = undefined
     })
   }
+}
+
+const queues = new WeakMap<Editor, VoidFunction[]>()
+
+function queueTask(editor: Editor, task: VoidFunction): void {
+  const queue = queues.get(editor)
+  if (queue) {
+    queue.push(task)
+    return
+  }
+
+  const tasks = [task]
+  queues.set(editor, tasks)
+  setTimeout(() => {
+    queues.delete(editor)
+    editor.batch(() => {
+      for (const task of tasks) {
+        try {
+          task()
+        } catch (error) {
+          setTimeout(() => {
+            throw error
+          })
+        }
+      }
+    })
+  })
 }

@@ -1,5 +1,5 @@
 import { noop, returnTrue } from '@ocavue/utils'
-import { Plugin, PluginKey } from '@prosekit/pm/state'
+import { EditorState, Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
@@ -273,6 +273,32 @@ describe('createEditor', () => {
 
     editor1.exec(insertText({ text: 'a' }))
     expect(handler1).toHaveBeenCalled()
+  })
+
+  it('can update the state once for a batch of extensions', () => {
+    const { editor } = setupTest()
+    const key1 = new PluginKey('test1')
+    const key2 = new PluginKey('test2')
+    const reconfigure = vi.spyOn(EditorState.prototype, 'reconfigure')
+
+    let dispose1: VoidFunction | undefined
+    editor.batch(() => {
+      dispose1 = editor.use(definePlugin(new Plugin({ key: key1 })))
+      editor.use(definePlugin(new Plugin({ key: key2 })))
+      expect(key1.get(editor.state)).toBeUndefined()
+    })
+    expect(key1.get(editor.state)).toBeDefined()
+    expect(key2.get(editor.state)).toBeDefined()
+    expect(reconfigure).toHaveBeenCalledTimes(1)
+
+    editor.batch(() => {
+      dispose1?.()
+      editor.use(definePlugin(new Plugin({ key: new PluginKey('test3') })))
+    })
+    expect(key1.get(editor.state)).toBeUndefined()
+    expect(reconfigure).toHaveBeenCalledTimes(2)
+
+    reconfigure.mockRestore()
   })
 
   it('can remove an extension after the editor is unmounted', () => {

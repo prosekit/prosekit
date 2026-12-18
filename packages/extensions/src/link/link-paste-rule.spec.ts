@@ -37,6 +37,22 @@ describe('defineLinkPasteRule', () => {
     )
   })
 
+  it('keeps email addresses and trailing parentheses outside pasted links', () => {
+    editor.set(n.doc(n.p('<a>')))
+    pasteHTML(editor.view, '<p>me@www.example.com https://user@example.com/path (https://example.com/A_(B)) (example.com)</p>')
+    expect(editor.view.state.doc.toJSON()).toEqual(
+      n.doc(n.p(
+        'me@www.example.com ',
+        m.link({ href: 'https://user@example.com/path' }, 'https://user@example.com/path'),
+        ' (',
+        m.link({ href: 'https://example.com/A_(B)' }, 'https://example.com/A_(B)'),
+        ') (',
+        m.link({ href: 'example.com' }, 'example.com'),
+        ')',
+      )).toJSON(),
+    )
+  })
+
   it('should handle URLs without protocol', () => {
     const doc = n.doc(n.p('<a>'))
     editor.set(doc)

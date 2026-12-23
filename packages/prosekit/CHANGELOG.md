@@ -1,5 +1,13 @@
 # prosekit
 
+## 0.23.9
+
+### Patch Changes
+
+- [`8c58ce1`](https://github.com/ocavue/prosekit/commit/8c58ce1166ce519423a45b887caed3e0afbefe38) ![](https://prosekit.dev/b/web) ![](https://prosekit.dev/b/extensions)
+
+  Keep the drop indicator visible during scroll.
+
 ## 0.23.8
 
 ### Patch Changes

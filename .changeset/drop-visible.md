@@ -1,5 +1,6 @@
 ---
 "@prosekit/web": patch
+"@prosekit/extensions": patch
 "prosekit": patch
 ---
 

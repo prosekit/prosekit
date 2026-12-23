@@ -16,7 +16,6 @@ import type { Editor } from '@prosekit/core'
 import { defineDropIndicator, type ShowHandlerOptions } from '@prosekit/extensions/drop-indicator'
 
 import { useEditorExtension } from '../../hooks/use-editor-extension.ts'
-import { useScrolling } from '../../hooks/use-scrolling.ts'
 import { assignStyles } from '../../utils/assign-styles.ts'
 
 export interface DropIndicatorProps {
@@ -67,8 +66,7 @@ export function setupDropIndicator(
 
   useEditorExtension(host, props.editor.get, extension)
 
-  const getScrolling = useScrolling(host)
-  const getPresence = computed(() => !!context.get() && !getScrolling())
+  const getPresence = computed(() => !!context.get())
   usePresence(host, getPresence)
 
   useEffect(host, () => {

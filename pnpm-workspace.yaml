@@ -49,3 +49,4 @@ minimumReleaseAgeExclude:
   - "prosemirror-view"
   - "prosemirror-highlight"
   - "prosemirror-flat-list"
+  - "prosemirror-drop-indicator"

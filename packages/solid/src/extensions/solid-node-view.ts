@@ -6,10 +6,8 @@ import {
   type NodeViewContextProps,
   type SolidRendererResult,
 } from '@prosemirror-adapter/solid'
-import { createComponent, type Component, type JSX } from 'solid-js'
-import { Portal } from 'solid-js/web'
-
-import { hidePortalDiv } from './helpers.ts'
+import { Portal, type JSX } from '@solidjs/web'
+import { createComponent, type Component } from 'solid-js'
 
 export interface SolidNodeViewProps extends NodeViewContextProps {}
 
@@ -30,18 +28,10 @@ class ProseKitSolidNodeView extends AbstractSolidNodeView<SolidNodeViewComponent
     const UserComponent = this.component
     const getProps: () => SolidNodeViewProps = this.context
     const props: SolidNodeViewProps = {
-      get contentRef() {
-        return getProps().contentRef
-      },
-      get view() {
-        return getProps().view
-      },
-      get getPos() {
-        return getProps().getPos
-      },
-      get setAttrs() {
-        return getProps().setAttrs
-      },
+      contentRef: this.contentRef,
+      view: this.view,
+      getPos: this.getPos,
+      setAttrs: this.setAttrs,
       get node() {
         return getProps().node
       },
@@ -57,8 +47,9 @@ class ProseKitSolidNodeView extends AbstractSolidNodeView<SolidNodeViewComponent
     }
     return createComponent(Portal, {
       mount: this.dom,
-      children: createComponent(UserComponent, props),
-      ref: hidePortalDiv,
+      get children() {
+        return createComponent(UserComponent, props)
+      },
     })
   }
 }

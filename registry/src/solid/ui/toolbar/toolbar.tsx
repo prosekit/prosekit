@@ -1,8 +1,9 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import type { Editor } from 'prosekit/core'
 import type { Uploader } from 'prosekit/extensions/file'
 import { useEditorDerivedValue } from 'prosekit/solid'
-import { Show, type JSX } from 'solid-js'
+import { Show } from 'solid-js'
 
 import { Button } from '../button/index.ts'
 import { ImageUploadPopover } from '../image-upload-popover/index.ts'

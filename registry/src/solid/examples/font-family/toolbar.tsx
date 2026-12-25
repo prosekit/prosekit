@@ -1,6 +1,7 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor } from 'prosekit/core'
 import { useEditorDerivedValue } from 'prosekit/solid'
-import { onMount, type JSX } from 'solid-js'
+import { onSettled } from 'solid-js'
 
 import type { EditorExtension } from './extension.ts'
 
@@ -55,7 +56,7 @@ function getToolbarState(editor: Editor<EditorExtension>) {
 export default function Toolbar(): JSX.Element {
   const state = useEditorDerivedValue(getToolbarState)
 
-  onMount(() => {
+  onSettled(() => {
     loadGoogleFonts()
   })
 

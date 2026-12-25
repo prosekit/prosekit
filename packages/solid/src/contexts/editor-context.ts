@@ -1,5 +1,5 @@
 import type { Editor, Extension } from '@prosekit/core'
-import { createContext, useContext, type ContextProviderComponent } from 'solid-js'
+import { createContext, useContext, type Context } from 'solid-js'
 
 const editorContext = createContext<Editor | null>(null)
 
@@ -13,4 +13,4 @@ export function useEditorContext<E extends Extension>(): Editor<E> | null {
 /**
  * @internal
  */
-export const EditorContextProvider: ContextProviderComponent<Editor | null> = editorContext.Provider
+export const EditorContextProvider: Context<Editor | null> = editorContext

@@ -1,10 +1,11 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import type { Editor } from 'prosekit/core'
 import type { LinkAttrs } from 'prosekit/extensions/link'
 import type { EditorState } from 'prosekit/pm/state'
 import { useEditor, useEditorDerivedValue } from 'prosekit/solid'
 import { InlinePopoverPopup, InlinePopoverPositioner, InlinePopoverRoot } from 'prosekit/solid/inline-popover'
-import { createSignal, Show, type JSX } from 'solid-js'
+import { createSignal, Show } from 'solid-js'
 
 import { Button } from '../button/index.ts'
 
@@ -98,7 +99,7 @@ export default function InlineMenu(): JSX.Element {
       >
         <InlinePopoverPositioner class="CSS_INLINE_MENU_POSITIONER">
           <InlinePopoverPopup
-            attr:data-testid="inline-menu-main"
+            data-testid="inline-menu-main"
             class="CSS_INLINE_MENU_MAIN_POPUP"
           >
             <Show when={items().bold}>
@@ -188,7 +189,7 @@ export default function InlineMenu(): JSX.Element {
           >
             <InlinePopoverPositioner placement="bottom" class="CSS_INLINE_MENU_POSITIONER">
               <InlinePopoverPopup
-                attr:data-testid="inline-menu-link"
+                data-testid="inline-menu-link"
                 class="CSS_INLINE_MENU_LINK_POPUP"
               >
                 <Show when={linkMenuOpen()}>

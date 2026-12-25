@@ -1,8 +1,9 @@
+import type { JSX } from '@solidjs/web'
 import { UploadTask } from 'prosekit/extensions/file'
 import type { ImageAttrs } from 'prosekit/extensions/image'
 import type { SolidNodeViewProps } from 'prosekit/solid'
 import { ResizableHandle, ResizableRoot } from 'prosekit/solid/resizable'
-import { createEffect, createSignal, onCleanup, Show, type JSX } from 'solid-js'
+import { createEffect, createSignal, Show } from 'solid-js'
 
 export default function ImageView(props: SolidNodeViewProps): JSX.Element {
   const attrs = () => props.node.attrs as ImageAttrs
@@ -13,10 +14,10 @@ export default function ImageView(props: SolidNodeViewProps): JSX.Element {
   const [error, setError] = createSignal<string | undefined>()
   const [progress, setProgress] = createSignal(0)
 
-  createEffect(() => {
-    if (!uploading()) return
+  createEffect(() => (uploading() ? url() : undefined), (uploadingUrl) => {
+    if (!uploadingUrl) return
 
-    const uploadTask = UploadTask.get<string>(url())
+    const uploadTask = UploadTask.get<string>(uploadingUrl)
     if (!uploadTask) return
 
     let canceled = false
@@ -30,10 +31,10 @@ export default function ImageView(props: SolidNodeViewProps): JSX.Element {
       setProgress(total ? loaded / total : 0)
     })
 
-    onCleanup(() => {
+    return () => {
       canceled = true
       unsubscribeProgress()
-    })
+    }
   })
 
   const handleImageLoad = (event: Event) => {
@@ -54,7 +55,7 @@ export default function ImageView(props: SolidNodeViewProps): JSX.Element {
       height={attrs().height ?? undefined}
       aspectRatio={aspectRatio()}
       onResizeEnd={(event) => props.setAttrs(event.detail)}
-      attr:data-selected={props.selected ? '' : undefined}
+      data-selected={props.selected ? '' : undefined}
       class="CSS_IMAGE_RESIZABLE"
     >
       <Show when={url() && !error()}>

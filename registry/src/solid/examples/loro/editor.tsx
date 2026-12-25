@@ -1,6 +1,7 @@
+import type { JSX } from '@solidjs/web'
 import { LoroDoc, type AwarenessListener } from 'loro-crdt'
 import { CursorAwareness, type LoroDocType } from 'loro-prosemirror'
-import { onCleanup, type JSX } from 'solid-js'
+import { onCleanup } from 'solid-js'
 
 import EditorComponent from './editor-component.tsx'
 

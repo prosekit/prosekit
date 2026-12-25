@@ -1,11 +1,12 @@
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor, union, type NodeJSON } from 'prosekit/core'
 import { defineCommitRecorder, type CommitRecorder } from 'prosekit/extensions/commit'
 import { ProseKit } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
+import { untrack } from 'solid-js'
 
 export default function EditorMain(props: {
   commitRecorder: CommitRecorder
@@ -13,9 +14,9 @@ export default function EditorMain(props: {
 }): JSX.Element {
   const extension = union(
     defineBasicExtension(),
-    defineCommitRecorder(props.commitRecorder),
+    defineCommitRecorder(untrack(() => props.commitRecorder)),
   )
-  const editor = createEditor({ extension, defaultContent: props.initialContent })
+  const editor = createEditor({ extension, defaultContent: untrack(() => props.initialContent) })
 
   return (
     <ProseKit editor={editor}>

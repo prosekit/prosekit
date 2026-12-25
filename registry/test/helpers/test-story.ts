@@ -244,11 +244,7 @@ type ElementTransform = {
 }
 
 const cloneElementTransforms: ElementTransform[] = [
-  // Remove display: contents divs in the clone, since solid.js v1 needs to
-  // insert a div for portals. See
-  // https://github.com/prosekit/prosemirror-adapter/blob/2065ef0986b17971b66f901b86aaeb6ad100df63/packages/solid/src/markView/SolidMarkView.tsx#L47
-  //
-  // Also remove all Lit web components that don't actually contribute to the
+  // Remove all Lit web components that don't actually contribute to the
   // layout.
   {
     matches: (element) => {

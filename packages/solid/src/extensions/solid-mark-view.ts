@@ -6,10 +6,8 @@ import {
   type MarkViewContextProps,
   type SolidRendererResult,
 } from '@prosemirror-adapter/solid'
-import { createComponent, type Component, type JSX } from 'solid-js'
-import { Portal } from 'solid-js/web'
-
-import { hidePortalDiv } from './helpers.ts'
+import { Portal, type JSX } from '@solidjs/web'
+import { createComponent, type Component } from 'solid-js'
 
 export interface SolidMarkViewProps extends MarkViewContextProps {}
 
@@ -30,20 +28,17 @@ class ProseKitSolidMarkView extends AbstractSolidMarkView<SolidMarkViewComponent
     const UserComponent = this.component
     const getProps: () => SolidMarkViewProps = this.context
     const props: SolidMarkViewProps = {
-      get contentRef() {
-        return getProps().contentRef
-      },
-      get view() {
-        return getProps().view
-      },
+      contentRef: this.contentRef,
+      view: this.view,
       get mark() {
         return getProps().mark
       },
     }
     return createComponent(Portal, {
       mount: this.dom,
-      children: createComponent(UserComponent, props),
-      ref: hidePortalDiv,
+      get children() {
+        return createComponent(UserComponent, props)
+      },
     })
   }
 }

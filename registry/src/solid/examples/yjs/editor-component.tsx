@@ -2,9 +2,10 @@ import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 import 'prosekit/extensions/yjs/style.css'
 
+import type { JSX } from '@solidjs/web'
 import { createEditor } from 'prosekit/core'
 import { ProseKit } from 'prosekit/solid'
-import { createMemo, type JSX } from 'solid-js'
+import { createMemo } from 'solid-js'
 import { WebsocketProvider } from 'y-websocket'
 import * as Y from 'yjs'
 

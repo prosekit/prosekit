@@ -49,7 +49,7 @@ function bindContentRef(element: Element | ComponentPublicInstance | null, refs:
 <template>
   <div
     class="CSS_LANGUAGE_WRAPPER"
-    contentEditable="false"
+    contenteditable="false"
     :data-preview="showMermaidPreview ? '' : undefined"
   >
     <select
@@ -78,7 +78,7 @@ function bindContentRef(element: Element | ComponentPublicInstance | null, refs:
     v-if="showMermaidPreview"
     aria-label="Edit source"
     class="CSS_CODE_BLOCK_PREVIEW_DISPLAY"
-    contentEditable="false"
+    contenteditable="false"
     @mousedown="focusSource"
   >
     <pre v-if="mermaidPreview.error">{{ mermaidPreview.error.message }}</pre>

@@ -25,7 +25,6 @@ allowBuilds:
   workerd: false
 
 patchedDependencies:
-  "@aria-ui/cli": patches/@aria-ui__cli.patch
   y-prosemirror: patches/y-prosemirror.patch
 
 strictDepBuilds: true

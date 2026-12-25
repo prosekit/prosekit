@@ -194,13 +194,13 @@
     "@prosekit/web": "workspace:*"
   },
   "peerDependencies": {
-    "@solidjs/web": ">= 2.0.0",
+    "@solidjs/web": "^2.0.0",
     "loro-crdt": ">= 1.10.0",
     "loro-prosemirror": ">= 0.4.1",
     "preact": ">= 10.11.0",
     "react": ">= 18.2.0",
     "react-dom": ">= 18.2.0",
-    "solid-js": ">= 2.0.0",
+    "solid-js": "^2.0.0",
     "svelte": ">= 5.0.0",
     "vue": ">= 3.0.0",
     "y-prosemirror": ">= 1.2.9",

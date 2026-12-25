@@ -94,7 +94,7 @@
     "@prosekit/config-ts": "workspace:*",
     "@prosekit/config-vitest": "workspace:*",
     "@prosekit/testing": "workspace:*",
-    "@sveltejs/package": "^3.0.2",
+    "@sveltejs/package": "^4.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "catalog:",
     "svelte": "^5.57.3",

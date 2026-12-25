@@ -43,7 +43,7 @@ class TagMenuElement extends LitElement {
     label: string,
   ) {
     editor.commands.insertMention({
-      id: id.toString(),
+      id: String(id),
       value: '#' + label,
       kind: 'tag',
     })

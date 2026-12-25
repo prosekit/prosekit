@@ -16,7 +16,7 @@ const editor = useEditor<Union<[MentionExtension, BasicExtension]>>()
 
 function handleUserInsert(id: number, username: string) {
   editor.value.commands.insertMention({
-    id: id.toString(),
+    id: String(id),
     value: '@' + username,
     kind: 'user',
   })

@@ -68,7 +68,7 @@
     "solid-js": "^1.9.19",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vite-plugin-solid": "^2.11.14",
+    "vite-plugin-solid": "^2.11.17",
     "vitest": "catalog:",
     "vitest-browser-solid": "^1.0.1"
   },

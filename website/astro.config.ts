@@ -107,7 +107,7 @@ const config: AstroUserConfig = {
             },
           ],
         }),
-      ].filter(x => !!x),
+      ].filter(x => x),
     }),
     // It seems that I have to put `react` before `preact` as a workaround for the following issue:
     // https://github.com/withastro/astro/issues/15341

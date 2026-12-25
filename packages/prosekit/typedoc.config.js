@@ -10,7 +10,7 @@ const entryPoints = Object.values(packageJson.exports)
   .map((entryPoint) => entryPoint.replace(/^\.\/src\/(.*)\.css$/, './src/$1-css.ts'))
   // Filter out CSS files
   .filter((entryPoint) => !entryPoint.endsWith('.css'))
-  .filter((entryPoint) => !!entryPoint)
+  .filter((entryPoint) => entryPoint)
   // Remove lit modules because they are just simple re-exports from the web modules
   .filter((entryPoint) => !entryPoint.startsWith('./src/lit'))
   // Remove the empty main entry point

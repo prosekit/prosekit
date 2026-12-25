@@ -1,10 +1,11 @@
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor, jsonFromHTML } from 'prosekit/core'
 import { ProseKit, useDocChange } from 'prosekit/solid'
-import { createSignal, For, type JSX } from 'solid-js'
+import { createSignal, For } from 'solid-js'
 
 import { htmlFromMarkdown, markdownFromHTML } from './markdown.ts'
 

@@ -1,5 +1,5 @@
 import type { Editor } from '@prosekit/core'
-import { createComponent, type Component, type ParentProps } from 'solid-js'
+import { createComponent, untrack, type Component, type ParentProps } from 'solid-js'
 
 import { EditorContextProvider } from '../contexts/editor-context.ts'
 
@@ -14,9 +14,7 @@ export type ProseKitProps = ParentProps<{
  */
 export const ProseKit: Component<ProseKitProps> = (props) => {
   return createComponent(EditorContextProvider, {
-    get value() {
-      return props.editor
-    },
+    value: untrack(() => props.editor),
     get children() {
       return createComponent(ViewRenderer, {
         get editor() {

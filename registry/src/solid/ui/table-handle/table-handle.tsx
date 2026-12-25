@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor } from 'prosekit/core'
 import type { TableExtension } from 'prosekit/extensions/table'
 import { useEditorDerivedValue } from 'prosekit/solid'
@@ -15,7 +16,7 @@ import {
   TableHandleRowPopup,
   TableHandleRowPositioner,
 } from 'prosekit/solid/table-handle'
-import { Show, type JSX } from 'solid-js'
+import { Show } from 'solid-js'
 
 function getTableHandleState(editor: Editor<TableExtension>) {
   return {
@@ -109,7 +110,7 @@ export default function TableHandle(props: Props): JSX.Element {
                 <Show when={state().deleteTable.canExec}>
                   <MenuItem
                     class="CSS_TABLE_CELL_MENU_ITEM"
-                    attr:data-danger=""
+                    data-danger=""
                     onSelect={() => state().deleteTable.command()}
                   >
                     <span>Delete Table</span>
@@ -167,7 +168,7 @@ export default function TableHandle(props: Props): JSX.Element {
                 <Show when={state().deleteTable.canExec}>
                   <MenuItem
                     class="CSS_TABLE_CELL_MENU_ITEM"
-                    attr:data-danger=""
+                    data-danger=""
                     onSelect={() => state().deleteTable.command()}
                   >
                     <span>Delete Table</span>

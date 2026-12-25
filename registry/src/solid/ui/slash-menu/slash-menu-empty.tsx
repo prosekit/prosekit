@@ -1,5 +1,5 @@
+import type { JSX } from '@solidjs/web'
 import { AutocompleteEmpty } from 'prosekit/solid/autocomplete'
-import type { JSX } from 'solid-js'
 
 export default function SlashMenuEmpty(): JSX.Element {
   return (

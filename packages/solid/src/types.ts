@@ -1,4 +1,5 @@
-import type { Accessor, JSX, JSXElement } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import type { Accessor } from 'solid-js'
 
 /**
  * @internal
@@ -11,7 +12,7 @@ export type PropsWithClass<P = unknown> = P & {
  * @internal
  */
 export type PropsWithChildren<P = unknown> = P & {
-  children?: JSXElement | undefined
+  children?: JSX.Element | undefined
 }
 
 /**

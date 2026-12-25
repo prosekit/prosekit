@@ -1,6 +1,6 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor } from 'prosekit/core'
 import { useEditorDerivedValue } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 import { Button } from '../../ui/button/index.ts'
 

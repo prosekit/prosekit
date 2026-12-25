@@ -7,20 +7,22 @@ sidebar:
 
 ProseKit has first-class support for [Solid](https://github.com/solidjs/solid) via `prosekit/solid`.
 
+`prosekit/solid` requires Solid 2. Install `solid-js` and `@solidjs/web` in your project.
+
 ## Provider
 
 `<ProseKit editor={editor}>` provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls `useEditor()` in this provider.
 
 ```tsx twoslash
 // @jsx: react-jsx
-// @jsxImportSource: solid-js
+// @jsxImportSource: @solidjs/web
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 import { ProseKit } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 export default function Editor(): JSX.Element {
   const extension = defineBasicExtension()
@@ -47,8 +49,8 @@ useEditor(options?: {
 Returns an accessor `() => Editor`. Call it inside JSX or effects.
 
 ```tsx
+import type { JSX } from '@solidjs/web'
 import { useEditor } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 export function BoldButton(): JSX.Element {
   const editor = useEditor()
@@ -78,8 +80,8 @@ Same options shape as [React](/frameworks/react). All four return `void` and bin
 ## Custom node and mark views
 
 ```tsx
+import type { JSX } from '@solidjs/web'
 import { defineSolidNodeView, type SolidNodeViewProps } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 function ImageView(props: SolidNodeViewProps): JSX.Element {
   const src = () => String(props.node.attrs.src ?? '')

@@ -1,10 +1,10 @@
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import { createEditor, jsonFromNode, type NodeJSON } from 'prosekit/core'
 import type { ProseMirrorNode } from 'prosekit/pm/model'
 import { ProseKit, useDocChange } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 import { defineExtension } from './extension.ts'
 

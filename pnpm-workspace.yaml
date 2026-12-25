@@ -31,10 +31,6 @@ strictDepBuilds: true
 
 strictPeerDependencies: true
 
-peerDependencyRules:
-  allowedVersions:
-    "vitest-browser-solid>vitest": "5"
-
 trustPolicy: no-downgrade
 
 trustPolicyIgnoreAfter: 10080 # 7 days

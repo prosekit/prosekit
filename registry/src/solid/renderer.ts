@@ -1,6 +1,6 @@
+import type { JSX } from '@solidjs/web'
 import type { NodeJSON } from 'prosekit/core'
-import type { JSX } from 'solid-js'
-import h from 'solid-js/h'
+import { createComponent, Loading } from 'solid-js'
 
 import { loaders } from './loaders.gen.ts'
 
@@ -13,10 +13,15 @@ interface Props {
   exampleProps?: ExampleProps
 }
 
-export function SolidRenderer(props: Props): JSX.Element | JSX.FunctionElement {
+export function SolidRenderer(props: Props): JSX.Element {
   const Example = loaders[props.story as keyof typeof loaders]
   if (!Example) {
     console.warn(`[SolidRenderer] No example found for story ${props.story}`)
+    return null
   }
-  return Example ? h(Example, props.exampleProps ?? null) : null
+  return createComponent(Loading, {
+    get children() {
+      return createComponent(Example, props.exampleProps ?? {})
+    },
+  })
 }

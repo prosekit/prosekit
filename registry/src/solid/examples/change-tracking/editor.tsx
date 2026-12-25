@@ -1,9 +1,10 @@
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import type { NodeJSON } from 'prosekit/core'
 import { CommitRecorder, type Commit } from 'prosekit/extensions/commit'
-import { createSignal, For, type JSX } from 'solid-js'
+import { createSignal, For } from 'solid-js'
 
 import EditorDiff from './editor-diff.tsx'
 import EditorMain from './editor-main.tsx'

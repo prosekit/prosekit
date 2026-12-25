@@ -1,6 +1,6 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor } from 'prosekit/core'
 import { useEditorDerivedValue } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 function getWordCount(editor: Editor) {
   const doc = editor.state.doc

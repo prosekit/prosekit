@@ -13,10 +13,7 @@ export function useUserQuery(
   const [users, setUsers] = createSignal<User[]>([])
   const [loading, setLoading] = createSignal(true)
 
-  createEffect(() => {
-    const query = getQuery()
-    const enabled = getEnabled()
-
+  createEffect(() => ({ query: getQuery(), enabled: getEnabled() }), ({ query, enabled }) => {
     if (!enabled) {
       setUsers([])
       return

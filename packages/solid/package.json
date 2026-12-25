@@ -50,12 +50,16 @@
     "@prosekit/pm": "workspace:^",
     "@prosekit/web": "workspace:^",
     "@prosemirror-adapter/core": "^0.5.5",
-    "@prosemirror-adapter/solid": "^0.5.5"
+    "@prosemirror-adapter/solid": "^0.6.0"
   },
   "peerDependencies": {
-    "solid-js": ">= 1.7.0"
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
   },
   "peerDependenciesMeta": {
+    "@solidjs/web": {
+      "optional": true
+    },
     "solid-js": {
       "optional": true
     }
@@ -65,12 +69,12 @@
     "@prosekit/config-tsdown": "workspace:*",
     "@prosekit/config-vitest": "workspace:*",
     "@prosekit/testing": "workspace:*",
-    "solid-js": "^1.9.21",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
+    "solid-js": "^2.0.6",
     "tsdown": "catalog:",
     "typescript": "catalog:",
-    "vite-plugin-solid": "^2.11.17",
-    "vitest": "catalog:",
-    "vitest-browser-solid": "^1.0.1"
+    "vitest": "catalog:"
   },
   "publishConfig": {
     "exports": {

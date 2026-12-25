@@ -1,5 +1,5 @@
+import type { JSX } from '@solidjs/web'
 import { TooltipPopup, TooltipPositioner, TooltipRoot, TooltipTrigger } from 'prosekit/solid/tooltip'
-import type { JSX } from 'solid-js'
 
 export default function Button(props: {
   pressed?: boolean
@@ -14,7 +14,7 @@ export default function Button(props: {
         <button
           data-state={props.pressed ? 'on' : 'off'}
           disabled={props.disabled}
-          onClick={props.onClick}
+          onClick={() => props.onClick?.()}
           onMouseDown={(event) => {
             // Prevent the editor from being blurred when the button is clicked
             event.preventDefault()

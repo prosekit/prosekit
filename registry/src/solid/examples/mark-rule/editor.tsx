@@ -1,9 +1,9 @@
 import 'prosekit/basic/style.css'
 import 'prosekit/basic/typography.css'
 
+import type { JSX } from '@solidjs/web'
 import { createEditor } from 'prosekit/core'
 import { ProseKit } from 'prosekit/solid'
-import type { JSX } from 'solid-js'
 
 import { defineExtension } from './extension.ts'
 

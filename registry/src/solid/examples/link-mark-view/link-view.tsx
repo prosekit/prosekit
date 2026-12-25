@@ -1,5 +1,6 @@
+import type { JSX } from '@solidjs/web'
 import type { SolidMarkViewProps } from 'prosekit/solid'
-import { createSignal, onCleanup, onMount, type JSX } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 
 const colors = [
   '#f06292',
@@ -26,19 +27,19 @@ function pickRandomColor() {
 
 export default function Link(props: SolidMarkViewProps): JSX.Element {
   const [color, setColor] = createSignal(colors[0])
-  const href = props.mark.attrs.href as string
+  const href = () => props.mark.attrs.href as string
 
-  onMount(() => {
+  onSettled(() => {
     const interval = setInterval(() => {
       setColor(pickRandomColor())
     }, 1000)
 
-    onCleanup(() => clearInterval(interval))
+    return () => clearInterval(interval)
   })
 
   return (
     <a
-      href={href}
+      href={href()}
       ref={props.contentRef}
       style={`color: ${color()}; transition: color 1s ease-in-out;`}
     ></a>

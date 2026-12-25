@@ -162,34 +162,12 @@ $: doubled = count * 2
 
 ## Solid-Specific Guidelines
 
-### Use `attr:` for data attributes
-
-Use `attr:` for data attributes
-
-**Good:**
-
-```tsx
-<SolidComponent
-  attr:data-testid="test-id"
-  attr:data-selected={selected ? '' : undefined}
-/>
-```
-
-**Bad:**
-
-```tsx
-<SolidComponent
-  data-testid="test-id"
-  data-selected={selected ? '' : undefined}
-/>
-```
-
 ### Explicitly specify the return type of components
 
 **Good:**
 
 ```tsx
-import type { JSX } from 'solid-js'
+import type { JSX } from '@solidjs/web'
 
 export default function Foo(): JSX.Element {
   return <div>Foo</div>

@@ -1,5 +1,5 @@
+import type { JSX } from '@solidjs/web'
 import { BlockHandleAdd, BlockHandleDraggable, BlockHandlePopup, BlockHandlePositioner, BlockHandleRoot } from 'prosekit/solid/block-handle'
-import type { JSX } from 'solid-js'
 
 interface Props {
   dir?: 'ltr' | 'rtl'

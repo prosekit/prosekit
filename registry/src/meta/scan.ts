@@ -76,6 +76,7 @@ const IGNORED_DEPENDENCIES = new Set([
   'vue',
   'svelte',
   'solid-js',
+  '@solidjs/web',
   'lit',
 ])
 
@@ -238,15 +239,12 @@ function normalizeExternalDependency(specifier: string): string | null {
 
   const cleaned = specifier.replace(/[#?].*$/, '')
 
-  if (cleaned.startsWith('@')) {
-    const [scope, name] = cleaned.split('/', 2)
-    if (!scope || !name) {
-      return null
-    }
-    return `${scope}/${name}`
+  const segments = cleaned.split('/')
+  const segmentCount = cleaned.startsWith('@') ? 2 : 1
+  if (segments.length < segmentCount) {
+    return null
   }
-
-  const [packageName] = cleaned.split('/')
+  const packageName = segments.slice(0, segmentCount).join('/')
 
   if (IGNORED_DEPENDENCIES.has(packageName)) {
     return null

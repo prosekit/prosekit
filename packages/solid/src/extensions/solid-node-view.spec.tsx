@@ -1,13 +1,24 @@
 import { createEditor, union, type NodeJSON } from '@prosekit/core'
 import { defineTestExtension, type ImageAttrs } from '@prosekit/testing'
-import { onCleanup, onMount, type Component } from 'solid-js'
+import { render as renderSolid, type JSX } from '@solidjs/web'
+import { onCleanup, onSettled, type Component } from 'solid-js'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { render } from 'vitest-browser-solid'
 import { page } from 'vitest/browser'
 
 import { ProseKit } from '../components/prosekit.ts'
 
 import { defineSolidNodeView, type SolidNodeViewComponent, type SolidNodeViewProps } from './solid-node-view.ts'
+
+function render(code: () => JSX.Element) {
+  const container = document.body.appendChild(document.createElement('div'))
+  const dispose = renderSolid(code, container)
+  return {
+    unmount: () => {
+      dispose()
+      container.remove()
+    },
+  }
+}
 
 describe('SolidNodeView', () => {
   const initialState = {
@@ -37,16 +48,16 @@ describe('SolidNodeView', () => {
   const ImageRefreshView: Component<SolidNodeViewProps> = (props) => {
     const url = () => (props.node.attrs as ImageAttrs).src
 
-    onMount(() => {
+    onSettled(() => {
       state.imageRefresh.mounted++
       const id = setInterval(() => {
         state.imageRefresh.setAttrs++
         props.setAttrs({ src: String(Math.random()) })
       }, 50)
-      onCleanup(() => {
+      return () => {
         state.imageRefresh.unmounted++
         clearInterval(id)
-      })
+      }
     })
 
     return <div data-testid="image-refresh-view" data-url={url()}></div>

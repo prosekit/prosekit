@@ -1,6 +1,7 @@
 import { union, type Editor } from '@prosekit/core'
 import { useSolidRenderer } from '@prosemirror-adapter/solid'
-import type { Component, JSX, ParentProps } from 'solid-js'
+import type { JSX } from '@solidjs/web'
+import { createMemo, type Component, type ParentProps } from 'solid-js'
 
 import { defineSolidMarkViewFactory } from '../extensions/solid-mark-view.ts'
 import { defineSolidNodeViewFactory } from '../extensions/solid-node-view.ts'
@@ -20,5 +21,5 @@ export const ViewRenderer: Component<ViewRendererProps> = (props): JSX.Element =
 
   useEditorExtension(() => props.editor, () => extension)
 
-  return [props.children, render] as unknown as JSX.Element
+  return [createMemo(() => props.children), render()]
 }

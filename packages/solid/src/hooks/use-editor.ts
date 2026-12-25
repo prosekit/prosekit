@@ -1,5 +1,5 @@
 import { defineMountHandler, defineUpdateHandler, ProseKitError, union, type Editor, type Extension } from '@prosekit/core'
-import { createEffect, createSignal } from 'solid-js'
+import { createSignal, onSettled } from 'solid-js'
 
 import { useEditorContext } from '../contexts/editor-context.ts'
 
@@ -24,24 +24,21 @@ export function useEditor<E extends Extension = any>(options?: {
     )
   }
 
-  const [depend, forceUpdate] = useForceUpdate()
+  if (!update) {
+    return () => editor
+  }
 
-  createEffect(() => {
-    if (update) {
-      const extension = union(
-        defineMountHandler(forceUpdate),
-        defineUpdateHandler(forceUpdate),
-      )
-      return editor.use(extension)
-    }
-  }, [editor, update, forceUpdate])
+  const [version, setVersion] = createSignal(0, { ownedWrite: true })
+  const forceUpdate = () => setVersion((version) => version + 1)
+
+  const extension = union(
+    defineMountHandler(forceUpdate),
+    defineUpdateHandler(forceUpdate),
+  )
+  onSettled(() => editor.use(extension))
 
   return () => {
-    depend()
+    version()
     return editor
   }
-}
-
-function useForceUpdate() {
-  return createSignal(undefined, { equals: false })
 }

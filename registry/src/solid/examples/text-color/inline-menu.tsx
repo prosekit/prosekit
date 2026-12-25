@@ -1,7 +1,8 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor, Keymap } from 'prosekit/core'
 import { useEditorDerivedValue, useKeymap } from 'prosekit/solid'
 import { InlinePopoverPopup, InlinePopoverPositioner, InlinePopoverRoot } from 'prosekit/solid/inline-popover'
-import { createSignal, For, type JSX } from 'solid-js'
+import { createSignal, For } from 'solid-js'
 
 import { Button } from '../../ui/button/index.ts'
 

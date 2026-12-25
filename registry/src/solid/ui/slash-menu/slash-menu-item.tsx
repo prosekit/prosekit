@@ -1,5 +1,6 @@
+import type { JSX } from '@solidjs/web'
 import { AutocompleteItem } from 'prosekit/solid/autocomplete'
-import { Show, type JSX } from 'solid-js'
+import { Show } from 'solid-js'
 
 export default function SlashMenuItem(props: {
   label: string

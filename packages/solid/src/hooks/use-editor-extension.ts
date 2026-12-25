@@ -1,5 +1,5 @@
 import { EditorNotFoundError, type Editor, type Extension } from '@prosekit/core'
-import { createEffect, onCleanup, type Accessor } from 'solid-js'
+import { createTrackedEffect, type Accessor } from 'solid-js'
 
 import { useEditorContext } from '../contexts/editor-context.ts'
 import type { MaybeAccessor } from '../types.ts'
@@ -14,15 +14,15 @@ export function useEditorExtension(
 ): void {
   const editorContext = useEditorContext()
 
-  createEffect(() => {
-    const editor = toValue(editorAccessor) || toValue(editorContext)
+  createTrackedEffect(() => {
+    const editor = toValue(editorAccessor) || editorContext
     const extension = extensionAccessor()
 
     if (!editor) {
       throw new EditorNotFoundError()
     }
     if (extension) {
-      onCleanup(editor.use(extension))
+      return editor.use(extension)
     }
   })
 }

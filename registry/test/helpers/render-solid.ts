@@ -5,34 +5,25 @@ import { createComponent } from 'solid-js'
 
 import { registerCleanupFunction, runCleanupFunctions } from './render-cleanup'
 
-const disposers = new Set<VoidFunction>()
+let disposeExample: VoidFunction | undefined
 
-function cleanup() {
-  for (const dispose of disposers) {
-    dispose()
-  }
-  disposers.clear()
-}
-
-registerCleanupFunction(cleanup)
+registerCleanupFunction(() => {
+  disposeExample?.()
+  disposeExample = undefined
+})
 
 export async function renderSolidExample(story: string, initialContent?: NodeJSON) {
   await runCleanupFunctions()
   const container = document.body.appendChild(document.createElement('div'))
 
   const dispose = render(
-    () => {
-      return createComponent(SolidRenderer, {
-        story,
-        exampleProps: initialContent ? { initialContent } : {},
-      })
-    },
+    () => createComponent(SolidRenderer, { story, exampleProps: initialContent ? { initialContent } : {} }),
     container,
   )
-  disposers.add(() => {
+  disposeExample = () => {
     dispose()
     container.remove()
-  })
+  }
 
   return { container }
 }

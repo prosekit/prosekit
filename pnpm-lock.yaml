@@ -647,8 +647,8 @@ importers:
         specifier: ^0.5.5
         version: 0.5.5
       '@prosemirror-adapter/solid':
-        specifier: https://pkg.pr.new/@prosemirror-adapter/solid@3d1eefa
-        version: https://pkg.pr.new/@prosemirror-adapter/solid@3d1eefa(@solidjs/web@2.0.6)(solid-js@2.0.6)
+        specifier: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b
+        version: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b(@solidjs/web@2.0.6)(solid-js@2.0.6)
     devDependencies:
       '@prosekit/config-ts':
         specifier: workspace:*
@@ -3454,8 +3454,8 @@ packages:
       react-dom:
         optional: true
 
-  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@3d1eefa':
-    resolution: {integrity: sha512-8tnDAcwypRjJB4GM+S32QnwX+2uQt9S+Bcxy3a3yujpl1bymk+3uZuOx0LbLjZf2do8leFWP0ziLBVRTBxHDHw==, tarball: https://pkg.pr.new/@prosemirror-adapter/solid@3d1eefa}
+  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@018a89b':
+    resolution: {integrity: sha512-NX18PtMYEfuzVjW19BOCbNAWWCjp81y7i468TLFvof+aryhYrnBTRPlU8UkPe9AeYaP7CqfsNoW6EUR0oq7JVQ==, tarball: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b}
     version: 0.5.5
     peerDependencies:
       '@solidjs/web': ^2.0.0
@@ -10236,7 +10236,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@3d1eefa(@solidjs/web@2.0.6)(solid-js@2.0.6)':
+  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@018a89b(@solidjs/web@2.0.6)(solid-js@2.0.6)':
     dependencies:
       '@prosemirror-adapter/core': 0.5.5
       prosemirror-model: 1.25.13

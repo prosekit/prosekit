@@ -37,14 +37,14 @@
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "@changesets/types": "^7.0.0",
+    "@changesets/cli": "^3.2.0",
+    "@changesets/types": "^7.1.0",
     "@ocavue/eslint-config": "^4.27.1",
     "@ocavue/tsconfig": "^0.7.1",
     "@types/node": "catalog:",
     "@vitest/coverage-v8": "catalog:",
     "dprint": "^0.64.3",
-    "eslint": "^10.14.0",
+    "eslint": "^10.17.0",
     "knip": "^6.42.1",
     "monorepo-typescript-references": "^1.1.2",
     "nano-staged": "^1.0.2",

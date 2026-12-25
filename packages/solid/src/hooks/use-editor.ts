@@ -28,7 +28,7 @@ export function useEditor<E extends Extension = any>(options?: {
     return () => editor
   }
 
-  const [depend, setVersion] = createSignal(0, { ownedWrite: true })
+  const [version, setVersion] = createSignal(0, { ownedWrite: true })
   const forceUpdate = () => setVersion((version) => version + 1)
 
   const extension = union(
@@ -38,7 +38,7 @@ export function useEditor<E extends Extension = any>(options?: {
   onSettled(() => editor.use(extension))
 
   return () => {
-    depend()
+    version()
     return editor
   }
 }

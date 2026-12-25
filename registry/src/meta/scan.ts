@@ -239,11 +239,12 @@ function normalizeExternalDependency(specifier: string): string | null {
 
   const cleaned = specifier.replace(/[#?].*$/, '')
 
-  const [scope, name] = cleaned.split('/', 2)
-  if (cleaned.startsWith('@') && !name) {
+  const segments = cleaned.split('/')
+  const segmentCount = cleaned.startsWith('@') ? 2 : 1
+  if (segments.length < segmentCount) {
     return null
   }
-  const packageName = cleaned.startsWith('@') ? `${scope}/${name}` : scope
+  const packageName = segments.slice(0, segmentCount).join('/')
 
   if (IGNORED_DEPENDENCIES.has(packageName)) {
     return null

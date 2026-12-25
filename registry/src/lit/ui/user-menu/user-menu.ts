@@ -50,7 +50,7 @@ class UserMenuElement extends LitElement {
     username: string,
   ) {
     editor.commands.insertMention({
-      id: id.toString(),
+      id: String(id),
       value: '@' + username,
       kind: 'user',
     })

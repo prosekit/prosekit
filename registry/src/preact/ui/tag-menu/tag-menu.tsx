@@ -17,7 +17,7 @@ export default function TagMenu(props: { tags: { id: number; label: string }[] }
 
   const handleTagInsert = (id: number, label: string) => {
     editor.commands.insertMention({
-      id: id.toString(),
+      id: String(id),
       value: '#' + label,
       kind: 'tag',
     })

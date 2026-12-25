@@ -50,7 +50,7 @@
     "@prosekit/pm": "workspace:^",
     "@prosekit/web": "workspace:^",
     "@prosemirror-adapter/core": "^0.5.5",
-    "@prosemirror-adapter/solid": "https://pkg.pr.new/@prosemirror-adapter/solid@018a89b"
+    "@prosemirror-adapter/solid": "^0.6.0"
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",

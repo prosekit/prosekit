@@ -46,6 +46,3 @@ minimumReleaseAgeExclude:
   - "prosemirror-highlight"
   - "prosemirror-flat-list"
   - "prosemirror-drop-indicator"
-
-overrides:
-  "@prosemirror-adapter/solid>@prosemirror-adapter/core": ^0.5.5

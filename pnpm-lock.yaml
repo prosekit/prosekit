@@ -32,9 +32,6 @@ catalogs:
       specifier: ^5.1.2
       version: 5.1.2
 
-overrides:
-  '@prosemirror-adapter/solid>@prosemirror-adapter/core': ^0.5.5
-
 patchedDependencies:
   y-prosemirror: 532a3d28ffa9ee0392f8e581e0e56cd29e84d53897db781ac65c8e95a9b2e031
 
@@ -647,8 +644,8 @@ importers:
         specifier: ^0.5.5
         version: 0.5.5
       '@prosemirror-adapter/solid':
-        specifier: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b
-        version: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b(@solidjs/web@2.0.6)(solid-js@2.0.6)
+        specifier: ^0.6.0
+        version: 0.6.0(@solidjs/web@2.0.6)(solid-js@2.0.6)
     devDependencies:
       '@prosekit/config-ts':
         specifier: workspace:*
@@ -3453,9 +3450,8 @@ packages:
       react-dom:
         optional: true
 
-  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@018a89b':
-    resolution: {integrity: sha512-NX18PtMYEfuzVjW19BOCbNAWWCjp81y7i468TLFvof+aryhYrnBTRPlU8UkPe9AeYaP7CqfsNoW6EUR0oq7JVQ==, tarball: https://pkg.pr.new/@prosemirror-adapter/solid@018a89b}
-    version: 0.5.5
+  '@prosemirror-adapter/solid@0.6.0':
+    resolution: {integrity: sha512-I1woKh7QjmgfmBIlq9JQWT/5nIMSsCCZQ4lbSDzz45WtMuv11XtBeZAFHTybxd80lNh9NOJI/SGAux+XnVsNBA==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -6706,6 +6702,9 @@ packages:
 
   prosemirror-model@1.25.13:
     resolution: {integrity: sha512-MlDMWGjYXaYOeCiO17jcybntCOzPnN+97U0809ke2QsgPtxW3n5/sD6ZKyJONUgMw1iP93ohZTjeKjnRJ7L6kQ==}
+
+  prosemirror-model@1.26.0:
+    resolution: {integrity: sha512-nCbqZZj862Szny6XpxDHRObBxENtGAX598t0bOecSJA0HznoeQ3fDRJAWZ2HYzdydexnnYgJBVBk9h9qLPCz1Q==}
 
   prosemirror-safari-ime-span@1.0.4:
     resolution: {integrity: sha512-QGHptPzrFCkDsXZ51vTbK4YXqrm7iNjtV6oo62QrQBkXlDk/rIrN9IykKX2GBoN0YbqTyD5NTCPOLdVZf3hO/g==}
@@ -10232,10 +10231,10 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@prosemirror-adapter/solid@https://pkg.pr.new/@prosemirror-adapter/solid@018a89b(@solidjs/web@2.0.6)(solid-js@2.0.6)':
+  '@prosemirror-adapter/solid@0.6.0(@solidjs/web@2.0.6)(solid-js@2.0.6)':
     dependencies:
       '@prosemirror-adapter/core': 0.5.5
-      prosemirror-model: 1.25.13
+      prosemirror-model: 1.26.0
       prosemirror-state: 1.4.4
       prosemirror-view: 1.45.0
     optionalDependencies:
@@ -13874,6 +13873,10 @@ snapshots:
       prosemirror-view: 1.45.0
 
   prosemirror-model@1.25.13:
+    dependencies:
+      orderedmap: 2.1.1
+
+  prosemirror-model@1.26.0:
     dependencies:
       orderedmap: 2.1.1
 

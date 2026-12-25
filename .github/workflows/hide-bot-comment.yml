@@ -16,7 +16,7 @@ jobs:
         if: >-
           github.event.pull_request.head.repo.full_name == github.repository &&
           github.event.pull_request.user.login != 'dependabot[bot]'
-        uses: int128/hide-comment-action@430b7e736ceb7372703a3022d1a5a26f07328207 # v1.78.0
+        uses: int128/hide-comment-action@3694ca0d4d3b95bd8c90cfff0d37c7aded497b28 # v1.80.0
         with:
           authors: |
             github-actions

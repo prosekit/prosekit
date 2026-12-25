@@ -28,7 +28,8 @@ export function useEditor<E extends Extension = any>(options?: {
     return () => editor
   }
 
-  const [depend, forceUpdate] = useForceUpdate()
+  const [depend, setVersion] = createSignal(0, { ownedWrite: true })
+  const forceUpdate = () => setVersion((version) => version + 1)
 
   const extension = union(
     defineMountHandler(forceUpdate),
@@ -40,8 +41,4 @@ export function useEditor<E extends Extension = any>(options?: {
     depend()
     return editor
   }
-}
-
-function useForceUpdate() {
-  return createSignal(undefined, { equals: false, ownedWrite: true })
 }

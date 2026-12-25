@@ -14,7 +14,7 @@ export default function EditorMain(props: {
 }): JSX.Element {
   const extension = union(
     defineBasicExtension(),
-    defineCommitRecorder(untrack(() => props.commitRecorder)),
+    defineCommitRecorder(props.commitRecorder),
   )
   const editor = createEditor({ extension, defaultContent: untrack(() => props.initialContent) })
 

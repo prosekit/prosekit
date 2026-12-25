@@ -21,7 +21,7 @@
     "@astrojs/preact": "^6.1.5",
     "@astrojs/react": "^7.1.8",
     "@astrojs/solid-js": "^7.1.5",
-    "@astrojs/starlight": "^0.42.8",
+    "@astrojs/starlight": "^0.43.3",
     "@astrojs/svelte": "^9.1.5",
     "@astrojs/vue": "^7.1.5",
     "@base-ui/react": "^1.9.0",

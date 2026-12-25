@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/markdown-satteri": "^0.4.9",
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/preact": "^6.1.5",
     "@astrojs/react": "^7.1.8",
     "@astrojs/solid-js": "^7.1.5",

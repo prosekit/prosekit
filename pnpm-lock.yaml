@@ -36,6 +36,7 @@ overrides:
   '@prosemirror-adapter/solid>@prosemirror-adapter/core': ^0.5.5
 
 patchedDependencies:
+  '@aria-ui/cli': 772288f300a1c32caba65d1d6cbd18059483423f0a46d89910dcf11f961a883e
   y-prosemirror: 532a3d28ffa9ee0392f8e581e0e56cd29e84d53897db781ac65c8e95a9b2e031
 
 importers:
@@ -870,7 +871,7 @@ importers:
     devDependencies:
       '@aria-ui/cli':
         specifier: ^0.1.9
-        version: 0.1.9(typescript@6.0.3)
+        version: 0.1.9(patch_hash=772288f300a1c32caba65d1d6cbd18059483423f0a46d89910dcf11f961a883e)(typescript@6.0.3)
       '@prosekit/config-ts':
         specifier: workspace:*
         version: link:../config-ts
@@ -8103,7 +8104,7 @@ snapshots:
       package-manager-detector: 1.10.0
       tinyexec: 1.6.0
 
-  '@aria-ui/cli@0.1.9(typescript@6.0.3)':
+  '@aria-ui/cli@0.1.9(patch_hash=772288f300a1c32caba65d1d6cbd18059483423f0a46d89910dcf11f961a883e)(typescript@6.0.3)':
     dependencies:
       '@ocavue/utils': 1.14.0
       '@stricli/core': 1.2.9
@@ -8111,8 +8112,6 @@ snapshots:
       just-memoize: 2.2.0
       obug: 2.2.1
       ts-morph: 28.0.0
-    optionalDependencies:
-      typescript: 6.0.3
 
   '@aria-ui/core@0.2.1':
     dependencies:

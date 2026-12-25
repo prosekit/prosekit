@@ -1,0 +1,134 @@
+diff --git a/dist/build-Db3lMUA7.mjs b/dist/build-Db3lMUA7.mjs
+index e0a899c075b50d5cce20771ba9fb36e3d3ff268a..1e9b21368863068232139cd1e69bd316212b5626 100644
+--- a/dist/build-Db3lMUA7.mjs
++++ b/dist/build-Db3lMUA7.mjs
+@@ -646,20 +646,28 @@ function generateSolidComponentFile(sourceFile, component, options) {
+ 		includeRegister: true,
+ 		includeElementType: true
+ 	});
+-	const needsSplitProps = hasProps || hasEvents;
+-	const solidImports = [];
+-	if (needsSplitProps) solidImports.push("createEffect", "createSignal", "mergeProps", "splitProps");
+-	if (solidImports.length > 0) sourceFile.addImportDeclaration({
++	const needsElement = hasProps || hasEvents;
++	if (needsElement) sourceFile.addImportDeclaration({
+ 		moduleSpecifier: "solid-js",
+-		namedImports: solidImports
++		namedImports: [
++			"createEffect",
++			"createSignal",
++			"merge",
++			"omit"
++		]
+ 	});
+ 	sourceFile.addImportDeclaration({
+ 		moduleSpecifier: "solid-js",
+-		namedImports: ["Component", "JSX"],
++		namedImports: ["Component"],
++		isTypeOnly: true
++	});
++	sourceFile.addImportDeclaration({
++		moduleSpecifier: "@solidjs/web",
++		namedImports: ["JSX"],
+ 		isTypeOnly: true
+ 	});
+ 	sourceFile.addImportDeclaration({
+-		moduleSpecifier: "solid-js/h",
++		moduleSpecifier: "@solidjs/h",
+ 		defaultImport: "h"
+ 	});
+ 	addWrapperImports(sourceFile, slots.imports);
+@@ -671,79 +679,48 @@ function generateSolidComponentFile(sourceFile, component, options) {
+ 		propsTypeName: hasProps ? propsTypeName : void 0,
+ 		eventsTypeName: hasEvents ? eventsTypeName : void 0
+ 	});
+-	const propNames = props.map((prop) => prop.name);
+-	const eventHandlerNames = eventHandlers.map((handler) => handler.handlerName);
+-	const splitPropsArgs = [...propNames.length > 0 ? [uneval(propNames)] : [], ...eventHandlerNames.length > 0 ? [uneval(eventHandlerNames)] : []];
+-	const splitPropsTargets = [
+-		...propNames.length > 0 ? ["elementProps"] : [],
+-		...eventHandlerNames.length > 0 ? ["eventHandlers"] : [],
+-		"restProps"
+-	];
+-	const splitPropsStatement = splitPropsArgs.length > 0 ? `const [ ${splitPropsTargets.join(", ")} ] = splitProps(props, ${splitPropsArgs.join(", ")})` : "const restProps = props";
+ 	const bodyLines = [];
+ 	bodyLines.push(`register${componentName}Element()`);
+-	if (needsSplitProps) {
++	if (needsElement) {
++		const omittedKeys = [...props.map((prop) => prop.name), ...eventHandlers.map((handler) => handler.handlerName)].map((key) => JSON.stringify(key));
+ 		bodyLines.push("");
+ 		bodyLines.push(`const [getElement, setElement] = createSignal<${componentName}Element | null>(null)`);
+-		if (hasEvents) bodyLines.push("const handlers: Array<((event: any) => void) | undefined> = []");
+-		bodyLines.push("");
+-		bodyLines.push(splitPropsStatement);
+ 		const setupStatements = joinStatements(slots.setupStatements);
+ 		if (setupStatements.length > 0) {
+ 			bodyLines.push("");
+ 			bodyLines.push(setupStatements);
+ 		}
+-		bodyLines.push("");
+-		bodyLines.push("createEffect(() => {");
+-		bodyLines.push("  const element = getElement()");
+-		bodyLines.push("  if (!element) return");
+ 		if (hasProps) {
+ 			const propAssignEntries = props.map((prop) => {
+ 				const override = slots.reactPropOverrides[prop.name];
+-				return override ? `  ${prop.name}: elementProps.${prop.name} ${override}` : `  ${prop.name}: elementProps.${prop.name}`;
++				return override ? `${prop.name}: props.${prop.name} ${override}` : `${prop.name}: props.${prop.name}`;
+ 			});
+ 			bodyLines.push("");
+-			bodyLines.push(`  Object.assign(element, {`);
+-			bodyLines.push(propAssignEntries.join(",\n"));
+-			bodyLines.push(`  })`);
++			bodyLines.push("createEffect(");
++			bodyLines.push(`  () => [getElement(), { ${propAssignEntries.join(", ")} }] as const,`);
++			bodyLines.push("  ([element, elementProps]) => {");
++			bodyLines.push("    if (element) Object.assign(element, elementProps)");
++			bodyLines.push("  },");
++			bodyLines.push(")");
+ 		}
+ 		if (hasEvents) {
+ 			bodyLines.push("");
+-			bodyLines.push("  handlers.length = 0");
+-			for (const handler of eventHandlers) bodyLines.push(`  handlers.push(eventHandlers.${handler.handlerName})`);
+-		}
+-		bodyLines.push("})");
+-		if (hasEvents) {
+-			const eventNames = eventHandlers.map((h) => `'${h.eventName}'`);
+-			bodyLines.push("");
+-			bodyLines.push("createEffect(() => {");
+-			bodyLines.push("  const element = getElement()");
++			bodyLines.push("createEffect(getElement, (element) => {");
+ 			bodyLines.push("  if (!element) return");
+ 			bodyLines.push("");
+ 			bodyLines.push("  const ac = new AbortController()");
+-			bodyLines.push(`  for (const [index, eventName] of [${eventNames.join(", ")}].entries()) {`);
+-			bodyLines.push("    element.addEventListener(eventName, (event) => {");
+-			bodyLines.push("      handlers[index]?.(event)");
+-			bodyLines.push("    }, { signal: ac.signal })");
+-			bodyLines.push("  }");
++			for (const handler of eventHandlers) bodyLines.push(`  element.addEventListener('${handler.eventName}', (event: Event) => { (props.${handler.handlerName} as ((event: Event) => void) | undefined)?.(event) }, { signal: ac.signal })`);
+ 			bodyLines.push("  return () => ac.abort()");
+ 			bodyLines.push("})");
+ 		}
+ 		bodyLines.push("");
+-		bodyLines.push("");
+-		bodyLines.push(`return () => h(`);
++		bodyLines.push(`return h(`);
+ 		bodyLines.push(`  '${tagName}',`);
+-		bodyLines.push(`  mergeProps(restProps, {`);
+-		bodyLines.push(`    ref: (el: ${componentName}Element | null  ) => {`);
+-		bodyLines.push(`      setElement(el)`);
+-		bodyLines.push(`    },`);
+-		bodyLines.push(`  }),`);
++		bodyLines.push(`  merge(omit(props, ${omittedKeys.join(", ")}), { ref: [props.ref, setElement] }),`);
+ 		bodyLines.push(`)`);
+ 	} else {
+ 		bodyLines.push("");
+-		bodyLines.push("const restProps = props");
+-		bodyLines.push("");
+-		bodyLines.push(`return () => h('${tagName}', restProps)`);
++		bodyLines.push(`return h('${tagName}', props)`);
+ 	}
+ 	const componentInitializer = `(props): any => {
+ ${bodyLines.join("\n")}

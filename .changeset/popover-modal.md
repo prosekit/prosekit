@@ -1,5 +1,6 @@
 ---
 "@prosekit/web": minor
+"@prosekit/lit": minor
 "prosekit": minor
 ---
 

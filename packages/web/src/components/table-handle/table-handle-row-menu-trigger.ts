@@ -1,5 +1,5 @@
 import {
-  createSignal,
+  createState,
   defineCustomElement,
   defineProps,
   onMount,
@@ -9,7 +9,7 @@ import {
   type PropsDeclaration,
   type State,
 } from '@aria-ui/core'
-import { setupMenuTrigger, type MenuTriggerProps } from '@aria-ui/elements/menu'
+import { MenuTriggerPropsDeclaration, setupMenuTrigger } from '@aria-ui/elements/menu'
 import { useEventListener } from '@aria-ui/utils'
 import type { Editor } from '@prosekit/core'
 import { selectTableRow, type defineTableCommands } from '@prosekit/extensions/table'
@@ -42,10 +42,7 @@ export function setupTableHandleRowMenuTrigger(
   const getEditor = props.editor.get
   const getStore = tableHandleStoreContext.consume(host)
 
-  const triggerProps: State<MenuTriggerProps> = {
-    disabled: createSignal(false),
-  }
-  setupMenuTrigger(host, triggerProps)
+  setupMenuTrigger(host, createState(MenuTriggerPropsDeclaration))
 
   useEventListener(host, 'pointerdown', () => {
     const editor = getEditor()

@@ -1,7 +1,7 @@
 {
   "name": "prosekit",
   "type": "module",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "private": false,
   "description": "ProseKit: A toolkit for building rich text editors.",
   "author": {

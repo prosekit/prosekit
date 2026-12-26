@@ -46,4 +46,4 @@ minimumReleaseAgeExclude:
   - "prosemirror-highlight"
   - "prosemirror-flat-list"
   - "prosemirror-drop-indicator"
-  - "server-dom-shim"
+  - "server-dom-shim@1.1.1"

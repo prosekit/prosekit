@@ -3,4 +3,4 @@
 "prosekit": minor
 ---
 
-**Breaking:** a popover now closes when the user presses Escape, presses outside the popup and the trigger, or moves focus outside them. A popover that opens from a press moves focus into the popup, and returns focus when it closes. To keep a popover open, cancel its `openChange` event.
+**Breaking:** `PopoverPopup` now closes when the user presses Escape, clicks outside it, or tabs out of it. Before, it stayed open until the user clicked the trigger again. When it opens from a click, focus moves to the first input or button inside it, and returns to the trigger when it closes. To keep a popover open, call `event.preventDefault()` on its `openChange` event.

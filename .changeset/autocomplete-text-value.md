@@ -8,4 +8,4 @@
 "prosekit": minor
 ---
 
-`AutocompleteItem` has a new `textValue` prop. When it is set, the query is matched against it instead of `value`.
+`AutocompleteItem` has a new `textValue` prop: the text that the typed query is matched against. Use it when `value` is an id, for example `<AutocompleteItem value={user.id} textValue={user.name}>`.

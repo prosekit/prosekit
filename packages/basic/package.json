@@ -52,7 +52,7 @@
     "@types/jsdom": "^30.0.0",
     "happy-dom": "^21.0.4",
     "jsdom": "^31.3.0",
-    "sass": "^1.106.1",
+    "sass": "^2.2.0",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

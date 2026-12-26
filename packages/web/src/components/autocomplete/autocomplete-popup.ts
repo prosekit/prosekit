@@ -64,6 +64,7 @@ function createPopupListboxProps(
 ): State<ListboxRootProps> {
   return {
     ...createState(ListboxRootPropsDeclaration),
+    value: { get: () => '', set: noop },
     disabled,
     loop: createSignal(true),
     autoHighlight: createSignal(true),

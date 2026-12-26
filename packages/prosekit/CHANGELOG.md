@@ -1,5 +1,31 @@
 # prosekit
 
+## 0.25.0
+
+### Minor Changes
+
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web) ![](https://prosekit.dev/b/lit) ![](https://prosekit.dev/b/react) ![](https://prosekit.dev/b/vue) ![](https://prosekit.dev/b/preact) ![](https://prosekit.dev/b/solid) ![](https://prosekit.dev/b/svelte)
+
+  `AutocompleteItem` has a new `textValue` prop: the text that the typed query is matched against. Use it when `value` is an id, for example `<AutocompleteItem value={user.id} textValue={user.name}>`.
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web) ![](https://prosekit.dev/b/lit)
+
+  **Breaking:** `PopoverPopup` now closes when the user presses Escape, clicks outside it, or tabs out of it. Before, it stayed open until the user clicked the trigger again. When it opens from a click, focus moves to the first input or button inside it. When it closes, focus returns to where it was before the popover opened. To keep a popover open, call `event.preventDefault()` on its `openChange` event.
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web) ![](https://prosekit.dev/b/lit)
+
+  `<PopoverRoot modal>` now works. While the popover is open, the user cannot click or tab to anything outside the popup and its trigger. Before, the prop did nothing.
+
+### Patch Changes
+
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web)
+
+  Escape closes a tooltip that opened on hover. Popups stay next to their anchor on a right-to-left page. Removing a prop from a framework component restores the default value of the prop.
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web)
+
+  `AutocompleteItem` no longer keeps `aria-selected="true"` after the user picks it, and the `valueChange` event of `AutocompletePopup` has the picked value when the user picks the same item again.
+- [`ab914de`](https://github.com/ocavue/prosekit/commit/ab914dea0c57889ba65c30c3451d6bfe04c502b7) ![](https://prosekit.dev/b/web)
+
+  After a menu closes, keyboard focus returns to where it was before the menu opened, usually the trigger. Before, focus was lost. Typing a letter in an open menu now moves to the next item whose visible text starts with that letter.
+
 ## 0.24.0
 
 ### Minor Changes

@@ -29,13 +29,6 @@ export interface AutocompleteItemProps extends ListboxItemProps {
    * @default ""
    */
   value: string
-
-  /**
-   * The text that is matched against the query, in place of `value`.
-   *
-   * @default ""
-   */
-  textValue: string
 }
 
 /** @internal */

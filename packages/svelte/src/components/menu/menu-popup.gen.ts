@@ -9,7 +9,8 @@ import type { HTMLAttributes } from "svelte/elements";
 export interface MenuPopupProps {
   /**
    * By default, the MenuPopup element will listen for keydown events.
-   * You can pass a different element to listen for keydown events.
+   * You can pass a different element to listen for keydown events. In that
+   * case, the menu leaves the focus where it is when it opens and closes.
    *
    * @default null
    */

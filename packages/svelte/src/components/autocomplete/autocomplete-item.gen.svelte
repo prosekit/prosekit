@@ -4,14 +4,14 @@
   import type { AutocompleteItemElement } from '@prosekit/web/autocomplete'
   registerAutocompleteItemElement()
 
-  let { disabled: p0, value: p1, onSelect: e0, children = undefined, ...restProps } = $props()
+  let { disabled: p0, textValue: p1, value: p2, onSelect: e0, children = undefined, ...restProps } = $props()
   let element: AutocompleteItemElement | undefined
   const handlers: EventListener[] = []
 
   $effect(() => {
     if (!element) return
 
-    Object.assign(element, { disabled: p0, value: p1 })
+    Object.assign(element, { disabled: p0, textValue: p1, value: p2 })
 
     handlers.length = 0
     handlers.push(e0)

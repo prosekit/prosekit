@@ -14,6 +14,12 @@ export interface AutocompleteItemProps {
    */
   value?: AutocompleteItemElementProps['value'];
   /**
+   * The text that is matched against the query, in place of `value`.
+   *
+   * @default ""
+   */
+  textValue?: AutocompleteItemElementProps['textValue'];
+  /**
    * Whether this option is disabled.
    *
    * @default false
@@ -32,12 +38,12 @@ function AutocompleteItemComponent(
   const elementRef = useRef<AutocompleteItemElement>(null)
   const handlersRef = useRef<Array<((event: Event) => void) | undefined>>([])
 
-  const { disabled: p0, value: p1, onSelect: e0, ...restProps } = props
+  const { disabled: p0, textValue: p1, value: p2, onSelect: e0, ...restProps } = props
 
   useLayoutEffect(() => {
     const element = elementRef.current as Record<string, unknown> | null
     if (!element) return
-    Object.assign(element, { disabled: p0, value: p1 })
+    Object.assign(element, { disabled: p0, textValue: p1, value: p2 })
     handlersRef.current = [e0] as Array<((event: Event) => void) | undefined>
   })
 

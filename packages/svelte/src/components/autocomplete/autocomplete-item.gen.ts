@@ -16,6 +16,12 @@ export interface AutocompleteItemProps {
    */
   value?: AutocompleteItemElementProps['value'];
   /**
+   * The text that is matched against the query, in place of `value`.
+   *
+   * @default ""
+   */
+  textValue?: AutocompleteItemElementProps['textValue'];
+  /**
    * Whether this option is disabled.
    *
    * @default false

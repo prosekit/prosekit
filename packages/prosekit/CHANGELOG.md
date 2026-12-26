@@ -1,5 +1,13 @@
 # prosekit
 
+## 0.24.0
+
+### Minor Changes
+
+- [`b91b0f8`](https://github.com/ocavue/prosekit/commit/b91b0f8490294e05c0d87439ac32edc8a3b3e09c) ![](https://prosekit.dev/b/solid)
+
+  `prosekit/solid` now requires Solid 2. Install `solid-js@2` and `@solidjs/web@2`. Solid 1 is no longer supported.
+
 ## 0.23.9
 
 ### Patch Changes

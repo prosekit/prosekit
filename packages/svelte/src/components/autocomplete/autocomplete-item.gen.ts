@@ -16,6 +16,13 @@ export interface AutocompleteItemProps {
    */
   value?: AutocompleteItemElementProps['value'];
   /**
+   * The text that the filter matches against. If not provided, the filter
+   * matches `value`.
+   *
+   * @default ""
+   */
+  textValue?: AutocompleteItemElementProps['textValue'];
+  /**
    * Whether this option is disabled.
    *
    * @default false

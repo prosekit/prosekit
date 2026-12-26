@@ -14,6 +14,13 @@ export interface AutocompleteItemProps {
    */
   value?: AutocompleteItemElementProps['value'];
   /**
+   * The text that the filter matches against. If not provided, the filter
+   * matches `value`.
+   *
+   * @default ""
+   */
+  textValue?: AutocompleteItemElementProps['textValue'];
+  /**
    * Whether this option is disabled.
    *
    * @default false
@@ -31,9 +38,9 @@ export const AutocompleteItem: DefineSetupFnComponent<AutocompleteItemProps & HT
     const elementRef = shallowRef<HTMLElement | null>(null)
 
     const splittedProps = computed(() => {
-      const { disabled: p0, value: p1, onSelect: e0, ...restProps } = props
+      const { disabled: p0, textValue: p1, value: p2, onSelect: e0, ...restProps } = props
       return [
-        [p0, p1, e0],
+        [p0, p1, p2, e0],
         restProps,
       ] as const
     })
@@ -44,9 +51,9 @@ export const AutocompleteItem: DefineSetupFnComponent<AutocompleteItemProps & HT
       const element = elementRef.value
       if (!element) return
 
-      const [p0, p1, e0] = splittedProps.value[0]
+      const [p0, p1, p2, e0] = splittedProps.value[0]
 
-      Object.assign(element, { disabled: p0, value: p1 })
+      Object.assign(element, { disabled: p0, textValue: p1, value: p2 })
 
       handlers.length = 0
       handlers.push(e0)
@@ -72,5 +79,5 @@ export const AutocompleteItem: DefineSetupFnComponent<AutocompleteItemProps & HT
       return h('prosekit-autocomplete-item', { ...restProps, ref: elementRef }, slots.default?.())
     }
   },
-  { props: ["disabled", "value", "onSelect"] },
+  { props: ["disabled", "textValue", "value", "onSelect"] },
   );

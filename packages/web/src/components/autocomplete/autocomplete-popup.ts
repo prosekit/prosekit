@@ -1,5 +1,6 @@
 import {
   createSignal,
+  createState,
   defineCustomElement,
   defineProps,
   registerCustomElement,
@@ -11,6 +12,7 @@ import {
 } from '@aria-ui/core'
 import {
   defaultItemFilter,
+  ListboxRootPropsDeclaration,
   setupListboxRoot,
   type ItemFilter,
   type ListboxRootEvents,
@@ -61,12 +63,10 @@ function createPopupListboxProps(
   disabled: Signal<boolean>,
 ): State<ListboxRootProps> {
   return {
-    value: createSignal(''),
-    values: createSignal<string[]>([]),
-    multiple: createSignal(false),
+    ...createState(ListboxRootPropsDeclaration),
+    value: { get: () => '', set: noop },
     disabled,
-    orientation: createSignal<'vertical' | 'horizontal'>('vertical'),
-    loop: createSignal(false),
+    loop: createSignal(true),
     autoHighlight: createSignal(true),
     query,
     eventTarget,

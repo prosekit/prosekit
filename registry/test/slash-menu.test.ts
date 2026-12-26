@@ -242,6 +242,33 @@ testStory(['slash-menu', 'full'], () => {
     await expect.element(editor.locate('h3')).toBeVisible()
   })
 
+  it('wrap around with arrow keys', async () => {
+    const { editor, highlightedItem } = await setup()
+
+    await editor.click()
+    await inputText('/')
+    await expect.element(highlightedItem).toHaveTextContent('Text')
+
+    await keyboard.press('ArrowUp')
+    await expect.element(highlightedItem).not.toHaveTextContent('Text')
+
+    await keyboard.press('ArrowDown')
+    await expect.element(highlightedItem).toHaveTextContent('Text')
+  })
+
+  it('show no selected item after executing a command', async () => {
+    const { editor, menu, itemH1 } = await setup()
+
+    await editor.click()
+    await inputText('/')
+    await itemH1.click()
+    await expect.element(menu).not.toBeVisible()
+
+    await inputText('/')
+    await expect.element(itemH1).toBeVisible()
+    await expect.element(itemH1).not.toHaveAttribute('aria-selected', 'true')
+  })
+
   it('should not show menu when typing a http link', async () => {
     const { editor, menu } = await setup()
 

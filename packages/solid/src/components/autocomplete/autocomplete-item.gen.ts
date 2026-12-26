@@ -15,6 +15,13 @@ export interface AutocompleteItemProps {
    */
   value?: AutocompleteItemElementProps['value'];
   /**
+   * The text that the filter matches against. If not provided, the filter
+   * matches `value`.
+   *
+   * @default ""
+   */
+  textValue?: AutocompleteItemElementProps['textValue'];
+  /**
    * Whether this option is disabled.
    *
    * @default false
@@ -32,7 +39,7 @@ export const AutocompleteItem: Component<AutocompleteItemProps & JSX.HTMLAttribu
   const [getElement, setElement] = createSignal<AutocompleteItemElement | null>(null)
 
   createEffect(
-    () => [getElement(), { disabled: props.disabled, value: props.value }] as const,
+    () => [getElement(), { disabled: props.disabled, textValue: props.textValue, value: props.value }] as const,
     ([element, elementProps]) => {
       if (element) Object.assign(element, elementProps)
     },
@@ -48,6 +55,6 @@ export const AutocompleteItem: Component<AutocompleteItemProps & JSX.HTMLAttribu
 
   return createComponent(
     AutocompleteItemTag,
-    merge(omit(props, "disabled", "value", "onSelect"), { ref: [props.ref, setElement] }),
+    merge(omit(props, "disabled", "textValue", "value", "onSelect"), { ref: [props.ref, setElement] }),
   )
   };

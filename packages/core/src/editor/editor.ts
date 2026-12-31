@@ -1,6 +1,6 @@
 import { isDeepEqual, isShallowEqual } from '@ocavue/utils'
 import type { ProseMirrorNode, Schema } from '@prosekit/pm/model'
-import { EditorState, type Command, type Plugin, type Selection, type Transaction } from '@prosekit/pm/state'
+import { EditorState, Selection, type Command, type Plugin, type Transaction } from '@prosekit/pm/state'
 import { EditorView, type DirectEditorProps, type EditorProps } from '@prosekit/pm/view'
 
 import { ProseKitError } from '../error.ts'
@@ -160,6 +160,28 @@ export class EditorInstance {
       plugins: oldState.plugins,
     })
     this.updateState(newState)
+  }
+
+  public replaceContent(
+    content: NodeJSON | string | Element | ProseMirrorNode,
+    selection?: SelectionJSON | Selection | 'start' | 'end',
+  ): void {
+    const doc = getEditorContentDoc(this.schema, content)
+    doc.check()
+    const sel = getEditorSelection(doc, selection || 'start')
+
+    const oldState = this.getState()
+    const docChanged = !doc.eq(oldState.doc)
+    if (!docChanged && (!selection || sel.eq(oldState.selection))) {
+      return
+    }
+
+    const tr = oldState.tr
+    if (docChanged) {
+      tr.replaceWith(0, tr.doc.content.size, doc.content)
+    }
+    tr.setSelection(Selection.fromJSON(tr.doc, sel.toJSON()))
+    this.dispatch(tr)
   }
 
   /**
@@ -439,6 +461,26 @@ export class Editor<E extends Extension = any> {
     selection?: SelectionJSON | Selection | 'start' | 'end',
   ): void => {
     return this.instance.setContent(content, selection)
+  }
+
+  /**
+   * Replace the editor's document as an edit. The user can undo it, and document
+   * change handlers run. To load another document, use {@link setContent}.
+   *
+   * @param content - The new document. It accepts the same values as {@link setContent}.
+   * @param selection - Optional. The new selection. It accepts the same values as {@link setContent}.
+   *
+   * @example
+   *
+   * ```ts
+   * editor.replaceContent('<p>Hello</p>', 'end')
+   * ```
+   */
+  replaceContent = (
+    content: ProseMirrorNode | NodeJSON | string | Element,
+    selection?: SelectionJSON | Selection | 'start' | 'end',
+  ): void => {
+    return this.instance.replaceContent(content, selection)
   }
 
   /**

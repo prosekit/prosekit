@@ -16,7 +16,7 @@ ProseKit wraps [ProseMirror](https://prosemirror.net/) with a composable, typed 
 | `editor.can().toggleBold()`                | `editor.commands.toggleBold.canExec()`        |
 | `editor.isActive('bold')`                  | `editor.marks.bold.isActive()`                |
 | `editor.isActive('heading', { level: 1 })` | `editor.nodes.heading.isActive({ level: 1 })` |
-| `editor.commands.setContent(html)`         | `editor.setContent(html)`                     |
+| `editor.commands.setContent(html)`         | `editor.replaceContent(html)`                 |
 | `editor.getHTML()` / `getJSON()`           | `editor.getDocHTML()` / `getDocJSON()`        |
 
 **Tiptap**
@@ -54,6 +54,7 @@ editor.commands.toggleBold()
 ### Sharp edges
 
 - **There is no `chain()`.** Each command runs as a single transaction. For composite commands, write a function that returns a `Command` and pass it to `editor.exec(...)`.
+- **`editor.setContent()` loads a document.** It clears the undo history and does not run document change handlers. Use it to open another document. To change the current document, use `editor.replaceContent()`.
 - **Hooks are framework-specific.** The Tiptap React [`useEditorState`](https://github.com/ueberdosis/tiptap/blob/v3.22.5/packages/react/src/useEditorState.ts) is closest to ProseKit's [`useEditorDerivedValue`](/frameworks/react#useeditorderivedvalue).
 
 ### Custom extensions

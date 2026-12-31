@@ -62,6 +62,16 @@ editor.setContent({ type: 'doc', content: [] }, 'start')
 
 The optional second argument selects where the cursor lands: `'start'`, `'end'`, or a `SelectionJSON`.
 
+`setContent` is for loading a document. It clears the undo history and does not run document change handlers. To change the document as an edit that the user can undo, use [`replaceContent`](/references/core#replacecontent). It takes the same arguments:
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { createEditor } from 'prosekit/core'
+const editor = createEditor({ extension: defineBasicExtension() })
+// ---cut---
+editor.replaceContent('<p>Rewritten</p>', 'end')
+```
+
 ## Conversion utilities
 
 Sometimes you want to serialize content from outside the editor (e.g. on a server, or while preparing initial content). `prosekit/core` exposes pure functions you can call:

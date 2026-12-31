@@ -62,7 +62,7 @@ editor.setContent({ type: 'doc', content: [] }, 'start')
 
 The optional second argument selects where the cursor lands: `'start'`, `'end'`, or a `SelectionJSON`.
 
-`setContent` is for loading a document. It clears the undo history and does not run document change handlers. To change the document as an edit that the user can undo, use [`replaceContent`](/references/core#replacecontent). It takes the same arguments:
+`setContent` is for loading a document. It clears the undo history and does not run document change handlers. To change the document as an edit that the user can undo, use [`replaceContent`](/references/core#replacecontent). For example:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'

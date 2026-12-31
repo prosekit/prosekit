@@ -1,6 +1,6 @@
 import { noop, returnTrue } from '@ocavue/utils'
 import { undo } from '@prosekit/pm/history'
-import { Plugin, PluginKey, TextSelection } from '@prosekit/pm/state'
+import { Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
@@ -197,8 +197,7 @@ describe('createEditor', () => {
     editor.replaceContent(doc, { type: 'text', anchor: 1, head: 3 })
     expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 1, head: 3 })
 
-    const newDoc = n.doc(n.paragraph('foobar'))
-    editor.replaceContent(newDoc, TextSelection.create(newDoc, 2, 5))
+    editor.replaceContent('<p>foobar</p>', { type: 'text', anchor: 2, head: 5 })
     expect(editor.state.doc.textContent).toBe('foobar')
     expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 2, head: 5 })
   })

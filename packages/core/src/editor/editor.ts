@@ -463,8 +463,8 @@ export class Editor<E extends Extension = any> {
   }
 
   /**
-   * Replace the editor's document as an edit. The user can undo it, and document
-   * change handlers run. To load another document, use {@link setContent}.
+   * Replace the editor's document as an edit that the user can undo. To load
+   * another document, use {@link setContent}.
    *
    * @param content - The new document. It accepts the same values as {@link setContent}.
    * @param selection - Optional. Specifies the new selection. It can be one of the following:

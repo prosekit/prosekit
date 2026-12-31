@@ -54,7 +54,6 @@ editor.commands.toggleBold()
 ### Sharp edges
 
 - **There is no `chain()`.** Each command runs as a single transaction. For composite commands, write a function that returns a `Command` and pass it to `editor.exec(...)`.
-- **`editor.setContent()` loads a document.** It clears the undo history and does not run document change handlers. Use it to open another document. To change the current document, use `editor.replaceContent()`.
 - **Hooks are framework-specific.** The Tiptap React [`useEditorState`](https://github.com/ueberdosis/tiptap/blob/v3.22.5/packages/react/src/useEditorState.ts) is closest to ProseKit's [`useEditorDerivedValue`](/frameworks/react#useeditorderivedvalue).
 
 ### Custom extensions

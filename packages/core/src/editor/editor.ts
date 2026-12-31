@@ -169,18 +169,17 @@ export class EditorInstance {
     const doc = getEditorContentDoc(this.schema, content)
     doc.check()
 
-    const oldState = this.getState()
-    const tr = oldState.tr
-    if (!doc.eq(oldState.doc)) {
-      tr.replaceWith(0, tr.doc.content.size, doc.content)
-    }
-
-    const sel = getEditorSelection(tr.doc, selection || 'start')
-    if (!tr.docChanged && (!selection || sel.eq(oldState.selection))) {
+    const { doc: oldDoc, tr } = this.getState()
+    const docChanged = !doc.eq(oldDoc)
+    if (!docChanged && !selection) {
       return
     }
 
-    this.dispatch(tr.setSelection(sel))
+    if (docChanged) {
+      tr.replaceWith(0, oldDoc.content.size, doc.content)
+    }
+    tr.setSelection(getEditorSelection(tr.doc, selection || 'start'))
+    this.dispatch(tr)
   }
 
   /**

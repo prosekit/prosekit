@@ -9,7 +9,7 @@ Execute some action when `Enter` is pressed after a certain text pattern. This i
 
 ## Usage
 
-Use `defineTextBlockEnterRule` to create a new enter rule that can change the current text block into a different node type.
+Use [`defineTextBlockEnterRule`](/references/extensions/enter-rule#definetextblockenterrule) to create a new enter rule that can change the current text block into a different node type.
 
 ```ts twoslash
 import { defineTextBlockEnterRule } from 'prosekit/extensions/enter-rule'
@@ -32,7 +32,7 @@ export function defineHeadingEnterRule() {
 
 > Unlike `defineHeadingInputRule` in [Input Rule], this rule will only transform the current text block into a heading and remove the leading `#` when you press `Enter` after typing the whole line.
 
-Use `defineEnterRule` to create an ambiguous enter rule.
+Use [`defineEnterRule`](/references/extensions/enter-rule#defineenterrule) to create an enter rule that runs a custom handler.
 
 ```ts twoslash
 import { defineEnterRule } from 'prosekit/extensions/enter-rule'

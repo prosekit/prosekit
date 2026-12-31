@@ -23,7 +23,7 @@ const markNames = Object.keys(editor.schema.marks)
 
 ## Defining a node
 
-Use [`defineNodeSpec`](/references/core#definenodespec) to add a node type. The `name`, `content`, `group`, `parseDOM`, and `toDOM` fields follow ProseMirror conventions exactly. ProseKit just adds typed attribute support.
+Use [`defineNodeSpec`](/references/core#definenodespec) to add a node type. The [`name`](/references/core#name-2), [`content`](/references/pm/model#content-1), [`group`](/references/pm/model#group), [`parseDOM`](/references/pm/model#parsedom), and [`toDOM`](/references/pm/model#todom) fields follow ProseMirror conventions exactly. ProseKit just adds typed attribute support.
 
 ```ts twoslash
 import { defineNodeSpec } from 'prosekit/core'
@@ -39,7 +39,7 @@ const fancyParagraph = defineNodeSpec({
 })
 ```
 
-`content` is a [content expression](https://prosemirror.net/docs/guide/#schema.content_expressions):
+[`content`](/references/pm/model#content-1) is a [content expression](https://prosemirror.net/docs/guide/#schema.content_expressions):
 
 - `"inline*"`: zero or more inline nodes
 - `"block+"`: one or more block nodes
@@ -79,7 +79,7 @@ const paragraphId = defineNodeAttr({
 
 ## Type inference
 
-ProseKit threads the union of every node, mark, and command through the TypeScript type system. The `Editor` instance ends up with `nodes`, `marks`, and `commands` keyed by exactly what you registered.
+ProseKit threads the union of every node, mark, and command through the TypeScript type system. The [`Editor`](/references/core#editor) instance ends up with [`nodes`](/references/core#nodes), [`marks`](/references/core#marks), and [`commands`](/references/core#commands) keyed by exactly what you registered.
 
 ```ts twoslash
 import { createEditor, union } from 'prosekit/core'

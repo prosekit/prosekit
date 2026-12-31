@@ -5,11 +5,11 @@ sidebar:
   order: 30
 ---
 
-ProseKit has first-class support for [Preact](https://preactjs.com) via `prosekit/preact`.
+ProseKit has first-class support for [Preact](https://preactjs.com) via [`prosekit/preact`](/references/preact).
 
 ## Provider
 
-`<ProseKit editor={editor}>` provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls `useEditor()` in this provider.
+[`<ProseKit editor={editor}>`](/references/preact#prosekit) provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls [`useEditor()`](/references/preact#useeditor) in this provider.
 
 ```tsx twoslash
 // @jsx: react-jsx
@@ -39,12 +39,12 @@ export default function Editor() {
 
 Same shape as [React](/frameworks/react):
 
-- `useEditor()` → `Editor`
-- `useEditorDerivedValue(derive, options?)` → derived value
-- `useExtension(extension, options?)`
-- `useKeymap(keymap, options?)`
-- `useDocChange(handler: (doc: ProseMirrorNode) => void, options?)`
-- `useStateUpdate(handler: (state: EditorState) => void, options?)`
+- [`useEditor()`](/references/preact#useeditor) → [`Editor`](/references/core#editor)
+- [`useEditorDerivedValue(derive, options?)`](/references/preact#useeditorderivedvalue) → derived value
+- [`useExtension(extension, options?)`](/references/preact#useextension)
+- [`useKeymap(keymap, options?)`](/references/preact#usekeymap)
+- [`useDocChange(handler: (doc: ProseMirrorNode) => void, options?)`](/references/preact#usedocchange)
+- [`useStateUpdate(handler: (state: EditorState) => void, options?)`](/references/preact#usestateupdate)
 
 ## Custom node and mark views
 
@@ -62,7 +62,7 @@ const extension = definePreactNodeView({
 })
 ```
 
-`definePreactMarkView` is the mark equivalent.
+[`definePreactMarkView`](/references/preact#definepreactmarkview) is the mark equivalent.
 
 ## See also
 

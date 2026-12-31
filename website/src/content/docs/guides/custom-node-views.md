@@ -5,7 +5,7 @@ sidebar:
   order: 65
 ---
 
-Most nodes render fine via the `toDOM` you wrote in their spec. Reach for a **node view** when you need:
+Most nodes render fine via the [`toDOM`](/references/pm/model#todom) you wrote in their spec. Reach for a **node view** when you need:
 
 - Interactive content inside the node (buttons, inputs).
 - Live data (an embed that fetches metadata).
@@ -25,7 +25,7 @@ Every framework integration ships a `define<Framework>NodeView`:
 | Svelte    | [`defineSvelteNodeView`](/references/svelte#definesveltenodeview) |
 | Solid     | [`defineSolidNodeView`](/references/solid#definesolidnodeview)    |
 
-If you don't use any of these frameworks, use the framework-agnostic [`defineNodeView`](/references/core#definenodeview) which takes a ProseMirror `NodeViewConstructor`.
+If you don't use any of these frameworks, use the framework-agnostic [`defineNodeView`](/references/core#definenodeview) which takes a ProseMirror [`NodeViewConstructor`](/references/pm/view#nodeviewconstructor).
 
 ## Recipe: a clickable image
 
@@ -56,11 +56,11 @@ export function defineCustomImage() {
 }
 ```
 
-The `selected` prop comes from the editor selection. Use it to highlight the node when the user clicks on it.
+The [`selected`](/references/react#selected) prop comes from the editor selection. Use it to highlight the node when the user clicks on it.
 
 ## Updating attributes
 
-`props.setAttrs(partial)` updates the node attributes. Combine with the [Resizable](/components/resizable) component to persist drag-resize state:
+[`props.setAttrs(partial)`](/references/react#setattrs) updates the node attributes. Combine with the [Resizable](/components/resizable) component to persist drag-resize state:
 
 ```tsx
 import type { ReactNodeViewProps } from 'prosekit/react'
@@ -79,7 +79,7 @@ function ResizableImageView(props: ReactNodeViewProps) {
 }
 ```
 
-## More examples:
+## More examples
 
 - [code-block-themes](/examples/code-block-themes): a code block that lets you pick a syntax highlighting theme from a dropdown
 - [image-view](/examples/image-view): custom image node views with resize support.

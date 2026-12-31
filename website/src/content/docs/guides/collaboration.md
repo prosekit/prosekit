@@ -89,7 +89,7 @@ npm install loro-crdt loro-prosemirror
 
 ### Wire the editor
 
-`defineLoro` accepts the Loro document plus exactly one of `awareness` or `presence` (cursor / presence info). Pick whichever your app already uses to track collaborators.
+[`defineLoro`](/references/extensions/loro#defineloro) accepts the Loro document plus exactly one of [`awareness`](/references/extensions/loro#awareness-1) or [`presence`](/references/extensions/loro#presence-1) (cursor / presence info). Pick whichever your app already uses to track collaborators.
 
 ```ts twoslash
 import 'prosekit/extensions/loro/style.css'
@@ -113,7 +113,7 @@ const editor = createEditor({
 
 ### Network sync
 
-Loro's transport is bring-your-own. The CRDT exposes binary updates you forward over any channel (WebSocket, libp2p, BroadcastChannel, etc):
+Loro's transport is bring-your-own. The CRDT exposes binary updates you forward over any channel (WebSocket, libp2p, BroadcastChannel, etc.):
 
 ```ts-tags
 const ws = new WebSocket('wss://your-server.example/loro')

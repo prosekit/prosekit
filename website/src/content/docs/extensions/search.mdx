@@ -11,13 +11,13 @@ Search and replace text within the editor. This is built on top of [prosemirror-
 
 ## Usage
 
-To highlight search matches, you must load the `style.css` file or define your own styles for the `.ProseMirror-search-match` (search match) and `.ProseMirror-active-search-match` (active match) classes.
+To highlight search matches, you must load the [`style.css`](/references/extensions/search/stylecss) file or define your own styles for the `.ProseMirror-search-match` (search match) and `.ProseMirror-active-search-match` (active match) classes.
 
 ```ts twoslash
 import 'prosekit/extensions/search/style.css'
 ```
 
-Call `defineSearchQuery()` to store the search state, and `defineSearchCommands()` to define related commands.
+Call [`defineSearchQuery()`](/references/extensions/search#definesearchquery) to store the search state, and [`defineSearchCommands()`](/references/extensions/search#definesearchcommands) to define related commands.
 
 ```ts twoslash
 import { union } from 'prosekit/core'
@@ -26,11 +26,11 @@ import { defineSearchCommands, defineSearchQuery } from 'prosekit/extensions/sea
 const extension = union(defineSearchQuery(), defineSearchCommands())
 ```
 
-In your search component, dispatch the `setSearchQuery` command whenever the search text or a search option changes. The command is a no-op when the query is unchanged, so you can dispatch it on every input change. You can also pass options to `defineSearchQuery()` to start with a fixed query.
+In your search component, dispatch the [`setSearchQuery`](/extensions/search#setsearchquery) command whenever the search text or a search option changes. The command is a no-op when the query is unchanged, so you can dispatch it on every input change. You can also pass options to [`defineSearchQuery()`](/references/extensions/search#definesearchquery) to start with a fixed query.
 
 ## Search status
 
-Read the current match count with `getSearchStatus()`, or register a handler with `defineSearchStatusHandler()` to render a match counter.
+Read the current match count with [`getSearchStatus()`](/references/extensions/search#getsearchstatus), or register a handler with [`defineSearchStatusHandler()`](/references/extensions/search#definesearchstatushandler) to render a match counter.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -93,7 +93,7 @@ editor.commands.findPrev()
 
 ### `findNextNoWrap`
 
-Find the next instance of the search query and move the selection to it. Don't wrap around at the end of document or search range.
+Find the next instance of the search query and move the selection to it. Don't wrap around at the end of the document or search range.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'

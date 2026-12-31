@@ -51,7 +51,7 @@ editor.commands.insertCodeBlock()
 
 ### `toggleCodeBlock`
 
-Toggle the selected node between a `codeBlock` node and a default node (e.g., a `paragraph` node).
+Toggle the selected node between a `codeBlock` node and a default node (e.g., a [`paragraph`](/extensions/paragraph) node).
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -83,11 +83,11 @@ editor.commands.setCodeBlockAttrs({ language: 'javascript' })
 
 Input ` ``` ` followed by an optional language name and press `Enter` or `Space` to create a new `codeBlock` node.
 
-Press `Enter` three times at the end of or press `Shift-Enter` to exit the current `codeBlock` node.
+Press `Enter` three times at the end of a `codeBlock` node, or press `Shift-Enter`, to exit the node.
 
 ## Syntax Highlighting
 
-You can use `defineCodeBlockShiki` to enable syntax highlighting for the `codeBlock` node using the [Shiki] library. `defineCodeBlockShiki` will only load used languages and themes asynchronously, which is useful for reducing the initial bundle size of your application.
+You can use [`defineCodeBlockShiki`](/references/extensions/code-block#definecodeblockshiki) to enable syntax highlighting for the `codeBlock` node using the [Shiki] library. [`defineCodeBlockShiki`](/references/extensions/code-block#definecodeblockshiki) will only load used languages and themes asynchronously, which is useful for reducing the initial bundle size of your application.
 
 ```ts twoslash
 import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
@@ -95,7 +95,7 @@ import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
 const extension = defineCodeBlockShiki({ themes: ['github-light'] })
 ```
 
-To follow the light and dark color schemes of your page, pass a map of themes and set `defaultColor` to `'light-dark()'`. The code blocks then use the CSS [`light-dark()`][light-dark] function, and follow the [`color-scheme`][color-scheme] property.
+To follow the light and dark color schemes of your page, pass a map of themes and set [`defaultColor`](/references/extensions/code-block#defaultcolor) to `'light-dark()'`. The code blocks then use the CSS [`light-dark()`][light-dark] function, and follow the [`color-scheme`][color-scheme] property.
 
 ```ts twoslash
 import { defineCodeBlockShiki } from 'prosekit/extensions/code-block'
@@ -112,7 +112,7 @@ const extension = defineCodeBlockShiki({
 }
 ```
 
-Without `defaultColor`, the code blocks get the colors of the `light` theme, and the colors of the other themes in CSS variables, as with Shiki's [dual themes]. Your CSS can switch to them:
+Without [`defaultColor`](/references/extensions/code-block#defaultcolor), the code blocks get the colors of the `light` theme, and the colors of the other themes in CSS variables, as with Shiki's [dual themes]. Your CSS can switch to them:
 
 ```css
 .dark .ProseMirror pre {
@@ -125,7 +125,7 @@ Without `defaultColor`, the code blocks get the colors of the `light` theme, and
 }
 ```
 
-If you want to use a different syntax highlighter or have more control over the syntax highlighting, you can use the `defineCodeBlockHighlight` function to create an extension. This function accepts a `parser` object, defined by the [prosemirror-highlight] library. For more details on how to use the other syntax highlighters, refer to the [prosemirror-highlight] documentation.
+If you want to use a different syntax highlighter or have more control over the syntax highlighting, you can use the [`defineCodeBlockHighlight`](/references/extensions/code-block#definecodeblockhighlight) function to create an extension. This function accepts a [`parser`](/references/extensions/code-block#parser) object, defined by the [prosemirror-highlight] library. For more details on how to use the other syntax highlighters, refer to the [prosemirror-highlight] documentation.
 
 ```ts twoslash
 // @filename: my-prosemirror-highlight-parser.ts
@@ -144,7 +144,7 @@ const extension = defineCodeBlockHighlight({ parser })
 
 ## Live rendering
 
-`defineCodeBlockPreviewPlugin()` marks the code block containing the current selection with a node decoration. A custom node view can detect that decoration by checking whether `decorations.some(isCodeBlockPreviewHiddenDecoration)` is true and render a custom view (for example a [Mermaid](https://mermaid.js.org) diagram) when the cursor is elsewhere, or the editable source when the cursor is inside.
+[`defineCodeBlockPreviewPlugin()`](/references/extensions/code-block#definecodeblockpreviewplugin) marks the code block containing the current selection with a node decoration. A custom node view can detect that decoration by checking whether [`decorations.some(isCodeBlockPreviewHiddenDecoration)`](/references/extensions/code-block#iscodeblockpreviewhiddendecoration) is true and render a custom view (for example a [Mermaid](https://mermaid.js.org) diagram) when the cursor is elsewhere, or the editable source when the cursor is inside.
 
 See [examples/code-block](/examples/code-block) for a runnable implementation that renders Mermaid diagrams inside the standard code-block view.
 

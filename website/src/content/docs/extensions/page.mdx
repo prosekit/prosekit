@@ -14,7 +14,7 @@ The page extension renders the editor content in a paginated layout, similar to 
 
 ### Page Rendering
 
-Use `definePageRendering` to enable the paginated layout. You also need to import the page stylesheet.
+Use [`definePageRendering`](/references/extensions/page#definepagerendering) to enable the paginated layout. You also need to import the page stylesheet.
 
 ```ts twoslash
 import 'prosekit/extensions/page/style.css'
@@ -42,7 +42,7 @@ const extension = definePageRendering({
 
 ### Page Break
 
-Use `definePageBreak` to add support for manual page breaks. This adds a `pageBreak` node type to the schema and registers a keyboard shortcut.
+Use [`definePageBreak`](/references/extensions/page#definepagebreak) to add support for manual page breaks. This adds a `pageBreak` node type to the schema and registers a keyboard shortcut.
 
 ```ts twoslash
 import { definePageBreak, definePageRendering } from 'prosekit/extensions/page'
@@ -56,7 +56,7 @@ const extension = union(
 
 ## Commands
 
-### insertPageBreak
+### `insertPageBreak`
 
 Insert a manual page break at the current cursor position. The page break forces content after it onto a new page regardless of remaining space.
 

@@ -18,7 +18,7 @@ A mention menu is a popup of suggestion candidates triggered by typing `@` (for 
 
 ## Structure
 
-The mention menu uses the same `autocomplete` primitive as the [Slash menu](/components/slash-menu). The difference is the regex (matches `@` or `#` instead of `/`) and the `onSelect` callback (inserts a mention node instead of running a command).
+The mention menu uses the same [`autocomplete`](/references/extensions/autocomplete) primitive as the [Slash menu](/components/slash-menu). The difference is the regex (matches `@` or `#` instead of `/`) and the [`onSelect`](/references/react/autocomplete#onselect) callback (inserts a mention node instead of running a command).
 
 ```
 AutocompleteRoot                 # root component
@@ -28,7 +28,7 @@ AutocompleteRoot                 # root component
         └── AutocompleteItem     # one per candidate; onSelect calls insertMention()
 ```
 
-`AutocompleteRoot` exposes `onQueryChange` and `onOpenChange` so you can fetch candidates from a remote source and reset the list when the popup closes. The `kind` you pass to `insertMention` (e.g. `'user'` or `'tag'`) lets the same component back several trigger characters.
+[`AutocompleteRoot`](/references/react/autocomplete#autocompleteroot) exposes [`onQueryChange`](/references/react/autocomplete#onquerychange) and [`onOpenChange`](/references/react/autocomplete#onopenchange) so you can fetch candidates from a remote source and reset the list when the popup closes. The [`kind`](/references/extensions/mention#kind) you pass to [`insertMention`](/references/extensions/mention#definementioncommands) (e.g. `'user'` or `'tag'`) lets the same component back several trigger characters.
 
 ## API reference
 
@@ -40,6 +40,6 @@ AutocompleteRoot                 # root component
 
 ## See also
 
-- [`mention` extension](/extensions/mention): provides the `mention` node and `insertMention` command.
+- [`mention` extension](/extensions/mention): provides the `mention` node and [`insertMention`](/references/extensions/mention#definementioncommands) command.
 - [Slash menu](/components/slash-menu): same primitive, with `/` as the trigger character.
 - [Dynamic user search example](/examples/user-menu-dynamic): wires the menu to an async fetcher so candidates load from a remote source as the user types.

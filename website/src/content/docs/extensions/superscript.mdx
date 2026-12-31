@@ -5,7 +5,7 @@ description: "Superscript text formatting backed by the standard <sup> mark"
 
 import Demo from '@/components/ui/demo/demo.astro';
 
-The `superscript` mark is used to represent text that is superscripted (raised above the baseline). It will be rendered as `<sup>` element in HTML.
+The `superscript` mark is used to represent text that is superscripted (raised above the baseline). It will be rendered as a `<sup>` element in HTML.
 
 <Demo story="sub-sup" />
 
@@ -25,7 +25,7 @@ editor.commands.toggleSuperscript()
 
 ## Input Rules
 
-Input rules are not included by default. You can add them manually using `defineMarkInputRule` from `prosekit/extensions/input-rule`:
+Input rules are not included by default. You can add them manually using [`defineMarkInputRule`](/references/extensions/input-rule#definemarkinputrule) from [`prosekit/extensions/input-rule`](/references/extensions/input-rule):
 
 ```ts twoslash
 import { canUseRegexLookbehind, union } from 'prosekit/core'
@@ -43,7 +43,7 @@ const extension = union(
 )
 ```
 
-Typing `^text^` followed by a space will automatically convert the text to superscript.
+Type `^text^` to automatically convert the text to superscript.
 
 ## API Reference
 

@@ -5,7 +5,7 @@ sidebar:
   order: 70
 ---
 
-A **view** customizes how the editor renders a node or mark in the DOM. For most schemas the `toDOM` you wrote in the spec is enough. Reach for a view when you need:
+A **view** customizes how the editor renders a node or mark in the DOM. For most schemas the [`toDOM`](/references/pm/model#todom) you wrote in the spec is enough. Reach for a view when you need:
 
 - Interactive content (buttons, inputs, dropdowns inside a node).
 - Live data (an embed that fetches metadata, a widget that updates on selection changes).
@@ -13,7 +13,7 @@ A **view** customizes how the editor renders a node or mark in the DOM. For most
 
 ## Node views
 
-[`defineNodeView`](/references/core#definenodeview) takes a name and a ProseMirror [`NodeViewConstructor`](https://prosemirror.net/docs/ref/#view.NodeViewConstructor).
+[`defineNodeView`](/references/core#definenodeview) takes a name and a ProseMirror [`NodeViewConstructor`](/references/pm/view#nodeviewconstructor).
 
 ```ts twoslash
 import { defineNodeView } from 'prosekit/core'
@@ -28,7 +28,7 @@ const myNodeView = defineNodeView({
 })
 ```
 
-In practice you'll almost always use the framework wrapper instead of the raw helper. Each integration ships a `define<Framework>NodeView` that lets you write the view as a component:
+In practice you'll almost always use the framework wrapper instead of the raw helper. Each integration ships a [`define<Framework>NodeView`](/guides/custom-node-views) that lets you write the view as a component:
 
 | Framework | Wrapper                                                           |
 | --------- | ----------------------------------------------------------------- |
@@ -52,11 +52,11 @@ const extension = defineReactNodeView({
 })
 ```
 
-`ReactNodeViewProps` (and its peers in other frameworks) gives you `node`, `view`, `getPos`, `setAttrs`, `decorations`, and `selected`.
+[`ReactNodeViewProps`](/references/react#reactnodeviewprops) (and its peers in other frameworks) gives you [`node`](/references/react#node), [`view`](/references/react#view-1), [`getPos`](/references/react#getpos), [`setAttrs`](/references/react#setattrs), [`decorations`](/references/react#decorations), and [`selected`](/references/react#selected).
 
 ## Mark views
 
-[`defineMarkView`](/references/core#definemarkview) and [`define<Framework>MarkView`](/references/react#definereactmarkview) do the same job for marks. Use them sparingly, since most marks are perfectly served by a `toDOM` in the mark spec.
+[`defineMarkView`](/references/core#definemarkview) and [`define<Framework>MarkView`](/references/react#definereactmarkview) do the same job for marks. Use them sparingly, since most marks are perfectly served by a [`toDOM`](/references/pm/model#todom) in the mark spec.
 
 A typical use case is a comment or annotation mark that needs a popover when its text is selected.
 
@@ -82,12 +82,12 @@ const highlight = definePlugin(() => {
 })
 ```
 
-The `Plugin`, `Decoration`, and `DecorationSet` imports come from [`prosekit/pm`](/references/pm), which re-exports the underlying ProseMirror packages.
+The [`Plugin`](/references/pm/state#plugin), [`Decoration`](/references/pm/view#decoration), and [`DecorationSet`](/references/pm/view#decorationset) imports come from [`prosekit/pm`](/references/pm), which re-exports the underlying ProseMirror packages.
 
 ## When _not_ to reach for a view
 
-- If the only goal is custom CSS, pass a `class:` attribute from `toDOM` instead.
-- If the goal is a non-editable pill (e.g., a chip), see if a regular inline node with `atom: true` is enough.
+- If the only goal is custom CSS, pass a `class:` attribute from [`toDOM`](/references/pm/model#todom) instead.
+- If the goal is a non-editable pill (e.g., a chip), see if a regular inline node with [`atom: true`](/references/pm/model#atom) is enough.
 - If you need to render React/Vue/etc. _outside_ the document (a toolbar, a slash menu), use a normal component from [Components](/components/overview). Node views are only for in-document UI.
 
 ## See also

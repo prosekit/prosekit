@@ -466,7 +466,11 @@ export class Editor<E extends Extension = any> {
    * Replace the editor's document as an edit that the user can undo. To load
    * another document, use {@link setContent}.
    *
-   * @param content - The new document. It accepts the same values as {@link setContent}.
+   * @param content - The new document to set. It can be one of the following:
+   *   - A ProseMirror node instance
+   *   - A ProseMirror node JSON object
+   *   - An HTML string
+   *   - A DOM element instance
    * @param selection - Optional. Specifies the new selection. It can be one of the following:
    *   - A ProseMirror selection JSON object
    *   - The string "start" (to set selection at the beginning, default value)

@@ -1,5 +1,13 @@
 # prosekit
 
+## 0.25.1
+
+### Patch Changes
+
+- [`986d107`](https://github.com/ocavue/prosekit/commit/986d107a715da6b998251b807221fed920244c1e) ![](https://prosekit.dev/b/core)
+
+  Added `editor.replaceContent()`. It replaces the document as an edit that the user can undo.
+
 ## 0.25.0
 
 ### Minor Changes

@@ -5,11 +5,11 @@ sidebar:
   order: 110
 ---
 
-`prosekit/core/test` provides a small layer for unit-testing extensions and editors without spinning up a browser.
+[`prosekit/core/test`](/references/core/test) provides a small layer for unit-testing extensions and editors without spinning up a browser.
 
 ## `createTestEditor`
 
-`createTestEditor(options)` is a drop-in alternative to `createEditor` that returns a `TestEditor`. It exposes the same API as `Editor`, plus helpers for setting the document and selection from a builder syntax.
+[`createTestEditor(options)`](/references/core/test#createtesteditor) is a drop-in alternative to [`createEditor`](/references/core#createeditor) that returns a [`TestEditor`](/references/core/test#testeditor). It exposes the same API as [`Editor`](/references/core#editor), plus helpers for setting the document and selection from a builder syntax.
 
 ```ts twoslash
 import { union } from 'prosekit/core'
@@ -23,11 +23,11 @@ const editor = createTestEditor({
 })
 ```
 
-You don't call `editor.mount(...)`. The test editor manages a detached view internally.
+You don't call [`editor.mount(...)`](/references/core#mount). The test editor manages a detached view internally.
 
 ## Using the builder syntax
 
-`editor.nodes.<name>(...)` and `editor.marks.<name>(...)` are typed factories generated from your schema. Use them to build a document and hand it to `editor.set(...)`.
+[`editor.nodes.<name>(...)`](/references/core/test#nodes) and [`editor.marks.<name>(...)`](/references/core/test#marks) are typed factories generated from your schema. Use them to build a document and hand it to [`editor.set(...)`](/references/core/test#set).
 
 ```ts twoslash
 import { union } from 'prosekit/core'
@@ -56,7 +56,7 @@ editor.set(doc)
 
 ## Building documents without an editor
 
-When you only need to build a document and not run commands, you can skip the editor entirely. `createNodeBuilders(schema)` and `createMarkBuilders(schema)` return the same typed factories as `editor.nodes` / `editor.marks`, but they take a schema directly and omit `isActive`. Pass your extension type as the type argument to type them to your schema.
+When you only need to build a document and not run commands, you can skip the editor entirely. [`createNodeBuilders(schema)`](/references/core#createnodebuilders) and [`createMarkBuilders(schema)`](/references/core#createmarkbuilders) return the same typed factories as [`editor.nodes`](/references/core#nodes) / [`editor.marks`](/references/core#marks), but they take a schema directly and omit [`isActive`](/references/core#nodeaction). Pass your extension type as the type argument to type them to your schema.
 
 ```ts twoslash
 import { createMarkBuilders, createNodeBuilders, union } from 'prosekit/core'
@@ -91,7 +91,7 @@ const doc = n.doc(
 
 ## Selection markers
 
-The `set` helper recognizes two special tokens in text content:
+The [`set`](/references/core/test#set) helper recognizes two special tokens in text content:
 
 - `<a>` marks the start of the selection.
 - `<b>` marks the end of the selection.
@@ -115,7 +115,7 @@ editor.set(doc)
 
 ## Reading a selection back with `extractSelection`
 
-`extractSelection(doc)` reads the `<a>`/`<b>` tokens out of a tagged document and returns the matching [`Selection`](https://prosemirror.net/docs/ref/#state.Selection). Use it in tests to assert against an expected tagged document instead of hand-counting positions.
+[`extractSelection(doc)`](/references/core/test#extractselection) reads the `<a>`/`<b>` tokens out of a tagged document and returns the matching [`Selection`](/references/pm/state#abstract-selection). Use it in tests to assert against an expected tagged document instead of hand-counting positions.
 
 ```ts twoslash
 import { union } from 'prosekit/core'

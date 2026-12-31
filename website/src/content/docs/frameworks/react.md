@@ -5,11 +5,11 @@ sidebar:
   order: 10
 ---
 
-ProseKit has first-class support for [React](https://react.dev) via `prosekit/react`.
+ProseKit has first-class support for [React](https://react.dev) via [`prosekit/react`](/references/react).
 
 ## Provider
 
-`<ProseKit editor={editor}>` provides context to its descendants. The component itself does not render any DOM, it only forwards children.
+[`<ProseKit editor={editor}>`](/references/react#prosekit) provides context to its descendants. The component itself does not render any DOM, it only forwards children.
 
 ```tsx twoslash
 // @jsx: react-jsx
@@ -38,7 +38,7 @@ export default function Editor() {
 
 ## Hooks
 
-All hooks are exported from `prosekit/react`.
+All hooks are exported from [`prosekit/react`](/references/react).
 
 ### `useEditor`
 
@@ -46,7 +46,7 @@ All hooks are exported from `prosekit/react`.
 useEditor(): Editor
 ```
 
-Read the editor instance from the nearest `<ProseKit>` provider. The returned reference is stable; for UI that depends on editor state, use [`useEditorDerivedValue`](#useeditorderivedvalue).
+Read the editor instance from the nearest [`<ProseKit>`](/references/react#prosekit) provider. The returned reference is stable; for UI that depends on editor state, use [`useEditorDerivedValue`](#useeditorderivedvalue).
 
 ```tsx
 import { useEditor } from 'prosekit/react'
@@ -150,7 +150,7 @@ useDocChange(
 ): void
 ```
 
-Run `handler` whenever the editor's document changes. The handler receives the current document node. Use `editor.getDocJSON()` from inside if you need JSON.
+Run `handler` whenever the editor's document changes. The handler receives the current document node. Use [`editor.getDocJSON()`](/references/core#getdocjson) from inside if you need JSON.
 
 ```tsx
 import { useDocChange, useEditor } from 'prosekit/react'
@@ -173,7 +173,7 @@ useStateUpdate(
 ): void
 ```
 
-Same as `useDocChange` but fires on **every** state update, including selection changes and cursor moves. Use this for selection-sensitive UI that doesn't need to wait for document edits.
+Same as [`useDocChange`](/references/react#usedocchange) but fires on **every** state update, including selection changes and cursor moves. Use this for selection-sensitive UI that doesn't need to wait for document edits.
 
 ## Custom node and mark views
 
@@ -187,7 +187,7 @@ defineReactNodeView(options: {
 }): Extension
 ```
 
-Render a node with a React component. `ReactNodeViewProps` exposes `node`, `view`, `getPos`, `setAttrs`, `decorations`, and `selected`.
+Render a node with a React component. [`ReactNodeViewProps`](/references/react#reactnodeviewprops) exposes [`node`](/references/react#node), [`view`](/references/react#view-1), [`getPos`](/references/react#getpos), [`setAttrs`](/references/react#setattrs), [`decorations`](/references/react#decorations), and [`selected`](/references/react#selected).
 
 ```tsx
 import { defineReactNodeView, type ReactNodeViewProps } from 'prosekit/react'
@@ -212,7 +212,7 @@ defineReactMarkView(options: {
 }): Extension
 ```
 
-Same as `defineReactNodeView` but for marks.
+Same as [`defineReactNodeView`](/references/react#definereactnodeview) but for marks.
 
 ## See also
 

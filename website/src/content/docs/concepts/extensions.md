@@ -26,7 +26,7 @@ const editor = createEditor({ extension })
 
 ## Per-feature `define*` factories
 
-Each feature in `prosekit/extensions/<name>` exposes a single high-level factory that bundles every related piece (schema, commands, keymap, input rules) into one extension. Examples: [`defineBold()`](/references/extensions/bold#definebold), [`defineHeading()`](/references/extensions/heading#defineheading), [`defineCodeBlock()`](/references/extensions/code-block#definecodeblock). Use these as your building blocks; if you need to customize a feature beyond what its options expose, drop down to a custom extension instead. See [Custom Extensions](/guides/custom-extensions).
+Each feature in [`prosekit/extensions/<name>`](/references/extensions) exposes a single high-level factory that bundles every related piece (schema, commands, keymap, input rules) into one extension. Examples: [`defineBold()`](/references/extensions/bold#definebold), [`defineHeading()`](/references/extensions/heading#defineheading), [`defineCodeBlock()`](/references/extensions/code-block#definecodeblock). Use these as your building blocks; if you need to customize a feature beyond what its options expose, drop down to a custom extension instead. See [Custom Extensions](/guides/custom-extensions).
 
 ## `defineBasicExtension`
 
@@ -87,11 +87,11 @@ function defineBasicExtension() {
 }
 ```
 
-Copy and tweak that body if you need a smaller set than `defineBasicExtension` provides.
+Copy and tweak that body if you need a smaller set than [`defineBasicExtension`](/references/basic#definebasicextension) provides.
 
 ## Extending an existing bundle
 
-You can `union` a bundle with extra extensions to add features:
+You can [`union`](/references/core#union) a bundle with extra extensions to add features:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -128,7 +128,7 @@ const extension = union(
 )
 ```
 
-Use `Priority.default` (the default) unless you have a specific reason. `withPriority` returns a new extension; the original is left alone.
+Use [`Priority.default`](/references/core#priority-3) (the default) unless you have a specific reason. [`withPriority`](/references/core#withpriority) returns a new extension; the original is left alone.
 
 ## Defining your own extension
 

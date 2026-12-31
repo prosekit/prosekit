@@ -5,11 +5,11 @@ sidebar:
   order: 20
 ---
 
-ProseKit has first-class support for [Vue](https://vuejs.org) via `prosekit/vue`.
+ProseKit has first-class support for [Vue](https://vuejs.org) via [`prosekit/vue`](/references/vue).
 
 ## Provider
 
-`<ProseKit :editor="editor">` provides context to its descendants. The component itself does not render any DOM, it only forwards children.
+[`<ProseKit :editor="editor">`](/references/vue#prosekit) provides context to its descendants. The component itself does not render any DOM, it only forwards children.
 
 ```vue
 <script setup lang="ts">
@@ -33,7 +33,7 @@ const editor = createEditor({ extension })
 
 ## Composables
 
-All composables live in `prosekit/vue`.
+All composables live in [`prosekit/vue`](/references/vue).
 
 ### `useEditor`
 
@@ -43,7 +43,7 @@ useEditor(options?: {
 }): ShallowRef<Editor>
 ```
 
-Returns the editor instance from the nearest `<ProseKit>` provider as a `ShallowRef`. Pass `{ update: true }` to trigger reactive updates when the editor state changes.
+Returns the editor instance from the nearest [`<ProseKit>`](/references/vue#prosekit) provider as a `ShallowRef`. Pass `{ update: true }` to trigger reactive updates when the editor state changes.
 
 ```vue
 <script setup lang="ts">
@@ -162,7 +162,7 @@ useStateUpdate(
 ): void
 ```
 
-Same as `useDocChange` but fires on every state update, including selection changes.
+Same as [`useDocChange`](/references/vue#usedocchange) but fires on every state update, including selection changes.
 
 ## Custom node and mark views
 
@@ -175,7 +175,7 @@ defineVueNodeView(options: {
 }): Extension
 ```
 
-Render a node with a Vue component. The component receives `node`, `view`, `getPos`, `setAttrs`, `decorations`, and `selected` as props (`VueNodeViewProps`).
+Render a node with a Vue component. The component receives [`node`](/references/vue#node), [`view`](/references/vue#view-1), [`getPos`](/references/vue#getpos), [`setAttrs`](/references/vue#setattrs), [`decorations`](/references/vue#decorations), and [`selected`](/references/vue#selected) as props ([`VueNodeViewProps`](/references/vue#vuenodeviewprops)).
 
 ```vue
 <!-- ImageView.vue -->
@@ -202,7 +202,7 @@ const extension = defineVueNodeView({
 
 ### `defineVueMarkView`
 
-Same shape as `defineVueNodeView` but for marks.
+Same shape as [`defineVueNodeView`](/references/vue#definevuenodeview) but for marks.
 
 ## See also
 

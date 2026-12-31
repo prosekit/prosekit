@@ -5,11 +5,11 @@ sidebar:
   order: 40
 ---
 
-ProseKit has first-class support for [Svelte](https://svelte.dev) via `prosekit/svelte`.
+ProseKit has first-class support for [Svelte](https://svelte.dev) via [`prosekit/svelte`](/references/svelte).
 
 ## Provider
 
-`<ProseKit {editor}>` provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls `useEditor()` in this provider.
+[`<ProseKit {editor}>`](/references/svelte#prosekit) provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls [`useEditor()`](/references/svelte#useeditor) in this provider.
 
 ```svelte
 <script lang="ts">
@@ -78,7 +78,7 @@ const extension = defineSvelteNodeView({
 })
 ```
 
-The Svelte component receives `node`, `view`, `getPos`, `setAttrs`, `decorations`, and `selected` as props (`SvelteNodeViewProps`). `defineSvelteMarkView` is the mark equivalent.
+The Svelte component receives [`node`](/references/svelte#node), [`view`](/references/svelte#view-1), [`getPos`](/references/svelte#getpos), [`setAttrs`](/references/svelte#setattrs), [`decorations`](/references/svelte#decorations), and [`selected`](/references/svelte#selected) as props ([`SvelteNodeViewProps`](/references/svelte#sveltenodeviewprops)). [`defineSvelteMarkView`](/references/svelte#definesveltemarkview) is the mark equivalent.
 
 ## See also
 

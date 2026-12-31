@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-ProseKit ships an extension for every common editor feature. Each one lives at `prosekit/extensions/<name>` and exposes a `define<Name>()` factory you compose with [`union(...)`](/concepts/extensions). Open a page to see its commands, keyboard shortcuts, and usage example.
+ProseKit ships an extension for every common editor feature. Each one lives at [`prosekit/extensions/<name>`](/references/extensions) and exposes a [`define<Name>()`](/concepts/extensions#per-feature-define-factories) factory you compose with [`union(...)`](/concepts/extensions). Open a page to see its commands, keyboard shortcuts, and usage example.
 
 ## Nodes
 

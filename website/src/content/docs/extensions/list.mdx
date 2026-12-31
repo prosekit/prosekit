@@ -23,7 +23,7 @@ const extension = defineList()
 
 ### `dedentList`
 
-Decreases the indentation of selected list nodes.
+Decreases the indentation of the selected list nodes.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -37,7 +37,7 @@ editor.commands.dedentList()
 
 ### `indentList`
 
-Increases the indentation of selected list.
+Increases the indentation of the selected list nodes.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -51,7 +51,7 @@ editor.commands.indentList()
 
 ### `moveList`
 
-Moves up or down selected list nodes.
+Moves the selected list nodes up or down.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -79,7 +79,7 @@ editor.commands.splitList()
 
 ### `toggleCollapsed`
 
-Toggle the `collapsed` attribute of the list node.
+Toggle the [`collapsed`](/references/extensions/list#collapsed) attribute of the list node.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'
@@ -93,7 +93,7 @@ editor.commands.toggleCollapsed()
 
 ### `toggleList`
 
-Wraps the selection in a list with the given type and attributes, or change the list kind if the selection is already in another kind of list, or unwrap the selected list if otherwise.
+Wraps the selection in a list with the given type and attributes. If the selection is already in another kind of list, changes the list kind. If it is already in the same kind of list, unwraps the list.
 
 ```ts twoslash
 import { createEditor } from 'prosekit/core'

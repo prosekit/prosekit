@@ -5,7 +5,7 @@ sidebar:
   order: 60
 ---
 
-The editor's document is a ProseMirror `Node`. ProseKit's content helpers convert between that and the two formats you'll actually persist: JSON and HTML.
+The editor's document is a ProseMirror [`Node`](/references/pm/model#prosemirrornode). ProseKit's content helpers convert between that and the two formats you'll actually persist: JSON and HTML.
 
 ## Reading the current document
 
@@ -18,11 +18,11 @@ const json = editor.getDocJSON()
 const html = editor.getDocHTML()
 ```
 
-`getDocJSON()` returns a [`NodeJSON`](/references/core#nodejson), a plain object that's safe to `JSON.stringify`. `getDocHTML()` returns a string of standard HTML.
+[`getDocJSON()`](/references/core#getdocjson) returns a [`NodeJSON`](/references/core#nodejson), a plain object that's safe to `JSON.stringify`. [`getDocHTML()`](/references/core#getdochtml) returns a string of standard HTML.
 
 ## Loading initial content
 
-`createEditor` accepts `defaultContent` directly. ProseKit detects the type:
+[`createEditor`](/references/core#createeditor) accepts [`defaultContent`](/references/core#defaultcontent) directly. ProseKit detects the type:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -45,7 +45,7 @@ declare const el: HTMLElement
 const c = createEditor({ extension, defaultContent: el })
 ```
 
-You can also pair `defaultContent` with `defaultSelection` to position the cursor on load.
+You can also pair [`defaultContent`](/references/core#defaultcontent) with [`defaultSelection`](/references/core#defaultselection) to position the cursor on load.
 
 ## Replacing the document at runtime
 
@@ -106,16 +106,16 @@ editor.setContent(json, { type: 'text', anchor: 1, head: 6 })
 
 ## Conversion utilities
 
-Sometimes you want to serialize content from outside the editor (e.g. on a server, or while preparing initial content). `prosekit/core` exposes pure functions you can call:
+Sometimes you want to serialize content from outside the editor (e.g. on a server, or while preparing initial content). [`prosekit/core`](/references/core) exposes pure functions you can call:
 
-| Function                                        | Input             | Output            |
-| ----------------------------------------------- | ----------------- | ----------------- |
-| [`jsonFromNode`](/references/core#jsonfromnode) | `ProseMirrorNode` | `NodeJSON`        |
-| [`nodeFromJSON`](/references/core#nodefromjson) | `NodeJSON`        | `ProseMirrorNode` |
-| [`jsonFromHTML`](/references/core#jsonfromhtml) | `string`          | `NodeJSON`        |
-| [`htmlFromJSON`](/references/core#htmlfromjson) | `NodeJSON`        | `string`          |
-| [`nodeFromHTML`](/references/core#nodefromhtml) | `string`          | `ProseMirrorNode` |
-| [`htmlFromNode`](/references/core#htmlfromnode) | `ProseMirrorNode` | `string`          |
+| Function                                        | Input                                                     | Output                                                    |
+| ----------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| [`jsonFromNode`](/references/core#jsonfromnode) | [`ProseMirrorNode`](/references/pm/model#prosemirrornode) | [`NodeJSON`](/references/core#nodejson)                   |
+| [`nodeFromJSON`](/references/core#nodefromjson) | [`NodeJSON`](/references/core#nodejson)                   | [`ProseMirrorNode`](/references/pm/model#prosemirrornode) |
+| [`jsonFromHTML`](/references/core#jsonfromhtml) | `string`                                                  | [`NodeJSON`](/references/core#nodejson)                   |
+| [`htmlFromJSON`](/references/core#htmlfromjson) | [`NodeJSON`](/references/core#nodejson)                   | `string`                                                  |
+| [`nodeFromHTML`](/references/core#nodefromhtml) | `string`                                                  | [`ProseMirrorNode`](/references/pm/model#prosemirrornode) |
+| [`htmlFromNode`](/references/core#htmlfromnode) | [`ProseMirrorNode`](/references/pm/model#prosemirrornode) | `string`                                                  |
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'

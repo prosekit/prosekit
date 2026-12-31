@@ -14,7 +14,7 @@ Looking for a ready-made toolbar, slash menu, or block handle? Skip to [Componen
 
 ## Base styles (required)
 
-`prosekit/basic/style.css` provides the structural CSS the editor relies on (focus outline, selection rendering, list bullets, etc.). **Always import it.**
+[`prosekit/basic/style.css`](/references/basic/stylecss) provides the structural CSS the editor relies on (focus outline, selection rendering, list bullets, etc.). **Always import it.**
 
 ```ts twoslash
 import 'prosekit/basic/style.css'
@@ -26,7 +26,7 @@ import 'prosekit/basic/style.css'
 
 ## Typography (optional)
 
-`prosekit/basic/typography.css` styles headings, paragraphs, lists, quotes, and code so the document content looks polished with no extra work.
+[`prosekit/basic/typography.css`](/references/basic/typographycss) styles headings, paragraphs, lists, quotes, and code so the document content looks polished with no extra work.
 
 ```ts twoslash
 import 'prosekit/basic/style.css'
@@ -39,11 +39,11 @@ Here's what the default typography looks like:
 
 ## Per-extension stylesheets
 
-Some extensions (lists, tables, placeholders, search, gap-cursor, collaboration, page) ship a small CSS file you import alongside the extension. Each extension page tells you whether to import one. For example, the [`list`](/extensions/list) page calls out `prosekit/extensions/list/style.css`.
+Some extensions (lists, tables, placeholders, search, gap-cursor, collaboration, page) ship a small CSS file you import alongside the extension. Each extension page tells you whether to import one. For example, the [`list`](/extensions/list) page calls out [`prosekit/extensions/list/style.css`](/references/extensions/list/stylecss).
 
 ## Custom CSS
 
-The editor mounts on whatever element you pass to `editor.mount(...)`. Style its container however you like:
+The editor mounts on whatever element you pass to [`editor.mount(...)`](/references/core#mount). Style its container however you like:
 
 ```css
 .my-editor {

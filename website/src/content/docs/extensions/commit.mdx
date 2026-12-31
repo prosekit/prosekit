@@ -11,7 +11,7 @@ Track changes in the editor and display them in a diff view. This is built on to
 
 ## Usage
 
-To record changes, first create a `CommitRecorder` instance. Then, pass it to the `defineCommitRecorder` function.
+To record changes, first create a [`CommitRecorder`](/references/extensions/commit#commitrecorder) instance. Then, pass it to the [`defineCommitRecorder`](/references/extensions/commit#definecommitrecorder) function.
 
 ```ts twoslash
 import { CommitRecorder, defineCommitRecorder } from 'prosekit/extensions/commit'
@@ -20,7 +20,7 @@ const commitRecorder = new CommitRecorder()
 const extension = defineCommitRecorder(commitRecorder)
 ```
 
-When you want to save the changes, call the `commit` method. This will return a JSON `Commit` object if there are any changes. You can then serialize and save this object to your database.
+When you want to save the changes, call the [`commit`](/references/extensions/commit#commit-1) method. This will return a JSON [`Commit`](/references/extensions/commit#commit) object if there are any changes. You can then serialize and save this object to your database.
 
 ```ts twoslash
 import { CommitRecorder } from 'prosekit/extensions/commit'
@@ -33,7 +33,7 @@ import type { Commit } from 'prosekit/extensions/commit'
 const commit = commitRecorder.commit()
 ```
 
-To display the changes, create another editor instance and call `defineCommitViewer` with the `Commit` object.
+To display the changes, create another editor instance and call [`defineCommitViewer`](/references/extensions/commit#definecommitviewer) with the [`Commit`](/references/extensions/commit#commit) object.
 
 ```ts twoslash
 import { CommitRecorder, type Commit } from 'prosekit/extensions/commit'
@@ -47,7 +47,7 @@ import { defineCommitViewer } from 'prosekit/extensions/commit'
 const extension = defineCommitViewer(commit)
 ```
 
-To highlight the changes, you must load the `style.css` file or define your own styles for the `.prosekit-commit-addition` and `.prosekit-commit-deletion` classes.
+To highlight the changes, you must load the [`style.css`](/references/extensions/commit/stylecss) file or define your own styles for the `.prosekit-commit-addition` and `.prosekit-commit-deletion` classes.
 
 ```ts twoslash
 import 'prosekit/extensions/commit/style.css'

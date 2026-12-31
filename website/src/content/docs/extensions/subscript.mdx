@@ -5,7 +5,7 @@ description: "Subscript text formatting backed by the standard <sub> mark"
 
 import Demo from '@/components/ui/demo/demo.astro';
 
-The `subscript` mark is used to represent text that is subscripted (lowered below the baseline). It will be rendered as `<sub>` element in HTML.
+The `subscript` mark is used to represent text that is subscripted (lowered below the baseline). It will be rendered as a `<sub>` element in HTML.
 
 <Demo story="sub-sup" />
 
@@ -25,7 +25,7 @@ editor.commands.toggleSubscript()
 
 ## Input Rules
 
-Input rules are not included by default. You can add them manually using `defineMarkInputRule` from `prosekit/extensions/input-rule`:
+Input rules are not included by default. You can add them manually using [`defineMarkInputRule`](/references/extensions/input-rule#definemarkinputrule) from [`prosekit/extensions/input-rule`](/references/extensions/input-rule):
 
 ```ts twoslash
 import { canUseRegexLookbehind, union } from 'prosekit/core'
@@ -44,7 +44,7 @@ const extension = union(
 )
 ```
 
-Typing `~text~` followed by a space will automatically convert the text to subscript.
+Type `~text~` to automatically convert the text to subscript.
 
 ## API Reference
 

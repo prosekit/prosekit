@@ -36,10 +36,10 @@ Now, let's create a basic editor component. Open your project and add a componen
 
 This code does the following:
 
-1. Creates `extension` by calling `defineBasicExtension()`. This extension provides basic text editing features like paragraphs, headings, bold, italic, etc.
-2. Creates `editor` by calling `createEditor()`. The extension created in the previous step is passed to the editor.
-3. Creates a `<ProseKit>` component. This component acts as a provider for the children and doesn't render anything to the DOM directly.
-4. Creates a `<div>` element that mounts the editor. The `editor.mount()` method is used to attach the editor to this `<div>` element.
+1. Creates `extension` by calling [`defineBasicExtension()`](/references/basic#definebasicextension). This extension provides basic text editing features like paragraphs, headings, bold, italic, etc.
+2. Creates `editor` by calling [`createEditor()`](/references/core#createeditor). The extension created in the previous step is passed to the editor.
+3. Creates a [`<ProseKit>`](/references/react#prosekit) component. This component acts as a provider for the children and doesn't render anything to the DOM directly.
+4. Creates a `<div>` element that mounts the editor. The [`editor.mount()`](/references/core#mount) method is used to attach the editor to this `<div>` element.
 
 ## What's next?
 

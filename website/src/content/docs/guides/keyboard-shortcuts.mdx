@@ -8,11 +8,11 @@ sidebar:
 import Demo from '@/components/ui/demo/demo.astro';
 import Keyboard from '@/components/ui/keyboard.astro';
 
-Add keyboard shortcuts to your editor using the `defineKeymap` function or the `useKeymap` hook for framework-specific implementations.
+Add keyboard shortcuts to your editor using the [`defineKeymap`](/references/core#definekeymap) function or the [`useKeymap`](/references/react#usekeymap) hook for framework-specific implementations.
 
 ## Using `defineKeymap`
 
-Define custom keyboard shortcuts using the `defineKeymap` function:
+Define custom keyboard shortcuts using the [`defineKeymap`](/references/core#definekeymap) function:
 
 ```ts twoslash
 import { defineKeymap } from 'prosekit/core'
@@ -29,7 +29,7 @@ const extension = defineKeymap({
 })
 ```
 
-`defineKeymap` accepts an object where keys are keyboard shortcuts and values are [Command] functions to execute.
+[`defineKeymap`](/references/core#definekeymap) accepts an object where keys are keyboard shortcuts and values are [Command] functions to execute.
 
 Key names are strings like `Shift-Ctrl-Enter`, consisting of zero or more **modifiers** followed by a **[`KeyboardEvent.key`]** key name.
 
@@ -61,9 +61,9 @@ A **[`KeyboardEvent.key`]** string. Use lowercase letters for letter keys, or up
 
 ### Priority
 
-Call `defineKeymap` multiple times to define additional shortcuts. Later definitions override earlier ones.
+Call [`defineKeymap`](/references/core#definekeymap) multiple times to define additional shortcuts. Later definitions override earlier ones.
 
-Use `withPriority` to set extension priority:
+Use [`withPriority`](/references/core#withpriority) to set extension priority:
 
 ```ts twoslash
 import { Extension } from 'prosekit/core'
@@ -76,15 +76,15 @@ const extensionAPrioritized = withPriority(extensionA, Priority.high)
 
 ## Using `useKeymap`
 
-`useKeymap` is available for UI framework integrations. This is useful when you want to define shortcuts dynamically.
+[`useKeymap`](/references/react#usekeymap) is available for UI framework integrations. This is useful when you want to define shortcuts dynamically.
 
-An example of how to use `useKeymap` to define shortcuts:
+An example of how to use [`useKeymap`](/references/react#usekeymap) to define shortcuts:
 
 <Demo story="keymap" />
 
 ## Base Keymap
 
-[`defineBaseKeymap`] includes the base keyboard shortcuts for the editor. You would likely want to include this in your extension. `defineBaseKeymap` is already included in the [`defineBasicExtension`] function.
+[`defineBaseKeymap`] includes the base keyboard shortcuts for the editor. You would likely want to include this in your extension. [`defineBaseKeymap`](/references/core#definebasekeymap) is already included in the [`defineBasicExtension`] function.
 
 ## API Reference
 

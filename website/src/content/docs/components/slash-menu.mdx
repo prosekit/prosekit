@@ -18,7 +18,7 @@ A slash menu is a popup of editor commands triggered by typing `/`. It filters t
 
 ## Structure
 
-The slash menu is built on the `autocomplete` primitive, which detects the trigger character (`/`), tracks the query text after it, anchors the floating list to the cursor, and handles arrow-key navigation, Enter, and Escape.
+The slash menu is built on the [`autocomplete`](/references/extensions/autocomplete) primitive, which detects the trigger character (`/`), tracks the query text after it, anchors the floating list to the cursor, and handles arrow-key navigation, Enter, and Escape.
 
 ```
 AutocompleteRoot                 # root component
@@ -28,7 +28,7 @@ AutocompleteRoot                 # root component
         └── AutocompleteEmpty    # shown when no item matches the query
 ```
 
-Each `AutocompleteItem`'s `onSelect` runs an editor command. The regex you pass to `AutocompleteRoot` decides what counts as the trigger.
+Each [`AutocompleteItem`](/references/react/autocomplete#autocompleteitem)'s [`onSelect`](/references/react/autocomplete#onselect) runs an editor command. The regex you pass to [`AutocompleteRoot`](/references/react/autocomplete#autocompleteroot) decides what counts as the trigger.
 
 ## API reference
 

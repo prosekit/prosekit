@@ -5,11 +5,11 @@ description: Transform typed text using regex-driven input rules
 
 import Demo from '@/components/ui/demo/demo.astro';
 
-Execute some action when a certain pattern is typed. This is based on the [prosemirror-inputrules].
+Execute some action when a certain pattern is typed. This is based on [prosemirror-inputrules].
 
 ## Usage
 
-You can directly pass an `InputRule` instance to `defineInputRule`.
+You can directly pass an [`InputRule`](/references/pm/inputrules) instance to [`defineInputRule`](/references/extensions/input-rule#defineinputrule).
 
 ```ts twoslash
 import { defineInputRule } from 'prosekit/extensions/input-rule'
@@ -24,7 +24,7 @@ function defineEllipsis() {
 }
 ```
 
-Use `defineTextBlockInputRule` to create a new input rule that can change the current text block into a different node type.
+Use [`defineTextBlockInputRule`](/references/extensions/input-rule#definetextblockinputrule) to create a new input rule that can change the current text block into a different node type.
 
 ```ts twoslash
 import { defineTextBlockInputRule } from 'prosekit/extensions/input-rule'
@@ -45,7 +45,7 @@ export function defineHeadingInputRule() {
 }
 ```
 
-Use `defineWrappingInputRule` to create a new input rule that can change the current text block into a different node type.
+Use [`defineWrappingInputRule`](/references/extensions/input-rule#definewrappinginputrule) to create a new input rule that can wrap the current text block in another node.
 
 ```ts twoslash
 import { defineWrappingInputRule } from 'prosekit/extensions/input-rule'
@@ -68,4 +68,4 @@ export function defineBlockquoteInputRule() {
 
 {/* Link references */}
 
-[prosemirror-inputrules]: https://prosemirror.net/docs/ref/#inputrules
+[prosemirror-inputrules]: /references/pm/inputrules

@@ -5,13 +5,13 @@ sidebar:
   order: 50
 ---
 
-ProseKit has first-class support for [Solid](https://github.com/solidjs/solid) via `prosekit/solid`.
+ProseKit has first-class support for [Solid](https://github.com/solidjs/solid) via [`prosekit/solid`](/references/solid).
 
-`prosekit/solid` requires Solid 2. Install `solid-js` and `@solidjs/web` in your project.
+[`prosekit/solid`](/references/solid) requires Solid 2. Install `solid-js` and `@solidjs/web` in your project.
 
 ## Provider
 
-`<ProseKit editor={editor}>` provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls `useEditor()` in this provider.
+[`<ProseKit editor={editor}>`](/references/solid#prosekit) provides context to its descendants. The component itself does not render any DOM, it only forwards children. Always wrap any UI that calls [`useEditor()`](/references/solid#useeditor) in this provider.
 
 ```tsx twoslash
 // @jsx: react-jsx
@@ -46,7 +46,7 @@ useEditor(options?: {
 }): () => Editor
 ```
 
-Returns an accessor `() => Editor`. Call it inside JSX or effects.
+Returns an accessor [`() => Editor`](/references/core#editor). Call it inside JSX or effects.
 
 ```tsx
 import type { JSX } from '@solidjs/web'
@@ -94,7 +94,7 @@ const extension = defineSolidNodeView({
 })
 ```
 
-`defineSolidMarkView` is the mark equivalent.
+[`defineSolidMarkView`](/references/solid#definesolidmarkview) is the mark equivalent.
 
 ## See also
 

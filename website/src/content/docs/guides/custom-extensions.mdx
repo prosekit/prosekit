@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Most editor features in ProseKit are themselves extensions. When the official ones don't fit, you write your own and `union` them in.
+Most editor features in ProseKit are themselves extensions. When the official ones don't fit, you write your own and [`union`](/references/core#union) them in.
 
 ## When you actually need a custom extension
 
-| Goal                                     | Reach for                                           |
-| ---------------------------------------- | --------------------------------------------------- |
-| Bind a key                               | [`defineKeymap`](/references/core#definekeymap)     |
-| Run a command                            | [`defineCommands`](/references/core#definecommands) |
-| Listen to events                         | `defineKeyDownHandler`, `definePasteHandler`, …     |
-| Add a node or mark                       | `defineNodeSpec`, `defineMarkSpec`                  |
-| Add an attribute to an existing node     | `defineNodeAttr`                                    |
-| Drop in a raw ProseMirror plugin         | `definePlugin`                                      |
-| Render a node with a framework component | [Custom node views](/guides/custom-node-views)      |
+| Goal                                     | Reach for                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Bind a key                               | [`defineKeymap`](/references/core#definekeymap)                                                                                 |
+| Run a command                            | [`defineCommands`](/references/core#definecommands)                                                                             |
+| Listen to events                         | [`defineKeyDownHandler`](/references/core#definekeydownhandler), [`definePasteHandler`](/references/core#definepastehandler), … |
+| Add a node or mark                       | [`defineNodeSpec`](/references/core#definenodespec), [`defineMarkSpec`](/references/core#definemarkspec)                        |
+| Add an attribute to an existing node     | [`defineNodeAttr`](/references/core#definenodeattr)                                                                             |
+| Drop in a raw ProseMirror plugin         | [`definePlugin`](/references/core#defineplugin)                                                                                 |
+| Render a node with a framework component | [Custom node views](/guides/custom-node-views)                                                                                  |
 
 Most of those are one-call extensions. You only need a "full" custom extension when you're combining several of them.
 
@@ -54,7 +54,7 @@ export function defineMyBold() {
 }
 ```
 
-Three building blocks (`spec`, `commands`, `keymap`) joined by `union`. Same pattern works for any feature: define each piece in isolation, then compose. See [Concepts → Extensions](/concepts/extensions) for the full story.
+Three building blocks (`spec`, `commands`, `keymap`) joined by [`union`](/references/core#union). Same pattern works for any feature: define each piece in isolation, then compose. See [Concepts → Extensions](/concepts/extensions) for the full story.
 
 ## Adding to an existing editor
 
@@ -74,7 +74,7 @@ const editor = createEditor({
 })
 ```
 
-Or, after the editor exists, hot-add it with `editor.use(extension)` (see [Concepts → The Editor](/concepts/editor)).
+Or, after the editor exists, hot-add it with [`editor.use(extension)`](/references/core#use) (see [Concepts → The Editor](/concepts/editor)).
 
 <Aside>
   If you're going to share an extension with other people, export the individual pieces (`defineMyXSpec`, `defineMyXCommands`, …) *and* the bundled `defineMyX`. That lets users override or omit any one piece without copy-pasting your whole module.

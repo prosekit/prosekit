@@ -5,7 +5,7 @@ sidebar:
   order: 70
 ---
 
-No framework? No problem. ProseKit works with plain [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) out of the box via `prosekit/core`.
+No framework? No problem. ProseKit works with plain [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) out of the box via [`prosekit/core`](/references/core).
 
 ## Minimal editor
 
@@ -26,7 +26,7 @@ if (root) {
 
 ## Lifecycle
 
-You're responsible for `mount` / `unmount` and any clean-up. There is no provider; pass the `editor` instance to anything that needs it.
+You're responsible for [`mount`](/references/core#mount) / [`unmount`](/references/core#unmount) and any clean-up. There is no provider; pass the `editor` instance to anything that needs it.
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -40,11 +40,11 @@ editor.mount(root)
 editor.unmount()
 ```
 
-`editor.use(extension)` and the per-event handlers from [`prosekit/core`](/references/core) (e.g. [`defineKeymap`](/references/core#definekeymap), [`defineDocChangeHandler`](/references/core#definedocchangehandler)) let you wire dynamic behavior without a framework.
+[`editor.use(extension)`](/references/core#use) and the per-event handlers from [`prosekit/core`](/references/core) (e.g. [`defineKeymap`](/references/core#definekeymap), [`defineDocChangeHandler`](/references/core#definedocchangehandler)) let you wire dynamic behavior without a framework.
 
 ## Reacting to changes
 
-Listen for state updates with `defineUpdateHandler` or the `view.dom` element directly:
+Listen for state updates with [`defineUpdateHandler`](/references/core#defineupdatehandler) or the [`view.dom`](/references/pm/view#dom-2) element directly:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -57,7 +57,7 @@ editor.use(defineUpdateHandler((view) => {
 }))
 ```
 
-For input events, use the per-event handlers in [`prosekit/core`](/references/core), including `defineKeyDownHandler`, `defineClickHandler`, and `definePasteHandler`.
+For input events, use the per-event handlers in [`prosekit/core`](/references/core), including [`defineKeyDownHandler`](/references/core#definekeydownhandler), [`defineClickHandler`](/references/core#defineclickhandler), and [`definePasteHandler`](/references/core#definepastehandler).
 
 ## Components
 

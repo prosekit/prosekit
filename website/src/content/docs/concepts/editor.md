@@ -5,7 +5,7 @@ sidebar:
   order: 20
 ---
 
-The `Editor` is the central object you'll interact with at runtime. It wraps a ProseMirror `EditorView` and exposes typed shortcuts for the schema, commands, nodes, and marks contributed by your extensions.
+The [`Editor`](/references/core#editor) is the central object you'll interact with at runtime. It wraps a ProseMirror [`EditorView`](/references/pm/view#editorview) and exposes typed shortcuts for the schema, commands, nodes, and marks contributed by your extensions.
 
 ## Creating an editor
 
@@ -19,11 +19,11 @@ const editor = createEditor({ extension })
 
 [`createEditor`](/references/core#createeditor) accepts:
 
-| Option             | Type                            | Notes                                                                                                           |
-| ------------------ | ------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `extension`        | `Extension`                     | Required. Usually a `union(...)` of `define*` calls.                                                            |
-| `defaultContent`   | `NodeJSON \| string \| Element` | Optional initial document. It can be a ProseMirror node JSON object, an HTML string, or a DOM element instance. |
-| `defaultSelection` | `SelectionJSON`                 | Optional initial selection (only used when `defaultContent` is set).                                            |
+| Option                                                  | Type                                                            | Notes                                                                                                                               |
+| ------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [`extension`](/references/core#extension)               | [`Extension`](/references/core#extension-1)                     | Required. Usually a [`union(...)`](/references/core#union) of [`define*`](/concepts/extensions#per-feature-define-factories) calls. |
+| [`defaultContent`](/references/core#defaultcontent)     | [`NodeJSON`](/references/core#nodejson), `string`, or `Element` | Optional initial document. It can be a ProseMirror node JSON object, an HTML string, or a DOM element instance.                     |
+| [`defaultSelection`](/references/core#defaultselection) | [`SelectionJSON`](/references/core#selectionjson)               | Optional initial selection (only used when [`defaultContent`](/references/core#defaultcontent) is set).                             |
 
 ## Mounting and unmounting
 
@@ -40,20 +40,20 @@ editor.mount(element)
 editor.unmount()
 ```
 
-Framework integrations call `mount`/`unmount` for you. See [Frameworks](/frameworks/react).
+Framework integrations call [`mount`](/references/core#mount)/[`unmount`](/references/core#unmount) for you. See [Frameworks](/frameworks/react).
 
 ## Live properties
 
-| Property   | Type             | What it gives you                                                    |
-| ---------- | ---------------- | -------------------------------------------------------------------- |
-| `mounted`  | `boolean`        | Whether the editor is currently attached to the DOM.                 |
-| `view`     | `EditorView`     | Underlying ProseMirror view (only valid after `mount`).              |
-| `state`    | `EditorState`    | The current ProseMirror state.                                       |
-| `schema`   | `Schema`         | The merged schema, narrowed to the union of nodes/marks you defined. |
-| `focused`  | `boolean`        | Whether the editor currently has focus.                              |
-| `commands` | `CommandActions` | Typed command actions, keyed by every defined command.               |
-| `nodes`    | `NodeActions`    | Typed node creators (also exposes `.isActive(attrs?)`).              |
-| `marks`    | `MarkActions`    | Typed mark creators (also exposes `.isActive(attrs?)`).              |
+| Property                                | Type                                              | What it gives you                                                                      |
+| --------------------------------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`mounted`](/references/core#mounted)   | `boolean`                                         | Whether the editor is currently attached to the DOM.                                   |
+| [`view`](/references/core#view)         | [`EditorView`](/references/pm/view#editorview)    | Underlying ProseMirror view (only valid after [`mount`](/references/core#mount)).      |
+| [`state`](/references/core#state)       | [`EditorState`](/references/pm/state#editorstate) | The current ProseMirror state.                                                         |
+| [`schema`](/references/core#schema)     | [`Schema`](/references/pm/model#schema-3)         | The merged schema, narrowed to the union of nodes/marks you defined.                   |
+| [`focused`](/references/core#focused)   | `boolean`                                         | Whether the editor currently has focus.                                                |
+| [`commands`](/references/core#commands) | [`CommandActions`](/references/core#commands)     | Typed command actions, keyed by every defined command.                                 |
+| [`nodes`](/references/core#nodes)       | [`NodeActions`](/references/core#nodes)           | Typed node creators (also exposes [`.isActive(attrs?)`](/references/core#nodeaction)). |
+| [`marks`](/references/core#marks)       | [`MarkActions`](/references/core#marks)           | Typed mark creators (also exposes [`.isActive(attrs?)`](/references/core#markaction)). |
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -71,19 +71,19 @@ const isBold = editor.marks.bold.isActive()
 
 ## Methods
 
-| Method                          | Purpose                                                              |
-| ------------------------------- | -------------------------------------------------------------------- |
-| `setContent(content, sel?)`     | Load a document. `content` is `NodeJSON \| string \| Element`.       |
-| `replaceContent(content, sel?)` | Replace the document as an edit that the user can undo.              |
-| `getDocJSON()`                  | Return the current document as JSON.                                 |
-| `getDocHTML(options?)`          | Render the document as an HTML string.                               |
-| `exec(command)`                 | Run a raw ProseMirror `Command`. Returns `true` on success.          |
-| `canExec(command)`              | Test whether a raw command would succeed without running it.         |
-| `use(extension)`                | Hot-add an extension at runtime. Returns a function that removes it. |
-| `focus()` / `blur()`            | Imperatively change focus.                                           |
-| `mount(el)` / `unmount()`       | Attach / detach from the DOM.                                        |
+| Method                                                                          | Purpose                                                                                        |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [`setContent(content, sel?)`](/references/core#setcontent)                      | Load a document. `content` is [`NodeJSON`](/references/core#nodejson), `string`, or `Element`. |
+| [`replaceContent(content, sel?)`](/references/core#replacecontent)              | Replace the document as an edit that the user can undo.                                        |
+| [`getDocJSON()`](/references/core#getdocjson)                                   | Return the current document as JSON.                                                           |
+| [`getDocHTML(options?)`](/references/core#getdochtml)                           | Render the document as an HTML string.                                                         |
+| [`exec(command)`](/references/core#exec)                                        | Run a raw ProseMirror [`Command`](/references/pm/state#command). Returns `true` on success.    |
+| [`canExec(command)`](/references/core#canexec)                                  | Test whether a raw command would succeed without running it.                                   |
+| [`use(extension)`](/references/core#use)                                        | Hot-add an extension at runtime. Returns a function that removes it.                           |
+| [`focus()`](/references/core#focus) / [`blur()`](/references/core#blur)         | Imperatively change focus.                                                                     |
+| [`mount(el)`](/references/core#mount) / [`unmount()`](/references/core#unmount) | Attach / detach from the DOM.                                                                  |
 
-`commands.<name>.canExec()` is typically what you want for toolbar buttons. It returns `true` when the command would apply, which is the right signal for "is this button enabled?".
+[`commands.<name>.canExec()`](/references/core#commandaction) is typically what you want for toolbar buttons. It returns `true` when the command would apply, which is the right signal for "is this button enabled?".
 
 ## Hot-replacing extensions
 

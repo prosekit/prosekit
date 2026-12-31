@@ -25,7 +25,7 @@ JSON is the recommended format for storing ProseKit documents because it preserv
 
 ### Saving Content as JSON
 
-To get your document as JSON, use the `getDocJSON()` method:
+To get your document as JSON, use the [`getDocJSON()`](/references/core#getdocjson) method:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -56,7 +56,7 @@ const editor = createEditor({
 
 ### Detecting Document Changes
 
-To save content when the document changes, use the `useDocChange` hook:
+To save content when the document changes, use the [`useDocChange`](/references/react#usedocchange) hook:
 
 <Tabs syncKey="ui-framework">
 
@@ -223,7 +223,7 @@ ProseKit doesn't ship a Markdown serializer, but you can convert HTML to and fro
 
 ## Conversion Utilities
 
-ProseKit provides utility functions for converting between plain JSON object, HTML string, and [`ProseMirrorNode`].
+ProseKit provides utility functions for converting between plain JSON objects, HTML strings, and [`ProseMirrorNode`] instances.
 
 - [`htmlFromJSON`]
 - [`htmlFromNode`]

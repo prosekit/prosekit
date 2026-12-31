@@ -74,6 +74,9 @@ A Tiptap extension is one object with many fields. In ProseKit, you write a func
 | `addInputRules()`                 | [`defineInputRule`](/extensions/input-rule)                                                                                                              |
 | `addPasteRules()`                 | [`defineMarkPasteRule`](/references/core#definemarkpasterule) or [`definePasteRule`](/references/core#definepasterule)                                   |
 | `addNodeView()`                   | [`defineNodeView`](/references/core#definenodeview), or a [framework component](/guides/custom-node-views)                                               |
+| `<NodeViewContent />`             | an element with [`ref={props.contentRef}`](/guides/custom-node-views#editable-content)                                                                   |
+| `<NodeViewWrapper>`               | not needed; set the outer tag with [`as`](/references/react#as-1)                                                                                        |
+| `updateAttributes()`              | [`props.setAttrs()`](/references/react#setattrs)                                                                                                         |
 | `addMarkView()`                   | [`defineMarkView`](/references/core#definemarkview)                                                                                                      |
 | `addProseMirrorPlugins()`         | [`definePlugin`](/references/core#defineplugin)                                                                                                          |
 | `addExtensions()`                 | more extensions in the same [`union(...)`](/references/core#union)                                                                                       |

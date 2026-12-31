@@ -58,7 +58,7 @@ editor.commands.toggleBold()
 
 ### Custom extensions
 
-A Tiptap extension is one object with many fields. A ProseKit extension is a function that joins small `define*` parts with [`union`](/references/core#union). Move each field to its matching part:
+A Tiptap extension is one object with many fields. In ProseKit, you write a function that joins small `define*` parts with [`union`](/references/core#union). Move each field to its matching part:
 
 | Tiptap                            | ProseKit                                                                                                                  |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ A Tiptap extension is one object with many fields. A ProseKit extension is a fun
 Attributes need extra care:
 
 - Tiptap reads attributes from HTML and writes them to HTML by default. In ProseKit, read them in `parseDOM` and write them in `toDOM`.
-- When you press Enter, Tiptap copies the attributes to the new node by default. In ProseKit, set `splittable: true` in `defineNodeAttr` to copy an attribute.
+- When you press Enter at the end of a block, Tiptap copies its attributes to the new block by default. To do this in ProseKit, define the attribute with `defineNodeAttr` and set `splittable: true`.
 
 For example, here is a callout node with an option, an attribute, a command, and a shortcut.
 
@@ -228,14 +228,14 @@ export function defineComments() {
   )
 }
 
-export function isCommentsVisible(editor: Editor): boolean {
+export function areCommentsVisible(editor: Editor): boolean {
   return commentsKey.getState(editor.state) ?? true
 }
 ```
 
 `editor.setContent()` resets the value to `init`.
 
-**A value that belongs to your app**, such as a list of online users. Keep it in your app, and pass it to your `define*` function as a parameter.
+**A value that belongs to your app.** For example, a list of online users. Keep it in your app. If your extension needs the value, pass a function that returns it.
 
 **A timer, a subscription, or an event listener.** Keep it in a plugin `view`. See [Setup and cleanup](#setup-and-cleanup).
 
@@ -246,12 +246,12 @@ Do not store changing values in a variable inside your `define*` function. If tw
 | Tiptap                 | ProseKit                                                                | Difference                                                                                                                           |
 | ---------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `onBeforeCreate`       | none                                                                    | Put the code in your `define*` function.                                                                                             |
-| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted. It can run more than once.                                                                         |
+| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted, and again after `editor.setContent()`.                                                             |
 | `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Does not run after `editor.setContent()`.                                                                                            |
-| `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update. Compare `view.state.selection` with `prevState.selection`.                                               |
+| `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update, but not after `editor.setContent()`. Compare `view.state.selection` with `prevState.selection`.          |
 | `onTransaction`        | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Does not receive the transaction. To read it, use plugin state.                                                                      |
 | `onFocus` and `onBlur` | [`defineFocusChangeHandler`](/references/core#definefocuschangehandler) | One handler receives `true` or `false`. To get the DOM event, use [`defineDOMEventHandler`](/references/core#definedomeventhandler). |
-| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted. It can run more than once.                                                                        |
+| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted, and also after `editor.setContent()`.                                                             |
 | `dispatchTransaction`  | none                                                                    | Use `filterTransaction` or `appendTransaction` in a ProseMirror plugin.                                                              |
 
 #### Setup and cleanup
@@ -279,8 +279,6 @@ export function defineScrollHandler(onScroll: (view: EditorView) => void) {
 }
 ```
 
-Use `defineMountHandler` and `defineUnmountHandler` only for code that needs no cleanup.
-
 `view` can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
 
 #### Extending an extension
@@ -303,9 +301,9 @@ const extension = union(
 )
 ```
 
-To change other fields, call `defineNodeSpec` or `defineMarkSpec` with the same `name`, and put it after the original extension in `union(...)`. Set only the fields that you want to change.
+To change another part of a node or mark spec, such as `toDOM`, call `defineNodeSpec` or `defineMarkSpec` with the same `name`. Set only the fields that you want to change. Put the new spec after the original extension in `union(...)`.
 
-New `parseDOM` rules are added to the original rules. To run your rule first, give it a `priority` above 50.
+New `parseDOM` rules are added to the original rules. To run your rule first, set `priority: 51` in the rule.
 
 ## From Remirror
 

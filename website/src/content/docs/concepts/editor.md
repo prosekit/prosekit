@@ -71,16 +71,17 @@ const isBold = editor.marks.bold.isActive()
 
 ## Methods
 
-| Method                      | Purpose                                                              |
-| --------------------------- | -------------------------------------------------------------------- |
-| `setContent(content, sel?)` | Replace the document. `content` is `NodeJSON \| string \| Element`.  |
-| `getDocJSON()`              | Return the current document as JSON.                                 |
-| `getDocHTML(options?)`      | Render the document as an HTML string.                               |
-| `exec(command)`             | Run a raw ProseMirror `Command`. Returns `true` on success.          |
-| `canExec(command)`          | Test whether a raw command would succeed without running it.         |
-| `use(extension)`            | Hot-add an extension at runtime. Returns a function that removes it. |
-| `focus()` / `blur()`        | Imperatively change focus.                                           |
-| `mount(el)` / `unmount()`   | Attach / detach from the DOM.                                        |
+| Method                          | Purpose                                                              |
+| ------------------------------- | -------------------------------------------------------------------- |
+| `setContent(content, sel?)`     | Load a document. `content` is `NodeJSON \| string \| Element`.       |
+| `replaceContent(content, sel?)` | Replace the document as an edit that the user can undo.              |
+| `getDocJSON()`                  | Return the current document as JSON.                                 |
+| `getDocHTML(options?)`          | Render the document as an HTML string.                               |
+| `exec(command)`                 | Run a raw ProseMirror `Command`. Returns `true` on success.          |
+| `canExec(command)`              | Test whether a raw command would succeed without running it.         |
+| `use(extension)`                | Hot-add an extension at runtime. Returns a function that removes it. |
+| `focus()` / `blur()`            | Imperatively change focus.                                           |
+| `mount(el)` / `unmount()`       | Attach / detach from the DOM.                                        |
 
 `commands.<name>.canExec()` is typically what you want for toolbar buttons. It returns `true` when the command would apply, which is the right signal for "is this button enabled?".
 

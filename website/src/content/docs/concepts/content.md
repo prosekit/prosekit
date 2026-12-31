@@ -49,18 +49,60 @@ You can also pair `defaultContent` with `defaultSelection` to position the curso
 
 ## Replacing the document at runtime
 
-[`setContent`](/references/core#setcontent) accepts the same shapes:
+To load another document, for example when the user opens a file, use [`setContent`](/references/core#setcontent). It clears the undo history:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
-editor.setContent('<p>Replaced</p>', 'end')
-editor.setContent({ type: 'doc', content: [] }, 'start')
+// JSON
+editor.setContent({
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Another document' }] }],
+})
+
+// HTML
+editor.setContent('<p>Another document</p>')
 ```
 
-The optional second argument selects where the cursor lands: `'start'`, `'end'`, or a `SelectionJSON`.
+To edit the current document, for example when the user applies a template, use [`replaceContent`](/references/core#replacecontent). The user can undo it:
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { createEditor } from 'prosekit/core'
+const editor = createEditor({ extension: defineBasicExtension() })
+// ---cut---
+// JSON
+editor.replaceContent({
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'New text' }] }],
+})
+
+// HTML
+editor.replaceContent('<p>New text</p>')
+```
+
+Both methods accept a [`NodeJSON`](/references/core#nodejson) object, an HTML string, a DOM element, or a ProseMirror node.
+
+By default, the cursor moves to the start of the document. To put it somewhere else, pass a second argument:
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { createEditor } from 'prosekit/core'
+const editor = createEditor({ extension: defineBasicExtension() })
+// ---cut---
+const json = {
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }],
+}
+
+// Move the cursor to the end
+editor.setContent(json, 'end')
+
+// Select "Hello"
+editor.setContent(json, { type: 'text', anchor: 1, head: 6 })
+```
 
 ## Conversion utilities
 

@@ -162,6 +162,26 @@ export class EditorInstance {
     this.updateState(newState)
   }
 
+  public replaceContent(
+    content: NodeJSON | string | Element | ProseMirrorNode,
+    selection?: SelectionJSON | 'start' | 'end',
+  ): void {
+    const doc = getEditorContentDoc(this.schema, content)
+    doc.check()
+
+    const { doc: oldDoc, tr } = this.getState()
+    const docChanged = !doc.eq(oldDoc)
+    if (!docChanged && !selection) {
+      return
+    }
+
+    if (docChanged) {
+      tr.replaceWith(0, oldDoc.content.size, doc.content)
+    }
+    tr.setSelection(getEditorSelection(tr.doc, selection || 'start'))
+    this.dispatch(tr)
+  }
+
   /**
    * Return a JSON object representing the editor's current document.
    */
@@ -421,7 +441,8 @@ export class Editor<E extends Extension = any> {
   }
 
   /**
-   * Update the editor's document and selection.
+   * Load a document into the editor and set the selection. This clears the undo
+   * history. To make an edit that the user can undo, use {@link replaceContent}.
    *
    * @param content - The new document to set. It can be one of the following:
    *   - A ProseMirror node instance
@@ -439,6 +460,40 @@ export class Editor<E extends Extension = any> {
     selection?: SelectionJSON | Selection | 'start' | 'end',
   ): void => {
     return this.instance.setContent(content, selection)
+  }
+
+  /**
+   * Replace the editor's document as an edit that the user can undo. To load
+   * another document, use {@link setContent}.
+   *
+   * @param content - The new document to set. It can be one of the following:
+   *   - A ProseMirror node instance
+   *   - A ProseMirror node JSON object
+   *   - An HTML string
+   *   - A DOM element instance
+   * @param selection - Optional. Specifies the new selection. It can be one of the following:
+   *   - A ProseMirror selection JSON object
+   *   - The string "start" (to set selection at the beginning, default value)
+   *   - The string "end" (to set selection at the end)
+   *
+   * @example
+   *
+   * ```ts
+   * // JSON
+   * editor.replaceContent({
+   *   type: 'doc',
+   *   content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }],
+   * })
+   *
+   * // HTML
+   * editor.replaceContent('<p>Hello</p>')
+   * ```
+   */
+  replaceContent = (
+    content: ProseMirrorNode | NodeJSON | string | Element,
+    selection?: SelectionJSON | 'start' | 'end',
+  ): void => {
+    return this.instance.replaceContent(content, selection)
   }
 
   /**

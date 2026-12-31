@@ -16,7 +16,7 @@ ProseKit wraps [ProseMirror](https://prosemirror.net/) with a composable, typed 
 | `editor.can().toggleBold()`                | `editor.commands.toggleBold.canExec()`        |
 | `editor.isActive('bold')`                  | `editor.marks.bold.isActive()`                |
 | `editor.isActive('heading', { level: 1 })` | `editor.nodes.heading.isActive({ level: 1 })` |
-| `editor.commands.setContent(html)`         | `editor.setContent(html)`                     |
+| `editor.commands.setContent(html)`         | `editor.replaceContent(html)`                 |
 | `editor.getHTML()` / `getJSON()`           | `editor.getDocHTML()` / `getDocJSON()`        |
 
 **Tiptap**

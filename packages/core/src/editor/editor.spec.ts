@@ -1,10 +1,12 @@
 import { noop, returnTrue } from '@ocavue/utils'
+import { undo } from '@prosekit/pm/history'
 import { Plugin, PluginKey } from '@prosekit/pm/state'
 import { describe, expect, it, vi } from 'vitest'
 
 import { insertText } from '../commands/insert-text.ts'
 import { wrap } from '../commands/wrap.ts'
 import { defineCommands } from '../extensions/command.ts'
+import { defineDocChangeHandler } from '../extensions/events/doc-change.ts'
 import { defineUpdateHandler } from '../extensions/events/plugin-view.ts'
 import { defineKeymap } from '../extensions/keymap.ts'
 import { definePlugin } from '../extensions/plugin.ts'
@@ -165,6 +167,55 @@ describe('createEditor', () => {
       content: [{ type: 'text', text: 'bar aaa aa' }],
     }
     expect(() => editor.setContent(invalidDoc)).toThrow()
+  })
+
+  it('can replace the content as an edit', () => {
+    const { editor, n } = setupTest()
+    const handler = vi.fn()
+    editor.use(defineDocChangeHandler(handler))
+    editor.set(n.doc(n.paragraph('foo')))
+    handler.mockClear()
+
+    editor.replaceContent('<p>bar</p><p>baz</p>')
+    expect(editor.getDocHTML()).toBe('<div><p>bar</p><p>baz</p></div>')
+    expect(handler).toHaveBeenCalledTimes(1)
+
+    expect(editor.exec(undo)).toBe(true)
+    expect(editor.getDocHTML()).toBe('<div><p>foo</p></div>')
+  })
+
+  it('can set the selection when replacing the content', () => {
+    const { editor, n } = setupTest()
+    const doc = n.doc(n.paragraph('foo'))
+
+    editor.replaceContent(doc)
+    expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 1, head: 1 })
+
+    editor.replaceContent(doc, 'end')
+    expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 4, head: 4 })
+
+    editor.replaceContent(doc, { type: 'text', anchor: 1, head: 3 })
+    expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 1, head: 3 })
+
+    editor.replaceContent('<p>foobar</p>', { type: 'text', anchor: 2, head: 5 })
+    expect(editor.state.doc.textContent).toBe('foobar')
+    expect(editor.state.selection.toJSON()).toEqual({ type: 'text', anchor: 2, head: 5 })
+  })
+
+  it('does not dispatch when the replaced content is the same', () => {
+    const { editor, n } = setupTest()
+    editor.set(n.doc(n.paragraph('foo')))
+    const state = editor.state
+
+    editor.replaceContent('<p>foo</p>')
+    expect(editor.state).toBe(state)
+  })
+
+  it('can replace the content before mounting', () => {
+    const editor = createEditor({ extension: defineTestExtension() })
+
+    editor.replaceContent('<p>foo</p>')
+    expect(editor.state.doc.textContent).toBe('foo')
   })
 
   it('can execute commands', () => {

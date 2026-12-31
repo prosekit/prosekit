@@ -83,7 +83,9 @@ editor.replaceContent({
 editor.replaceContent('<p>New text</p>')
 ```
 
-Both methods accept the same content as `defaultContent`. They move the cursor to the start of the document. To put it somewhere else, pass a second argument:
+Both methods accept a [`NodeJSON`](/references/core#nodejson) object, an HTML string, a DOM element, or a ProseMirror node.
+
+By default, the cursor moves to the start of the document. To put it somewhere else, pass a second argument:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'

@@ -56,6 +56,13 @@ import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
+// JSON
+editor.setContent({
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Another document' }] }],
+})
+
+// HTML
 editor.setContent('<p>Another document</p>')
 ```
 
@@ -66,6 +73,13 @@ import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
+// JSON
+editor.replaceContent({
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'New text' }] }],
+})
+
+// HTML
 editor.replaceContent('<p>New text</p>')
 ```
 
@@ -76,11 +90,16 @@ import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
+const json = {
+  type: 'doc',
+  content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }],
+}
+
 // Move the cursor to the end
-editor.setContent('<p>Hello</p>', 'end')
+editor.setContent(json, 'end')
 
 // Select "Hello"
-editor.setContent('<p>Hello</p>', { type: 'text', anchor: 1, head: 6 })
+editor.setContent(json, { type: 'text', anchor: 1, head: 6 })
 ```
 
 ## Conversion utilities

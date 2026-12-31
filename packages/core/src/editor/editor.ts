@@ -475,7 +475,14 @@ export class Editor<E extends Extension = any> {
    * @example
    *
    * ```ts
-   * editor.replaceContent('<p>Hello</p>', 'end')
+   * // JSON
+   * editor.replaceContent({
+   *   type: 'doc',
+   *   content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Hello' }] }],
+   * })
+   *
+   * // HTML
+   * editor.replaceContent('<p>Hello</p>')
    * ```
    */
   replaceContent = (

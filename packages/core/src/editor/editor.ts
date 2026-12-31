@@ -442,8 +442,7 @@ export class Editor<E extends Extension = any> {
 
   /**
    * Load a document into the editor and set the selection. This clears the undo
-   * history, and document change handlers do not run. To change the document as
-   * an edit that the user can undo, use {@link replaceContent}.
+   * history. To make an edit that the user can undo, use {@link replaceContent}.
    *
    * @param content - The new document to set. It can be one of the following:
    *   - A ProseMirror node instance

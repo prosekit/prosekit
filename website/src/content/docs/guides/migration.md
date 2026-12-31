@@ -233,7 +233,7 @@ export function isCommentsVisible(editor: Editor): boolean {
 }
 ```
 
-Each editor has its own plugin state. `editor.setContent()` resets it to the `init` value.
+`editor.setContent()` resets the value to `init`.
 
 **A value that belongs to your app**, such as a list of online users. Keep it in your app, and pass it to your `define*` function as a parameter.
 
@@ -246,22 +246,17 @@ Do not store changing values in a variable inside your `define*` function. If tw
 | Tiptap                 | ProseKit                                                                | Difference                                                                                                                           |
 | ---------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `onBeforeCreate`       | none                                                                    | Put the code in your `define*` function.                                                                                             |
-| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs each time the editor is mounted. It can run more than once.                                                                     |
-| `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Receives the view and the previous state. Does not run after `editor.setContent()`.                                                  |
+| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted. It can run more than once.                                                                         |
+| `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Does not run after `editor.setContent()`.                                                                                            |
 | `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update. Compare `view.state.selection` with `prevState.selection`.                                               |
 | `onTransaction`        | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Does not receive the transaction. To read it, use plugin state.                                                                      |
 | `onFocus` and `onBlur` | [`defineFocusChangeHandler`](/references/core#definefocuschangehandler) | One handler receives `true` or `false`. To get the DOM event, use [`defineDOMEventHandler`](/references/core#definedomeventhandler). |
-| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs each time the editor is unmounted. It can run more than once.                                                                   |
+| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted. It can run more than once.                                                                        |
 | `dispatchTransaction`  | none                                                                    | Use `filterTransaction` or `appendTransaction` in a ProseMirror plugin.                                                              |
-
-On a mounted editor, the unmount handlers and then the mount handlers also run when:
-
-- `editor.setContent()` changes the document. The update and document change handlers do not run in this case.
-- `editor.use(...)` adds or removes a ProseMirror plugin.
 
 #### Setup and cleanup
 
-In Tiptap, you often start something in `onCreate`, keep it in storage, and stop it in `onDestroy`. In ProseKit, do all three in the `view` function of a ProseMirror plugin:
+If your extension starts something in `onCreate` and stops it in `onDestroy`, use the `view` function of a ProseMirror plugin:
 
 ```ts twoslash
 import { definePlugin } from 'prosekit/core'
@@ -284,13 +279,13 @@ export function defineScrollHandler(onScroll: (view: EditorView) => void) {
 }
 ```
 
-Each editor calls `view` separately, so editors do not share `controller`. The cleanup also runs when you remove an extension that you added with `editor.use(...)`. Mount and unmount handlers may not run in that case, so use them only for code that needs no cleanup.
+Use `defineMountHandler` and `defineUnmountHandler` only for code that needs no cleanup.
 
-Like the handlers above, `destroy` and `view` can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
+`view` can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
 
 #### Extending an extension
 
-ProseKit has no `.extend()`. Add your changes next to the original extension. To add an attribute, use `defineNodeAttr`:
+ProseKit has no `.extend()`. To add an attribute, use `defineNodeAttr`:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -308,10 +303,9 @@ const extension = union(
 )
 ```
 
-To change other fields, call `defineNodeSpec` or `defineMarkSpec` with the same `name`. ProseKit merges the two specs:
+To change other fields, call `defineNodeSpec` or `defineMarkSpec` with the same `name`, and put it after the original extension in `union(...)`. Set only the fields that you want to change.
 
-- If both specs set the same field, the later one wins.
-- `attrs` and `parseDOM` are combined. The original `parseDOM` rules run first. To run your rule before them, give it a `priority` above 50.
+New `parseDOM` rules are added to the original rules. To run your rule first, give it a `priority` above 50.
 
 ## From Remirror
 

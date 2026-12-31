@@ -1,7 +1,7 @@
 {
   "name": "@prosekit/extensions",
   "type": "module",
-  "version": "0.18.14",
+  "version": "0.18.15",
   "private": false,
   "description": "A collection of common extensions for ProseKit",
   "author": {

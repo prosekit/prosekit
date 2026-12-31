@@ -49,7 +49,7 @@ You can also pair `defaultContent` with `defaultSelection` to position the curso
 
 ## Replacing the document at runtime
 
-To load another document, for example when the user opens a file, use [`setContent`](/references/core#setcontent):
+To load another document, for example when the user opens a file, use [`setContent`](/references/core#setcontent). It clears the undo history:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -59,7 +59,7 @@ const editor = createEditor({ extension: defineBasicExtension() })
 editor.setContent('<p>Another document</p>')
 ```
 
-To edit the current document, for example when the user applies a template, use [`replaceContent`](/references/core#replacecontent):
+To edit the current document, for example when the user applies a template, use [`replaceContent`](/references/core#replacecontent). The user can undo it:
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -68,11 +68,6 @@ const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
 editor.replaceContent('<p>New text</p>')
 ```
-
-|                              | `setContent`            | `replaceContent`             |
-| ---------------------------- | ----------------------- | ---------------------------- |
-| **Undo**                     | Clears the undo history | The user can undo the change |
-| **Document change handlers** | Do not run              | Run                          |
 
 Both methods accept the same content as `defaultContent`. They move the cursor to the start of the document. To put it somewhere else, pass a second argument:
 

@@ -11,7 +11,6 @@ ProseKit wraps [ProseMirror](https://prosemirror.net/) with a composable, typed 
 
 | Tiptap                                     | ProseKit                                      |
 | ------------------------------------------ | --------------------------------------------- |
-| `Extension.create({ ... })`                | `define*` factories + `union(...)`            |
 | `useEditor({ extensions, content })`       | `createEditor({ extension, defaultContent })` |
 | `editor.chain().toggleBold().run()`        | `editor.commands.toggleBold()`                |
 | `editor.can().toggleBold()`                | `editor.commands.toggleBold.canExec()`        |
@@ -19,11 +18,6 @@ ProseKit wraps [ProseMirror](https://prosemirror.net/) with a composable, typed 
 | `editor.isActive('heading', { level: 1 })` | `editor.nodes.heading.isActive({ level: 1 })` |
 | `editor.commands.setContent(html)`         | `editor.setContent(html)`                     |
 | `editor.getHTML()` / `getJSON()`           | `editor.getDocHTML()` / `getDocJSON()`        |
-| `Node.create({ name, ... })`               | `defineNodeSpec({ name, ... })`               |
-| `Mark.create({ name, ... })`               | `defineMarkSpec({ name, ... })`               |
-| `addCommands()`                            | `defineCommands({ ... })`                     |
-| `addKeyboardShortcuts()`                   | `defineKeymap({ ... })`                       |
-| `addInputRules()`                          | `defineInputRule(...)` (regex-driven)         |
 
 **Tiptap**
 
@@ -61,6 +55,255 @@ editor.commands.toggleBold()
 
 - **There is no `chain()`.** Each command runs as a single transaction. For composite commands, write a function that returns a `Command` and pass it to `editor.exec(...)`.
 - **Hooks are framework-specific.** The Tiptap React [`useEditorState`](https://github.com/ueberdosis/tiptap/blob/v3.22.5/packages/react/src/useEditorState.ts) is closest to ProseKit's [`useEditorDerivedValue`](/frameworks/react#useeditorderivedvalue).
+
+### Custom extensions
+
+A Tiptap extension is one object with many fields. In ProseKit, you write a function that joins small `define*` parts with [`union`](/references/core#union). Move each field to its matching part:
+
+| Tiptap                            | ProseKit                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `Extension.create({ ... })`       | a function that returns `union(...)`                                                                                      |
+| `Node.create({ name, ... })`      | [`defineNodeSpec({ name, ... })`](/references/core#definenodespec)                                                        |
+| `Mark.create({ name, ... })`      | [`defineMarkSpec({ name, ... })`](/references/core#definemarkspec)                                                        |
+| `addOptions()` and `.configure()` | function parameters                                                                                                       |
+| `addAttributes()`                 | `attrs`, `parseDOM`, and `toDOM` in the node or mark spec                                                                 |
+| `addGlobalAttributes()`           | [`defineNodeAttr`](/references/core#definenodeattr) or [`defineMarkAttr`](/references/core#definemarkattr), once per type |
+| `parseHTML()` and `renderHTML()`  | `parseDOM` and `toDOM` in the node or mark spec                                                                           |
+| `addCommands()`                   | [`defineCommands`](/references/core#definecommands)                                                                       |
+| `addKeyboardShortcuts()`          | [`defineKeymap`](/references/core#definekeymap)                                                                           |
+| `addInputRules()`                 | [`defineInputRule`](/extensions/input-rule)                                                                               |
+| `addPasteRules()`                 | [`defineMarkPasteRule`](/references/core#definemarkpasterule) or [`definePasteRule`](/references/core#definepasterule)    |
+| `addNodeView()`                   | [`defineNodeView`](/references/core#definenodeview), or a [framework component](/guides/custom-node-views)                |
+| `addMarkView()`                   | [`defineMarkView`](/references/core#definemarkview)                                                                       |
+| `addProseMirrorPlugins()`         | [`definePlugin`](/references/core#defineplugin)                                                                           |
+| `addExtensions()`                 | more extensions in the same `union(...)`                                                                                  |
+| `addStorage()`                    | see [Storage](#storage)                                                                                                   |
+| `onCreate()`, `onUpdate()`, ...   | see [Events](#events)                                                                                                     |
+| `priority`                        | [`withPriority`](/concepts/extensions#priority)                                                                           |
+| `.extend({ ... })`                | see [Extending an extension](#extending-an-extension)                                                                     |
+
+Attributes need extra care:
+
+- Tiptap reads attributes from HTML and writes them to HTML by default. In ProseKit, read them in `parseDOM` and write them in `toDOM`.
+- When you press Enter at the end of a block, Tiptap copies its attributes to the new block by default. To do this in ProseKit, define the attribute with `defineNodeAttr` and set `splittable: true`.
+
+For example, here is a callout node with an option, an attribute, a command, and a shortcut.
+
+**Tiptap**
+
+```ts
+import { mergeAttributes, Node } from '@tiptap/core'
+
+declare module '@tiptap/core' {
+  interface Commands<ReturnType> {
+    callout: {
+      toggleCallout: () => ReturnType
+    }
+  }
+}
+
+export const Callout = Node.create({
+  name: 'callout',
+  group: 'block',
+  content: 'block+',
+
+  addOptions() {
+    return { defaultTone: 'info' }
+  },
+
+  addAttributes() {
+    return {
+      tone: {
+        default: this.options.defaultTone,
+        parseHTML: (element) => element.getAttribute('data-tone'),
+        renderHTML: (attributes) => ({ 'data-tone': attributes.tone }),
+      },
+    }
+  },
+
+  parseHTML() {
+    return [{ tag: 'div[data-callout]' }]
+  },
+
+  renderHTML({ HTMLAttributes }) {
+    return ['div', mergeAttributes(HTMLAttributes, { 'data-callout': '' }), 0]
+  },
+
+  addCommands() {
+    return {
+      toggleCallout: () => ({ commands }) => commands.toggleWrap(this.name),
+    }
+  },
+
+  addKeyboardShortcuts() {
+    return {
+      'Mod-Alt-c': () => this.editor.commands.toggleCallout(),
+    }
+  },
+})
+
+const extensions = [Callout.configure({ defaultTone: 'warning' })]
+```
+
+**ProseKit**
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { defineCommands, defineKeymap, defineNodeSpec, toggleWrap, union } from 'prosekit/core'
+
+export function defineCallout({ defaultTone = 'info' }: { defaultTone?: string } = {}) {
+  return union(
+    defineNodeSpec({
+      name: 'callout',
+      group: 'block',
+      content: 'block+',
+      attrs: {
+        tone: { default: defaultTone },
+      },
+      parseDOM: [
+        {
+          tag: 'div[data-callout]',
+          getAttrs: (element) => ({
+            tone: element.getAttribute('data-tone') ?? defaultTone,
+          }),
+        },
+      ],
+      toDOM: (node) => ['div', { 'data-callout': '', 'data-tone': node.attrs.tone }, 0],
+    }),
+    defineCommands({
+      toggleCallout: () => toggleWrap({ type: 'callout' }),
+    }),
+    defineKeymap({
+      'Mod-Alt-c': toggleWrap({ type: 'callout' }),
+    }),
+  )
+}
+
+const extension = union(
+  defineBasicExtension(),
+  defineCallout({ defaultTone: 'warning' }),
+)
+```
+
+#### Storage
+
+ProseKit has no `editor.storage`. Choose a replacement based on what you store.
+
+**A value that you can calculate from the document.** Write a function. For example, this function replaces `editor.storage.characterCount.characters()`:
+
+```ts twoslash
+import type { Editor } from 'prosekit/core'
+
+export function getCharacterCount(editor: Editor): number {
+  const { doc } = editor.state
+  return doc.textBetween(0, doc.content.size, undefined, ' ').length
+}
+```
+
+**A value that changes while the editor runs.** Use ProseMirror [plugin state](https://prosemirror.net/docs/ref/#state.PluginSpec.state). This example stores whether comments are visible:
+
+```ts twoslash
+import { defineCommands, definePlugin, union, type Editor } from 'prosekit/core'
+import { Plugin, PluginKey } from 'prosekit/pm/state'
+
+const commentsKey = new PluginKey<boolean>('comments')
+
+export function defineComments() {
+  return union(
+    definePlugin(
+      new Plugin<boolean>({
+        key: commentsKey,
+        state: {
+          init: () => true,
+          apply: (tr, visible) => tr.getMeta(commentsKey) ?? visible,
+        },
+      }),
+    ),
+    defineCommands({
+      setCommentsVisible: (visible: boolean) => (state, dispatch) => {
+        dispatch?.(state.tr.setMeta(commentsKey, visible))
+        return true
+      },
+    }),
+  )
+}
+
+export function areCommentsVisible(editor: Editor): boolean {
+  return commentsKey.getState(editor.state) ?? true
+}
+```
+
+`editor.setContent()` resets the value to `init`.
+
+**A value that belongs to your app.** For example, a list of online users. Keep it in your app. If your extension needs the value, pass a function that returns it.
+
+**A timer, a subscription, or an event listener.** Keep it in a plugin `view`. See [Setup and cleanup](#setup-and-cleanup).
+
+Do not store changing values in a variable inside your `define*` function. If two editors use the same extension, they share that variable.
+
+#### Events
+
+| Tiptap                 | ProseKit                                                                | Difference                                                                                                                           |
+| ---------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `onBeforeCreate`       | none                                                                    | Put the code in your `define*` function.                                                                                             |
+| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted, and again after `editor.setContent()`.                                                             |
+| `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Does not run after `editor.setContent()`.                                                                                            |
+| `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update, but not after `editor.setContent()`. Compare `view.state.selection` with `prevState.selection`.          |
+| `onTransaction`        | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Does not receive the transaction. To read it, use plugin state.                                                                      |
+| `onFocus` and `onBlur` | [`defineFocusChangeHandler`](/references/core#definefocuschangehandler) | One handler receives `true` or `false`. To get the DOM event, use [`defineDOMEventHandler`](/references/core#definedomeventhandler). |
+| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted, and also after `editor.setContent()`.                                                             |
+| `dispatchTransaction`  | none                                                                    | Use `filterTransaction` or `appendTransaction` in a ProseMirror plugin.                                                              |
+
+#### Setup and cleanup
+
+If your extension starts something in `onCreate` and stops it in `onDestroy`, use the `view` function of a ProseMirror plugin:
+
+```ts twoslash
+import { definePlugin } from 'prosekit/core'
+import { Plugin } from 'prosekit/pm/state'
+import type { EditorView } from 'prosekit/pm/view'
+
+export function defineScrollHandler(onScroll: (view: EditorView) => void) {
+  return definePlugin(
+    new Plugin({
+      view: (view) => {
+        const controller = new AbortController()
+        window.addEventListener('scroll', () => onScroll(view), { signal: controller.signal })
+
+        return {
+          destroy: () => controller.abort(),
+        }
+      },
+    }),
+  )
+}
+```
+
+`view` can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
+
+#### Extending an extension
+
+ProseKit has no `.extend()`. To add an attribute, use `defineNodeAttr`:
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { defineNodeAttr, union } from 'prosekit/core'
+
+const extension = union(
+  defineBasicExtension(),
+  defineNodeAttr({
+    type: 'heading',
+    attr: 'id',
+    default: null as string | null,
+    parseDOM: (element) => element.getAttribute('id'),
+    toDOM: (value) => (value ? ['id', value] : null),
+  }),
+)
+```
+
+To change another part of a node or mark spec, such as `toDOM`, call `defineNodeSpec` or `defineMarkSpec` with the same `name`. Set only the fields that you want to change. Put the new spec after the original extension in `union(...)`.
+
+New `parseDOM` rules are added to the original rules. To run your rule first, set `priority: 51` in the rule.
 
 ## From Remirror
 

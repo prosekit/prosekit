@@ -124,7 +124,7 @@ export function defineCallout() {
 - Set `contentEditable={false}` on the parts that users should not edit.
 - To hide the content, use CSS. Keep the element with [`contentRef`](/references/react#contentref-1) rendered.
 - The content is wrapped in a `<div>`, or in a `<span>` for an inline node. To use another tag, set [`contentAs`](/references/react#contentas-1), for example `contentAs: 'code'`.
-- React context from a node view does not reach the node views nested inside it. Put the provider above [`<ProseKit>`](/references/react#prosekit).
+- In React and Vue, a node view component cannot provide a value to the node views nested inside it. Provide the value above `<ProseKit>` ([React](/references/react#prosekit), [Vue](/references/vue#prosekit)) instead, with React context or Vue `provide()`.
 
 ## More examples
 

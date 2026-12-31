@@ -58,34 +58,34 @@ editor.commands.toggleBold()
 
 ### Custom extensions
 
-A Tiptap extension is one object with many fields. In ProseKit, you write a function that joins small `define*` parts with [`union`](/references/core#union). Move each field to its matching part:
+A Tiptap extension is one object with many fields. In ProseKit, you write a function that joins small [`define*`](/concepts/extensions#per-feature-define-factories) parts with [`union`](/references/core#union). Move each field to its matching part:
 
-| Tiptap                            | ProseKit                                                                                                                  |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `Extension.create({ ... })`       | a function that returns `union(...)`                                                                                      |
-| `Node.create({ name, ... })`      | [`defineNodeSpec({ name, ... })`](/references/core#definenodespec)                                                        |
-| `Mark.create({ name, ... })`      | [`defineMarkSpec({ name, ... })`](/references/core#definemarkspec)                                                        |
-| `addOptions()` and `.configure()` | function parameters                                                                                                       |
-| `addAttributes()`                 | `attrs`, `parseDOM`, and `toDOM` in the node or mark spec                                                                 |
-| `addGlobalAttributes()`           | [`defineNodeAttr`](/references/core#definenodeattr) or [`defineMarkAttr`](/references/core#definemarkattr), once per type |
-| `parseHTML()` and `renderHTML()`  | `parseDOM` and `toDOM` in the node or mark spec                                                                           |
-| `addCommands()`                   | [`defineCommands`](/references/core#definecommands)                                                                       |
-| `addKeyboardShortcuts()`          | [`defineKeymap`](/references/core#definekeymap)                                                                           |
-| `addInputRules()`                 | [`defineInputRule`](/extensions/input-rule)                                                                               |
-| `addPasteRules()`                 | [`defineMarkPasteRule`](/references/core#definemarkpasterule) or [`definePasteRule`](/references/core#definepasterule)    |
-| `addNodeView()`                   | [`defineNodeView`](/references/core#definenodeview), or a [framework component](/guides/custom-node-views)                |
-| `addMarkView()`                   | [`defineMarkView`](/references/core#definemarkview)                                                                       |
-| `addProseMirrorPlugins()`         | [`definePlugin`](/references/core#defineplugin)                                                                           |
-| `addExtensions()`                 | more extensions in the same `union(...)`                                                                                  |
-| `addStorage()`                    | see [Storage](#storage)                                                                                                   |
-| `onCreate()`, `onUpdate()`, ...   | see [Events](#events)                                                                                                     |
-| `priority`                        | [`withPriority`](/concepts/extensions#priority)                                                                           |
-| `.extend({ ... })`                | see [Extending an extension](#extending-an-extension)                                                                     |
+| Tiptap                            | ProseKit                                                                                                                                                                                                                                   |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Extension.create({ ... })`       | a function that returns [`union(...)`](/references/core#union)                                                                                                                                                                             |
+| `Node.create({ name, ... })`      | [`defineNodeSpec({ name, ... })`](/references/core#definenodespec)                                                                                                                                                                         |
+| `Mark.create({ name, ... })`      | [`defineMarkSpec({ name, ... })`](/references/core#definemarkspec)                                                                                                                                                                         |
+| `addOptions()` and `.configure()` | function parameters                                                                                                                                                                                                                        |
+| `addAttributes()`                 | [`attrs`](https://prosemirror.net/docs/ref/#model.NodeSpec.attrs), [`parseDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.parseDOM), and [`toDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.toDOM) in the node or mark spec |
+| `addGlobalAttributes()`           | [`defineNodeAttr`](/references/core#definenodeattr) or [`defineMarkAttr`](/references/core#definemarkattr), once per type                                                                                                                  |
+| `parseHTML()` and `renderHTML()`  | [`parseDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.parseDOM) and [`toDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.toDOM) in the node or mark spec                                                                     |
+| `addCommands()`                   | [`defineCommands`](/references/core#definecommands)                                                                                                                                                                                        |
+| `addKeyboardShortcuts()`          | [`defineKeymap`](/references/core#definekeymap)                                                                                                                                                                                            |
+| `addInputRules()`                 | [`defineInputRule`](/extensions/input-rule)                                                                                                                                                                                                |
+| `addPasteRules()`                 | [`defineMarkPasteRule`](/references/core#definemarkpasterule) or [`definePasteRule`](/references/core#definepasterule)                                                                                                                     |
+| `addNodeView()`                   | [`defineNodeView`](/references/core#definenodeview), or a [framework component](/guides/custom-node-views)                                                                                                                                 |
+| `addMarkView()`                   | [`defineMarkView`](/references/core#definemarkview)                                                                                                                                                                                        |
+| `addProseMirrorPlugins()`         | [`definePlugin`](/references/core#defineplugin)                                                                                                                                                                                            |
+| `addExtensions()`                 | more extensions in the same [`union(...)`](/references/core#union)                                                                                                                                                                         |
+| `addStorage()`                    | see [Storage](#storage)                                                                                                                                                                                                                    |
+| `onCreate()`, `onUpdate()`, ...   | see [Events](#events)                                                                                                                                                                                                                      |
+| `priority`                        | [`withPriority`](/concepts/extensions#priority)                                                                                                                                                                                            |
+| `.extend({ ... })`                | see [Extending an extension](#extending-an-extension)                                                                                                                                                                                      |
 
 Attributes need extra care:
 
-- Tiptap reads attributes from HTML and writes them to HTML by default. In ProseKit, read them in `parseDOM` and write them in `toDOM`.
-- When you press Enter at the end of a block, Tiptap copies its attributes to the new block by default. To do this in ProseKit, define the attribute with `defineNodeAttr` and set `splittable: true`.
+- Tiptap reads attributes from HTML and writes them to HTML by default. In ProseKit, read them in [`parseDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.parseDOM) and write them in [`toDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.toDOM).
+- When you press Enter at the end of a block, Tiptap copies its attributes to the new block by default. To do this in ProseKit, define the attribute with [`defineNodeAttr`](/references/core#definenodeattr) and set [`splittable: true`](/references/core#splittable).
 
 For example, here is a callout node with an option, an attribute, a command, and a shortcut.
 
@@ -233,30 +233,30 @@ export function areCommentsVisible(editor: Editor): boolean {
 }
 ```
 
-`editor.setContent()` resets the value to `init`.
+[`editor.setContent()`](/references/core#setcontent) resets the value to [`init`](https://prosemirror.net/docs/ref/#state.StateField.init).
 
 **A value that belongs to your app.** For example, a list of online users. Keep it in your app. If your extension needs the value, pass a function that returns it.
 
-**A timer, a subscription, or an event listener.** Keep it in a plugin `view`. See [Setup and cleanup](#setup-and-cleanup).
+**A timer, a subscription, or an event listener.** Keep it in a plugin [`view`](https://prosemirror.net/docs/ref/#state.PluginSpec.view). See [Setup and cleanup](#setup-and-cleanup).
 
-Do not store changing values in a variable inside your `define*` function. If two editors use the same extension, they share that variable.
+Do not store changing values in a variable inside your [`define*`](/concepts/extensions#per-feature-define-factories) function. If two editors use the same extension, they share that variable.
 
 #### Events
 
-| Tiptap                 | ProseKit                                                                | Difference                                                                                                                           |
-| ---------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `onBeforeCreate`       | none                                                                    | Put the code in your `define*` function.                                                                                             |
-| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted, and again after `editor.setContent()`.                                                             |
-| `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Does not run after `editor.setContent()`.                                                                                            |
-| `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update, but not after `editor.setContent()`. Compare `view.state.selection` with `prevState.selection`.          |
-| `onTransaction`        | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Does not receive the transaction. To read it, use plugin state.                                                                      |
-| `onFocus` and `onBlur` | [`defineFocusChangeHandler`](/references/core#definefocuschangehandler) | One handler receives `true` or `false`. To get the DOM event, use [`defineDOMEventHandler`](/references/core#definedomeventhandler). |
-| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted, and also after `editor.setContent()`.                                                             |
-| `dispatchTransaction`  | none                                                                    | Use `filterTransaction` or `appendTransaction` in a ProseMirror plugin.                                                              |
+| Tiptap                 | ProseKit                                                                | Difference                                                                                                                                                                                                                                                                                   |
+| ---------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `onBeforeCreate`       | none                                                                    | Put the code in your [`define*`](/concepts/extensions#per-feature-define-factories) function.                                                                                                                                                                                                |
+| `onCreate`             | [`defineMountHandler`](/references/core#definemounthandler)             | Runs after the editor is mounted, and again after [`editor.setContent()`](/references/core#setcontent).                                                                                                                                                                                      |
+| `onUpdate`             | [`defineDocChangeHandler`](/references/core#definedocchangehandler)     | Does not run after [`editor.setContent()`](/references/core#setcontent).                                                                                                                                                                                                                     |
+| `onSelectionUpdate`    | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Runs on every state update, but not after [`editor.setContent()`](/references/core#setcontent). Compare [`view.state.selection`](https://prosemirror.net/docs/ref/#state.EditorState.selection) with [`prevState.selection`](https://prosemirror.net/docs/ref/#state.EditorState.selection). |
+| `onTransaction`        | [`defineUpdateHandler`](/references/core#defineupdatehandler)           | Does not receive the transaction. To read it, use plugin state.                                                                                                                                                                                                                              |
+| `onFocus` and `onBlur` | [`defineFocusChangeHandler`](/references/core#definefocuschangehandler) | One handler runs for both events and receives the focus state. To get the DOM event, use [`defineDOMEventHandler`](/references/core#definedomeventhandler).                                                                                                                                  |
+| `onDestroy`            | [`defineUnmountHandler`](/references/core#defineunmounthandler)         | Runs when the editor is unmounted, and also after [`editor.setContent()`](/references/core#setcontent).                                                                                                                                                                                      |
+| `dispatchTransaction`  | none                                                                    | Use [`filterTransaction`](https://prosemirror.net/docs/ref/#state.PluginSpec.filterTransaction) or [`appendTransaction`](https://prosemirror.net/docs/ref/#state.PluginSpec.appendTransaction) in a ProseMirror plugin.                                                                      |
 
 #### Setup and cleanup
 
-If your extension starts something in `onCreate` and stops it in `onDestroy`, use the `view` function of a ProseMirror plugin:
+If your extension starts something in `onCreate` and stops it in `onDestroy`, use the [`view`](https://prosemirror.net/docs/ref/#state.PluginSpec.view) function of a ProseMirror plugin:
 
 ```ts twoslash
 import { definePlugin } from 'prosekit/core'
@@ -279,11 +279,11 @@ export function defineScrollHandler(onScroll: (view: EditorView) => void) {
 }
 ```
 
-`view` can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
+[`view`](https://prosemirror.net/docs/ref/#state.PluginSpec.view) can run more than once. Create slow resources, such as a WebSocket connection, in your app and pass them in.
 
 #### Extending an extension
 
-ProseKit has no `.extend()`. To add an attribute, use `defineNodeAttr`:
+ProseKit has no `.extend()`. To add an attribute, use [`defineNodeAttr`](/references/core#definenodeattr):
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
@@ -301,9 +301,9 @@ const extension = union(
 )
 ```
 
-To change another part of a node or mark spec, such as `toDOM`, call `defineNodeSpec` or `defineMarkSpec` with the same `name`. Set only the fields that you want to change. Put the new spec after the original extension in `union(...)`.
+To change another part of a node or mark spec, such as [`toDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.toDOM), call [`defineNodeSpec`](/references/core#definenodespec) or [`defineMarkSpec`](/references/core#definemarkspec) with the same name. Set only the fields that you want to change. Put the new spec after the original extension in [`union(...)`](/references/core#union).
 
-New `parseDOM` rules are added to the original rules. To run your rule first, set `priority: 51` in the rule.
+New [`parseDOM`](https://prosemirror.net/docs/ref/#model.NodeSpec.parseDOM) rules are added to the original rules. To run your rule first, set [`priority: 51`](https://prosemirror.net/docs/ref/#model.GenericParseRule.priority) in the rule.
 
 ## From Remirror
 

@@ -49,27 +49,43 @@ You can also pair `defaultContent` with `defaultSelection` to position the curso
 
 ## Replacing the document at runtime
 
-[`setContent`](/references/core#setcontent) accepts the same shapes:
+To load another document, for example when the user opens a file, use [`setContent`](/references/core#setcontent):
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
-editor.setContent('<p>Replaced</p>', 'end')
-editor.setContent({ type: 'doc', content: [] }, 'start')
+editor.setContent('<p>Another document</p>')
 ```
 
-The optional second argument selects where the cursor lands: `'start'`, `'end'`, or a `SelectionJSON`.
-
-`setContent` is for loading a document. It clears the undo history and does not run document change handlers. To change the document as an edit that the user can undo, use [`replaceContent`](/references/core#replacecontent). For example:
+To edit the current document, for example when the user applies a template, use [`replaceContent`](/references/core#replacecontent):
 
 ```ts twoslash
 import { defineBasicExtension } from 'prosekit/basic'
 import { createEditor } from 'prosekit/core'
 const editor = createEditor({ extension: defineBasicExtension() })
 // ---cut---
-editor.replaceContent('<p>Rewritten</p>', 'end')
+editor.replaceContent('<p>New text</p>')
+```
+
+|                              | `setContent`            | `replaceContent`             |
+| ---------------------------- | ----------------------- | ---------------------------- |
+| **Undo**                     | Clears the undo history | The user can undo the change |
+| **Document change handlers** | Do not run              | Run                          |
+
+Both methods accept the same content as `defaultContent`. They move the cursor to the start of the document. To put it somewhere else, pass a second argument:
+
+```ts twoslash
+import { defineBasicExtension } from 'prosekit/basic'
+import { createEditor } from 'prosekit/core'
+const editor = createEditor({ extension: defineBasicExtension() })
+// ---cut---
+// Move the cursor to the end
+editor.setContent('<p>Hello</p>', 'end')
+
+// Select "Hello"
+editor.setContent('<p>Hello</p>', { type: 'text', anchor: 1, head: 6 })
 ```
 
 ## Conversion utilities

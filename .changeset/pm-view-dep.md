@@ -1,6 +1,7 @@
 ---
 "prosekit": patch
+"@prosekit/extensions": patch
 "@prosekit/pm": patch
 ---
 
-Update `prosemirror-view` to `^1.46.0`.
+Update ProseMirror dependencies.

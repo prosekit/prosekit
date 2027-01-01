@@ -70,6 +70,19 @@ describe('defineLinkInputRule', () => {
   })
 })
 
+describe('automatic link boundaries', () => {
+  it.each(['Space', 'Enter'])('keeps surrounding text outside the link on %s', async (key) => {
+    const { editor } = setupTest()
+    await inputText('mail me@www.example.com then https://user@example.com/path (see https://example.com/A_(B))')
+    await keyboard.press(key)
+    const paragraph = editor.view.dom.querySelector('p')!
+    expect(Array.from(paragraph.querySelectorAll('a'), (a) => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['https://user@example.com/path', 'https://user@example.com/path'],
+      ['https://example.com/A_(B)', 'https://example.com/A_(B)'],
+    ])
+  })
+})
+
 describe('defineLinkEnterRule', () => {
   it('should insert a link after pressing Enter', async () => {
     const { editor } = setupTest()

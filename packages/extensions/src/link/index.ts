@@ -17,7 +17,7 @@ import { defineInputRule } from '../input-rule/index.ts'
 import { defineMarkRule } from '../mark-rule/index.ts'
 
 import { defineLinkPasteRule } from './link-paste-rule.ts'
-import { LINK_ENTER_RE, LINK_INPUT_RE, LINK_MARK_RE } from './link-regex.ts'
+import { getLinkHref, LINK_ENTER_RE, LINK_INPUT_RE, LINK_MARK_RE } from './link-regex.ts'
 import type { LinkAttrs } from './link-types.ts'
 
 export { defineLinkPasteRule }
@@ -90,7 +90,7 @@ export function defineLinkCommands(): LinkCommandsExtension {
  * @internal
  */
 export const linkInputRule: InputRule = /* @__PURE__ */ new InputRule(LINK_INPUT_RE, (state, match, from) => {
-  const href = match[1]
+  const href = getLinkHref(match)
   if (!href) return null
 
   const mark = state.schema.marks.link.create({ href })
@@ -115,7 +115,7 @@ export function defineLinkEnterRule(): PlainExtension {
   return defineEnterRule({
     regex: LINK_ENTER_RE,
     handler: ({ state, from, match }) => {
-      const href = match[1]
+      const href = getLinkHref(match)
       if (!href) return null
 
       const mark = state.schema.marks.link.create({ href })

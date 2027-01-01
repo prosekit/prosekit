@@ -5,6 +5,16 @@ import { LINK_MARK_RE } from './link-regex.ts'
 describe('LINK_MARK_RE', () => {
   const cases = [
     ['Not a link', null],
+    ['contact me@www.example.com', null],
+    ['contact john.com.bob@example.com', null],
+    ['https://user@example.com/path', 'https://user@example.com/path'],
+    ['(example.com)', 'example.com'],
+    ['(see https://example.com/docs)', 'https://example.com/docs'],
+    ['(see https://example.com/A_(B_(C)))', 'https://example.com/A_(B_(C))'],
+    ['https://example.com/a)b)', 'https://example.com/a)b'],
+    ['https://example.com/a)b(c)', 'https://example.com/a)b(c)'],
+    ['(https://example.com/path.)', 'https://example.com/path'],
+    ['https://example.com/café_(漢字))', 'https://example.com/café_(漢字)'],
 
     ['example.com', 'example.com'],
     ['https://example.com', 'https://example.com'],
@@ -74,5 +84,14 @@ describe('LINK_MARK_RE', () => {
     LINK_MARK_RE.lastIndex = 0
     const received = LINK_MARK_RE.exec(str)?.[0] ?? null
     expect(received).toEqual(expected)
+  })
+  it('preserves match indices and captured text across links', () => {
+    const text = 'mail a@example.com (example.org/one) example.net'
+    LINK_MARK_RE.lastIndex = 0
+    const matches = Array.from(text.matchAll(LINK_MARK_RE), (match) => [match.index, match[0], match[1]])
+    expect(matches).toEqual([
+      [text.indexOf('example.org'), 'example.org/one', 'example.org/one'],
+      [text.indexOf('example.net'), 'example.net', 'example.net'],
+    ])
   })
 })

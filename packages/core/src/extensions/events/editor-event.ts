@@ -1,6 +1,6 @@
 import type { ObjectEntries } from '@ocavue/utils'
 import type { Node, Slice } from '@prosekit/pm/model'
-import { PluginKey, ProseMirrorPlugin } from '@prosekit/pm/state'
+import { PluginKey, ProseMirrorPlugin, type NodeSelection } from '@prosekit/pm/state'
 import type { EditorView } from '@prosekit/pm/view'
 
 import { defineFacetPayload } from '../../facets/facet-extension.ts'
@@ -72,7 +72,7 @@ export type DropHandler = (
   view: EditorView,
   event: DragEvent,
   slice: Slice,
-  moved: boolean,
+  moved: boolean | NodeSelection,
 ) => boolean | void
 export type ScrollToSelectionHandler = (view: EditorView) => boolean
 

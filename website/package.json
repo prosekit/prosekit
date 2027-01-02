@@ -54,7 +54,7 @@
     "satteri-resolve-markdown-links": "^0.1.2",
     "sharp": "^0.35.6",
     "solid-js": "^2.0.6",
-    "starlight-theme-nova": "^0.12.3",
+    "starlight-theme-nova": "^0.13.0",
     "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
